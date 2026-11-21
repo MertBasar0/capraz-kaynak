@@ -23,6 +23,7 @@ const homeHref = withBase('/');
 const dossier01Href = withBase('/dosyalar/antakya-1098/');
 const dossier02Href = withBase('/dosyalar/hittin-1187/');
 const dossier03Href = withBase('/dosyalar/malazgirt-1071/');
+const dossier04Href = withBase('/dosyalar/konstantinopolis-1204/');
 const methodologyHref = withBase('/metodoloji/');
 const isHome = currentPath === homeHref || currentPath === homeHref.replace(/\/$/, '');
 const canonicalUrl = new URL(currentPath, Astro.site || 'https://caprazkaynak.basarlabs.com.tr').toString();
@@ -158,6 +159,12 @@ const ogImageUrl = new URL(
             <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>03<span class="nav-sublabel">: Malazgirt 1071</span>
           </a>
           <a
+            href={dossier04Href}
+            class:list={['site-nav__link', { active: currentPath.includes('konstantinopolis-1204') }]}
+          >
+            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>04<span class="nav-sublabel">: Konstantinopolis 1204</span>
+          </a>
+          <a
             href={methodologyHref}
             class:list={['site-nav__link', { active: currentPath.includes('metodoloji') }]}
           >
@@ -200,6 +207,7 @@ const ogImageUrl = new URL(
           <a href={dossier01Href}>Dosya 01: Antakya 1098</a>
           <a href={dossier02Href}>Dosya 02: Hıttîn 1187</a>
           <a href={dossier03Href}>Dosya 03: Malazgirt 1071</a>
+          <a href={dossier04Href}>Dosya 04: Konstantinopolis 1204</a>
           <a href={`${homeHref}#ataturk-kosesi`}>Atatürk Köşesi</a>
           <a href={methodologyHref}>Kaynak Kritiği İlkeleri</a>
           <button type="button" class="footer-search-btn" data-open-site-search>
@@ -362,13 +370,13 @@ const ogImageUrl = new URL(
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 0.26rem;
+    gap: 0.2rem;
   }
 
   .site-nav__link {
-    padding: 0.42rem 0.68rem;
+    padding: 0.38rem 0.56rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.77rem;
     font-weight: 500;
     color: var(--text-secondary);
     white-space: nowrap;
@@ -494,7 +502,7 @@ const ogImageUrl = new URL(
     display: none;
   }
 
-  @media (max-width: 1280px) {
+  @media (max-width: 1380px) {
     .nav-sublabel,
     .site-search-btn__kbd {
       display: none;

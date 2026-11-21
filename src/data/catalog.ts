@@ -100,11 +100,11 @@ export const dossiers: DossierMeta[] = [
   {
     id: 'konstantinopolis-1204',
     number: 'DOSYA 04',
-    slug: '#hazirlaniyor',
-    status: 'hazirlaniyor',
+    slug: withBase('/dosyalar/konstantinopolis-1204/'),
+    status: 'yayinda',
     period: '1201 – 1261 (Merkez: 12 – 15 Nisan 1204)',
     geography: 'Venedik · Zara · Korfu · Konstantinopolis (Haliç) · İznik · Trabzon · Antalya · Sinop',
-    readingTime: 'Planlanan 4. Dosya',
+    readingTime: '18 dk etkileşimli deneyim',
     title: 'Hedef Şaşıran Sefer: 1204 Konstantinopolis Yağması ve IV. Haçlı Seferi',
     subtitle:
       '1201 Venedik borç sözleşmesi ve 1202 Zara kuşatmasından 12–15 Nisan 1204 Konstantinopolis yağmasına: Ayasofya’nın talanı, Niketas Khoniates’in «1187 Selahaddin» karşılaştırması ve parçalanan imparatorluktan doğan İznik, Trabzon (Kraliçe Tamar) ile Türkiye Selçuklu deniz gücü.',
@@ -127,12 +127,12 @@ export const dossiers: DossierMeta[] = [
     number: 'DOSYA 05',
     slug: '#hazirlaniyor',
     status: 'hazirlaniyor',
-    period: '1089 – 1125 (Merkez: 12 Ağustos 1121 Didgori & 1122 Tiflis)',
-    geography: 'Kutaisi (Gelati) · Daryal Geçidi · Manglisi · Didgori (Nişi) · Digomi · Tiflis · Gence',
+    period: '1089 – 1125 (12 Ağustos 1121 Didgori Zaferi · 1122 Tiflis’in Ele Geçirilmesi)',
+    geography: 'Kutaisi (Gelati) · Daryal Geçidi · Manglisi · Didgori (Niçbisi) · Digomi · Tiflis · Ani',
     readingTime: 'Planlanan 5. Dosya · Akademik İş Birliği',
-    title: 'Dar Boğazda Koalisyon ve Kıpçak Hamlesi: IV. David, 1121 Didgori ve 1122 Tiflis',
+    title: 'Dar Boğazda Koalisyon ve Kıpçak Hamlesi: IV. David, 1121 Didgori Zaferi ve 1122 Tiflis',
     subtitle:
-      'Gürcistan Kralı Kurucu IV. David’in Kuzey Kafkasya’dan 40.000 Kıpçak ailesini indirerek kurduğu askeri denge, Mardin Artuklu Beyi Necmeddin İlgazi’nin müttefikleriyle birleşmeden girdiği 3,5×6 km’lik Didgori boğazı ve 1122 Tiflis kent nizamı.',
+      'Gürcistan Kralı Kurucu IV. David’in Kuzey Kafkasya’dan yerleştirilen Kıpçak ailelerinden 40.000 seçkin savaşçıyı orduya katması, 12 Ağustos 1121’de Necmeddin İlgazi koalisyonuna karşı kazanılan Didgori Zaferi ve ertesi yıl (1122) Tiflis’in ele geçirilerek çok dinli kent nizamının kurulması.',
     hookQuestion:
       'Hristiyan kroniklerinin «deniz kıyısındaki kumlar kadar kalabalık orduyu Aziz Giorgi dağıttı» diye yazdığı, İbnü’l-Esîr’in ise «eman diler gibi yaklaşan 200 Kıpçak süvarisi safları bozdu» diye kaydettiği 12 Ağustos 1121 sabahını Klasik Gürcüce, Arapça, Ermenice ve Latince kaynaklar nasıl anlatıyor?',
     witnessSources: [

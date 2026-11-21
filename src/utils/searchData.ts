@@ -38,6 +38,20 @@ import {
   malazgirtPrimarySources,
   malazgirtModernRefsHtml,
 } from '../data/malazgirt1071';
+import {
+  konstantinopolisMapSteps,
+  konstantinopolisPropagandaCases,
+  konstantinopolisVerifiedFacts,
+  dandoloCommanderProfile,
+  konstantinopolisStrategicReasons,
+  konstantinopolisArmySegments,
+  konstantinopolisChronicleStages,
+  konstantinopolisActorFates,
+  post1204Fronts,
+  konstantinopolisPhilologySpotlight,
+  konstantinopolisPrimarySources,
+  konstantinopolisModernRefsHtml,
+} from '../data/konstantinopolis1204';
 
 export interface SearchActivateAction {
   frontTabId?: string;
@@ -91,6 +105,7 @@ export function buildSearchIndex(): SearchEntry[] {
   const antakyaHref = withBase('/dosyalar/antakya-1098/');
   const hittinHref = withBase('/dosyalar/hittin-1187/');
   const malazgirtHref = withBase('/dosyalar/malazgirt-1071/');
+  const konstantinopolisHref = withBase('/dosyalar/konstantinopolis-1204/');
   const methodHref = withBase('/metodoloji/');
 
   // 1. Katalog Dosya Kartları (Yayında + Hazırlanan Dosyalar)
@@ -487,6 +502,47 @@ export function buildSearchIndex(): SearchEntry[] {
     philology: malazgirtPhilologySpotlight,
     primarySources: malazgirtPrimarySources,
     modernRefsText: stripHtml(malazgirtModernRefsHtml),
+  });
+
+  // DOSYA 04: 1204 KONSTANTİNOPOLİS
+  indexDossierContent({
+    key: 'd04',
+    badge: 'DOSYA 04',
+    shortTitle: '1204 Konstantinopolis',
+    href: konstantinopolisHref,
+    mapSteps: konstantinopolisMapSteps,
+    propagandaCases: konstantinopolisPropagandaCases,
+    verifiedFacts: konstantinopolisVerifiedFacts,
+    commander: {
+      name: dandoloCommanderProfile.name,
+      subtitle: dandoloCommanderProfile.subtitle,
+      factsText: dandoloCommanderProfile.factsHtml.map(stripHtml).join(' '),
+    },
+    reasonsTitle: konstantinopolisStrategicReasons.title,
+    reasons: konstantinopolisStrategicReasons.items,
+    armyTitle: 'Nisan 1204 Konstantinopolis Kuşatması Venedik ve Haçlı Kuvvetleri',
+    armySegments: konstantinopolisArmySegments,
+    chronicleStages: konstantinopolisChronicleStages.map((st, idx) => ({
+      id: st.id,
+      targetDomId: idx === 0 ? 'chronicle-stage' : st.id,
+      title: st.stageTitle || '1204 Konstantinopolis Çapraz Kronik',
+      eastTitle: stripHtml(st.east.titleHtml),
+      westTitle: stripHtml(st.west.titleHtml),
+      summaryText: [
+        ...st.east.translationParagraphsHtml.map(stripHtml),
+        ...st.west.translationParagraphsHtml.map(stripHtml),
+      ].join(' '),
+      keywordsText: `${st.east.origScript} ${st.west.origScript} ${
+        st.ransomTariffBox
+          ? st.ransomTariffBox.items.map((i) => `${i.label} ${i.value} ${i.note}`).join(' ')
+          : ''
+      }`,
+    })),
+    actorFates: konstantinopolisActorFates,
+    fronts: post1204Fronts,
+    philology: konstantinopolisPhilologySpotlight,
+    primarySources: konstantinopolisPrimarySources,
+    modernRefsText: stripHtml(konstantinopolisModernRefsHtml),
   });
 
   // Metodoloji & Atatürk Köşesi

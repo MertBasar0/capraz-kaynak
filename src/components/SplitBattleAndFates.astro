@@ -171,7 +171,9 @@ const {
                       ? 'orig-script--arabic'
                       : stage.east.origLang === 'el'
                         ? 'orig-script--greek'
-                        : 'orig-script--latin',
+                        : stage.east.origLang === 'ka' || stage.east.origLang === 'hy'
+                          ? 'orig-script--georgian'
+                          : 'orig-script--latin',
                   ]}
                   lang={stage.east.origLang}
                   dir={stage.east.origLang === 'ar' || stage.east.origLang === 'fa' ? 'rtl' : 'ltr'}
@@ -199,7 +201,11 @@ const {
                 <div
                   class:list={[
                     'orig-script',
-                    stage.west.origLang === 'el' ? 'orig-script--greek' : 'orig-script--latin',
+                    stage.west.origLang === 'el'
+                      ? 'orig-script--greek'
+                      : stage.west.origLang === 'ka' || stage.west.origLang === 'hy'
+                        ? 'orig-script--georgian'
+                        : 'orig-script--latin',
                   ]}
                   lang={stage.west.origLang}
                 >
@@ -624,6 +630,15 @@ const {
     font-size: 1.02rem;
     line-height: 1.75;
     color: #e6ced5;
+    letter-spacing: 0.01em;
+  }
+
+  .orig-script--georgian {
+    font-family: 'Sylfaen', 'Noto Serif Georgian', 'DejaVu Serif', 'Segoe UI', Georgia, serif;
+    font-style: normal;
+    font-size: 1.01rem;
+    line-height: 1.85;
+    color: #ece1d4;
     letter-spacing: 0.01em;
   }
 

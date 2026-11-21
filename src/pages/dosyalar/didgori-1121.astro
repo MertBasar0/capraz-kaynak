@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SceneCompass from '../../components/SceneCompass.astro';
+import CinematicPrologue from '../../components/CinematicPrologue.astro';
+import ScrollyMapEngine from '../../components/ScrollyMapEngine.astro';
+import PropagandaLens from '../../components/PropagandaLens.astro';
+import ArmyAndKerbogha from '../../components/ArmyAndKerbogha.astro';
+import SplitBattleAndFates from '../../components/SplitBattleAndFates.astro';
+import TwoCenturyBalance from '../../components/TwoCenturyBalance.astro';
+import {
+  didgoriCompassScenes,
+  didgoriPrologueConfig,
+  didgoriMapSteps,
+  didgoriCities,
+  didgoriRoutes,
+  didgoriLegendItems,
+  didgoriRingHighlights,
+  didgoriHeroVisuals,
+  didgoriPropagandaCases,
+  didgoriVerifiedFacts,
+  davidCommanderProfile,
+  didgoriStrategicReasons,
+  didgoriArmySegments,
+  didgoriChronicleStages,
+  didgoriActorFates,
+  post1121Fronts,
+  didgoriPhilologySpotlight,
+  didgoriBalanceRows,
+  didgoriPrimarySources,
+  didgoriModernRefsHtml,
+} from '../../data/didgori1121';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="Dosya 05 (Akademik Ön İnceleme Sürümü): Kurucu IV. David, 12 Ağustos 1121 Didgori Zaferi ve 1122 Tiflis — Çapraz Kaynak"
+  description="Akademik ön inceleme sürümü: 1080 Didi Turkoba’dan 1118 Daryal–Kıpçak iskânına, 12 Ağustos 1121 Didgori Zaferi’nden ertesi yıl (1122) Tiflis’in ele geçirilmesi ve çok dinli kent ahitnamesine uzanan Klasik Gürcüce, Arapça, Latince ve Ermenice birincil kaynak okuması."
+  ogImage="/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg"
+  noindex={true}
+>
+  <section class="academic-preview-banner" aria-label="Akademik Ön İnceleme Bilgilendirmesi">
+    <div class="container academic-preview-banner__inner">
+      <div class="academic-preview-banner__copy">
+        <div class="academic-preview-banner__badges">
+          <span class="preview-pill preview-pill--gold">
+            ✦ AKADEMİK ÖN İNCELEME SÜRÜMÜ · DOÇ. DR. AYŞE BEYZA ERCAN İŞ BİRLİĞİ
+          </span>
+          <span class="preview-pill">GENEL KATALOG ÖNCESİ ÖZEL BAĞLANTI</span>
+        </div>
+        <p>
+          Bu dosya genel yayın kataloğuna açılmadan önce son inceleme amacıyla özel bağlantı üzerinden paylaşılmaktadır.
+          <strong>Doç. Dr. Ayşe Beyza Ercan</strong>’ın (Ardahan Üniversitesi · Orta Çağ Tarihi Anabilim Dalı) kurgu ve
+          <em>Kartlis Tskhovreba</em> (nşr. Roin Metreveli, Tiflis 2008) çeviri değerlendirmeleri doğrultusunda
+          <strong>12 Ağustos 1121 Didgori Zaferi</strong> ile <strong>1122 Tiflis’in ele geçirilmesi</strong> tarihsel
+          olarak net biçimde ayrıştırılmış; Klasik Gürcüce pasajlar <strong>İbnü’l-Esîr</strong>,
+          <strong>İbnü’l-Ezrak el-Fârikî</strong> (1153 Tiflis görgü tanıklığı) ve <strong>Şansölye Walter</strong> ile
+          yan yana eşleştirilmiştir.
+        </p>
+      </div>
+      <div class="academic-preview-banner__jumps">
+        <a href="#sahne-harita" class="preview-jump-btn">
+          Sahne 01 · 3B Harita &amp; 6 Gürcüce Pasaj ↓
+        </a>
+        <a href="#sahne-kopru-kapisi" class="preview-jump-btn">
+          Sahne 04 · 1121 Didgori &amp; 1122 Tiflis Özgün Metinler ↓
+        </a>
+        <a href="#sahne-bilanco" class="preview-jump-btn">
+          Sahne 06 · 12/18 Ağustos Filolojisi &amp; Kaynakça ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <SceneCompass scenes={didgoriCompassScenes} />
+
+  <CinematicPrologue
+    badges={didgoriPrologueConfig.badges}
+    titleMain={didgoriPrologueConfig.titleMain}
+    titleAccent={didgoriPrologueConfig.titleAccent}
+    leadHtml={didgoriPrologueConfig.leadHtml}
+    visual={didgoriPrologueConfig.visual}
+    chronometer={didgoriPrologueConfig.chronometer}
+  />
+
+  <ScrollyMapEngine
+    steps={didgoriMapSteps}
+    cities={didgoriCities}
+    routes={didgoriRoutes}
+    legendItems={didgoriLegendItems}
+    ringHighlights={didgoriRingHighlights}
+  />
+
+  <PropagandaLens
+    eyebrow="SAHNE 02 · KOALİSYON RAKAMLARI, AZİZ GİORGİ MUCİZESİ VE RAHİP KRAL İOANNES TARTIŞMASI"
+    title="600 Bin Kişilik Ordu, Gözle Görülür Aziz Giorgi ve «Presbyter Johannes» İddiası"
+    leadHtml='12 Ağustos 1121 Didgori Muharebesi (<em>Dzlevay Sakvirveli</em>), hem Doğu Hristiyan vekâyinâmelerinde hem de Haçlı Avrupa’sında olağanüstü sayılar ve mucize motifleriyle anlatıldı. Aşağıdaki dört başlıkta <strong>"Vekâyinâme Söylemi / Tez Katmanı"</strong> ile <strong>"Birincil Kaynak Kritiği"</strong> arasında geçiş yaparak sahadaki somut askeri tabloyu inceleyin.'
+    cases={didgoriPropagandaCases}
+    spotlightVisual={didgoriHeroVisuals.propagandaStGeorge}
+    verifiedBox={{
+      pill: 'DÜRÜST TARİHÇİLİK İLKESİ · DOĞRULANABİLEN ÜÇ SERT TARİHSEL OLGU',
+      title: 'Abartılı Rakamlar Ayıklandığında Dört Dildeki Kaynakların Birleştiği Üç Temel Olgu',
+      leadHtml:
+        'Sayısal mübalağaları ve hagiografik kalıpları ayıklamak, IV. David’in kurduğu askeri-kurumsal dönüşümün çapını küçültmez. <strong>Kartlis Tskhovreba</strong>, <strong>İbnü’l-Ezrak</strong>, <strong>İbnü’l-Esîr</strong>, <strong>Urfalı Mateos</strong> ve <strong>Şansölye Walter</strong> şu üç olguda tam mutabakat halindedir:',
+      facts: didgoriVerifiedFacts,
+    }}
+  />
+
+  <ArmyAndKerbogha
+    eyebrow="SAHNE 03 · REFORMCU HÜKÜMDAR, KIPÇAK İSKÂNI VE DİDGORİ ORDUSUNUN ANATOMİSİ"
+    title="IV. David Otuz Yılda Gürcistan’ı Nasıl Yeniden Kurdu ve Didgori’de Kimler Çarpıştı?"
+    lead="1089’da 16 yaşında tahta çıktığında Kura–İori vadileri Türkmen kışlaklarına dönüşmüş, hazine Büyük Selçuklu’ya haraç öder hale gelmişti. Ruisi–Urbnisi kilise reformundan 1118 Daryal–Kıpçak iskânına uzanan kurumsal mimariyi ve 12 Ağustos 1121 sabahı Niçbisi–Didgori boğazında sahaya çıkan çok uluslu ordunun yapısını inceleyin."
+    campVisual={didgoriHeroVisuals.coalitionCamp}
+    commander={davidCommanderProfile}
+    reasonsPanel={didgoriStrategicReasons}
+    coalition={{
+      pill: '12 AĞUSTOS 1121 SAHRA KUVVETLERİ (~55.000–56.000 BİRLEŞİK GÜRCİSTAN ORDUSU KARŞISINDA ~25.000–30.000 İLGAZİ–DÜBEYS KOLU)',
+      title: 'Kraliyet Maiyeti (Monani), Seçkin Kıpçak Süvarileri ve Alan–Frank Yardımcı Kıtaları',
+      verdictHtml:
+        '<strong>Saha Dengesi:</strong> 1118’de aileleriyle yerleştirilen Kıpçak topluluğundan <strong>40.000 seçkin savaşçılık</strong> bir havuz ve <strong>yaklaşık 5.000 kişilik seçkin hükümdar maiyeti (<em>monani</em>)</strong> kuran IV. David, Didgori’ye ~40.000 Gürcü ve ~15.000 Kıpçak ağırlıklı dengeli bir orduyla çıktı; müttefik Gence ve Duvin kollarını beklemeden dar boğaza giren <strong>~30.000 kişilik İlgazi–Dübeys ordusunu</strong> hem konumsal hem sayısal üstünlükle yakaladı.',
+      barAriaLabel: '12 Ağustos 1121 Didgori birleşik Gürcistan ordusu bileşim çubuğu',
+      segments: didgoriArmySegments,
+    }}
+  />
+
+  <SplitBattleAndFates
+    battleHeader={{
+      eyebrow: 'SAHNE 04 · İKİ AYRI TARİHSEL AŞAMA: 12 AĞUSTOS 1121 DİDGORİ & 1122 TİFLİS',
+      title: 'Didgori Boğazında Üç Saat (1121) ve Tiflis’in Çok Dinli Kent Ahitnamesi (1122): Yan Yana Özgün Kayıtlar',
+      leadHtml:
+        'Önce <strong>12 Ağustos 1121 Didgori Zaferi</strong>’nde 200 Kıpçak süvarisinin yarattığı kırılmayı <strong>İbnü’l-Esîr</strong> ve <strong>Kartlis Tskhovreba</strong>’dan; ardından ertesi yıl (<strong>1122</strong>) <strong>Tiflis’in ele geçirilmesi</strong> ile yürürlüğe giren kent ahitnamesini <strong>İbnü’l-Ezrak’ın 1153 görgü tanıklığı</strong> ve Gürcü kroniğinden yan yana okuyun.',
+      toggleBtnLabel: 'Klasik Gürcüce ve Klasik Arapça Orijinal Metin Satırlarını Göster / Gizle',
+    }}
+    chronicleStages={didgoriChronicleStages}
+    fatesHeader={{
+      eyebrow: 'SAHNE 05 · REFORMCULAR, KOMUTANLAR VE TARİHSEL AKIBETLER',
+      title: '1118–1125 Kafkasya Dönüşümünün Altı Kilit Aktörüne Sonra Ne Oldu?',
+      leadHtml:
+        'Gelati Manastırı kapı eşiğine gömülmeyi vasiyet eden kraldan, Don bozkırının pelin otu kokusuyla yurduna dönen Kıpçak başbuğuna ve Meyyâfârikîn’e geceleyin at üstünde sokulan Artuklu beyine uzanan altı tarihsel portreyi kartları çevirerek karşılaştırın.',
+      frontLabel: '1118–1122 DÖNEMİNDEKİ KARARI VE ROLÜ',
+      backLabel: 'SONRAKİ YILLARDAKİ TARİHSEL AKIBETİ',
+      flipBackText: '← 1121–1122’deki Rolüne Geri Dön',
+    }}
+    actors={didgoriActorFates}
+  />
+
+  <TwoCenturyBalance
+    eyebrow="SAHNE 06 · «ALTIN ÇAĞ» (OKROS HANA), 12/18 AĞUSTOS FİLOLOJİSİ VE TARİHSEL TERAZİ"
+    title="Didgori (1121) ve Tiflis (1122) Kafkasya ile Yakındoğu Dengesini Nasıl Değiştirdi?"
+    leadHtml='1121 Didgori Zaferi ve 1122’de Tiflis’in kraliyet merkezi oluşu, Gürcistan Krallığı’nı bölgesel bir savunma gücünden Karadeniz ile Hazar arasında <strong>yüzyıllık bir «Altın Çağ» (<em>Okros Hana</em>)</strong> imparatorluğuna taşıdı; üstelik kurulan çok dinli kent nizamı İpek Yolu ticaretini kesintiye uğratmadan büyüttü.'
+    explorerVisual={didgoriHeroVisuals.post1121Ani}
+    tabsAriaLabel="1121–1124 Sonrası Kafkasya ve Altın Çağ Mirasının Dört Boyutu"
+    fronts={post1121Fronts}
+    philologySpotlight={didgoriPhilologySpotlight}
+    balanceHeader={{
+      pill: '1121 – 1220 KAFKASYA & YAKINDOĞU MİRAS TERAZİSİ',
+      title: 'Sefer Hedefleri, Saha Gerçeği ve Yüzyıllık Jeopolitik Sonuçlar',
+      leadHtml:
+        'IV. David’in kurduğu kurumsal ve çok uluslu yapı, seksen üç yıl sonra torununun kızı <strong>Kraliçe Tamar’ın Nisan 1204 Trabzon hamlesine (Dosya 04)</strong> kadar uzanan pan-Kafkas dengesinin temelini attı.',
+      westSideLabel: 'BİRLEŞİK GÜRCİSTAN KRALLIĞI & KIPÇAK İTTİFAKI',
+      eastSideLabel: 'SELÇUKLU–ARTUKLU KOALİSYONU & TİFLİS İSLAM AHALİSİ',
+    }}
+    rows={didgoriBalanceRows}
+    sourcesTitle="Birincil Kaynaklar ve Çağdaş Araştırmalar (Tıklayıp İnceleyin)"
+    sources={didgoriPrimarySources}
+    modernRefsHtml={didgoriModernRefsHtml}
+  />
+
+  <section class="next-dossier-banner">
+    <div class="container next-dossier-banner__inner reveal">
+      <div>
+        <span class="eyebrow">DOSYA 05 ÖN İNCELEME SÜRÜMÜ · KRONOLOJİK BAĞLANTI HALKALARI</span>
+        <h2>1071 Malazgirt ve 1098 Antakya’dan 1204 Kraliçe Tamar’ın Karadeniz Siyasetine</h2>
+        <p>
+          IV. David’in 1099’da haracı kesmesine zemin hazırlayan <strong>1098 Antakya Kuşatması’nı (Dosya 01)</strong>,
+          öncesindeki <strong>1064 Ani–Ahılkelek ve 1071 Malazgirt (Dosya 03)</strong> kırılmasını ve seksen iki yıl
+          sonra torununun kızı <strong>Kraliçe Tamar’ın Nisan 1204 Trabzon Rum İmparatorluğu hamlesini (Dosya 04)</strong>
+          serinin diğer dosyalarında inceleyin.
+        </p>
+      </div>
+      <div class="next-dossier-banner__actions">
+        <a href={withBase('/dosyalar/konstantinopolis-1204/')} class="next-dossier-primary-btn">
+          Altın Çağ’ın Zirvesi · Dosya 04: 1204 &amp; Kraliçe Tamar →
+        </a>
+        <a href={withBase('/dosyalar/malazgirt-1071/')} class="back-catalog-btn">
+          Önceki Kırılma · Dosya 03: Malazgirt 1071 →
+        </a>
+        <a href={withBase('/')} class="back-catalog-btn">Tüm Dosyalar Kataloğu</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .academic-preview-banner {
+    background: linear-gradient(135deg, rgba(217, 155, 78, 0.13), rgba(20, 26, 38, 0.96));
+    border-bottom: 1px solid rgba(217, 155, 78, 0.38);
+    padding: 1.15rem 0;
+  }
+
+  .academic-preview-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.1rem 1.8rem;
+  }
+
+  .academic-preview-banner__copy {
+    flex: 1 1 560px;
+  }
+
+  .academic-preview-banner__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .preview-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .preview-pill--gold {
+    color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.15);
+    border-color: rgba(217, 155, 78, 0.48);
+  }
+
+  .academic-preview-banner__copy p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.62;
+    color: var(--text-primary);
+  }
+
+  .academic-preview-banner__jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .preview-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.52rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.1);
+    border: 1px solid rgba(217, 155, 78, 0.36);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .preview-jump-btn:hover {
+    background: var(--accent-gold);
+    color: #090a0e;
+  }
+
+  @media (max-width: 640px) {
+    .academic-preview-banner {
+      padding: 0.95rem 0;
+    }
+
+    .academic-preview-banner__copy p {
+      font-size: 0.81rem;
+    }
+
+    .preview-jump-btn {
+      font-size: 0.74rem;
+      padding: 0.45rem 0.8rem;
+      white-space: normal;
+    }
+  }
+
+  .next-dossier-banner {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(90deg, rgba(217, 155, 78, 0.08), rgba(44, 197, 179, 0.06));
+  }
+
+  .next-dossier-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .next-dossier-banner h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    margin: 0.6rem 0 0.6rem;
+  }
+
+  .next-dossier-banner p {
+    max-width: 680px;
+    margin: 0;
+  }
+
+  .next-dossier-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .next-dossier-primary-btn {
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e0a354, #c57e2c);
+    color: #090a0e;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    box-shadow: 0 12px 28px rgba(217, 155, 78, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .next-dossier-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(217, 155, 78, 0.36);
+  }
+
+  .back-catalog-btn {
+    padding: 0.85rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .back-catalog-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+</style>
