@@ -394,7 +394,7 @@ export const didgoriMapSteps: MapStep[] = [
       bearing: 14,
     },
     activeRouteIds: ['david-unification-1104-1118'],
-    focusCityIds: ['kutaisi', 'mtskheta', 'digomi', 'tiflis'],
+    focusCityIds: ['kutaisi', 'tiflis', 'mtskheta'],
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1a-gelati-monastery.jpg'),
       badge: 'TARİHÎ ARŞİV FOTOĞRAFI · GELATİ MANASTIRI VE AKADEMİSİ (YKL. 1890)',
@@ -426,7 +426,7 @@ export const didgoriMapSteps: MapStep[] = [
       bearing: -12,
     },
     activeRouteIds: ['david-unification-1104-1118'],
-    focusCityIds: ['antakya-kudus', 'kutaisi', 'mtskheta', 'digomi'],
+    focusCityIds: ['antakya-kudus', 'kutaisi', 'digomi', 'mtskheta'],
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1b-mtskheta-kartli-historic.jpg'),
       badge: '19. YÜZYIL KARTLİ PANORAMASI · MTSKHETA, JVARİ VE KURA VADİSİ',
@@ -490,7 +490,7 @@ export const didgoriMapSteps: MapStep[] = [
       bearing: -8,
     },
     activeRouteIds: ['kipchak-daryal-1118', 'david-unification-1104-1118'],
-    focusCityIds: ['mtskheta', 'dariali', 'kipchak-terek', 'kutaisi'],
+    focusCityIds: ['dariali', 'kipchak-terek', 'mtskheta', 'kutaisi'],
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1d-dariali-gorge-pass.jpg'),
       badge: 'LIBRARY OF CONGRESS PHOTOCHROM · DARYAL GEÇİDİ VE TEREK VADİSİ',
@@ -522,7 +522,7 @@ export const didgoriMapSteps: MapStep[] = [
       bearing: 18,
     },
     activeRouteIds: ['ilghazi-march-1121', 'unjoined-allies-1121'],
-    focusCityIds: ['mardin', 'silvan-erzen', 'erzurum-1121', 'kars-1121', 'trialeti-manglisi', 'gence', 'dvin'],
+    focusCityIds: ['mardin', 'erzurum-1121', 'kars-1121', 'trialeti-manglisi', 'gence', 'dvin', 'silvan-erzen'],
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1e-ilghazi-artuqid-coin-mardin.jpg'),
       badge: 'ARTUKLU HÂKİMİYET MERKEZİ · MARDİN KALESİ (KAL‘ATÜ MÂRDÎN)',
@@ -554,7 +554,7 @@ export const didgoriMapSteps: MapStep[] = [
       bearing: -36,
     },
     activeRouteIds: ['ilghazi-march-1121', 'david-nichbisi-didgori-1121'],
-    focusCityIds: ['trialeti-manglisi', 'didgori', 'digomi', 'mtskheta', 'tiflis'],
+    focusCityIds: ['didgori', 'trialeti-manglisi', 'mtskheta', 'tiflis', 'digomi'],
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1f-didgori-battlefield-ridge.jpg'),
       badge: 'MUHAREBE TOPOGRAFYASI · DİDGORİ DAĞI VE TRİALETİ SIRTI',

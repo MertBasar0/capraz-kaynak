@@ -178,7 +178,209 @@ const mapPayload = JSON.stringify({
     let isSatellite = false;
     let styleReady = false;
     let currentStepIndex = 0;
+    let layoutRaf = 0;
+    const DIRS = [
+      'right',
+      'left',
+      'top',
+      'bottom',
+      'top-right',
+      'bottom-right',
+      'top-left',
+      'bottom-left',
+    ] as const;
+    type LabelDir = (typeof DIRS)[number];
+    const DIR_BASE_PENALTY: Record<LabelDir, number> = {
+      right: 0,
+      left: 4,
+      top: 8,
+      bottom: 10,
+      'top-right': 12,
+      'bottom-right': 14,
+      'top-left': 16,
+      'bottom-left': 18,
+    };
+    const cityById = new Map<string, any>(cities.map((c: any) => [c.id, c]));
     const cityMarkerEls = new Map<string, HTMLElement>();
+    const cityLabelDirs = new Map<string, LabelDir>();
+
+    const setMarkerDir = (el: HTMLElement, cityId: string, dir: LabelDir) => {
+      const prev = cityLabelDirs.get(cityId);
+      if (prev === dir) return;
+      if (prev) el.classList.remove(`hist-marker--dir-${prev}`);
+      el.classList.add(`hist-marker--dir-${dir}`);
+      cityLabelDirs.set(cityId, dir);
+    };
+
+    const candidateRect = (
+      dir: LabelDir,
+      px: number,
+      py: number,
+      w: number,
+      h: number
+    ): { x: number; y: number; w: number; h: number } => {
+      const r = 6;
+      const g = 8;
+      switch (dir) {
+        case 'right':
+          return { x: px + r + g, y: py - h / 2, w, h };
+        case 'left':
+          return { x: px - r - g - w, y: py - h / 2, w, h };
+        case 'top':
+          return { x: px - w / 2, y: py - r - g - h, w, h };
+        case 'bottom':
+          return { x: px - w / 2, y: py + r + g, w, h };
+        case 'top-right':
+          return { x: px + r + 5, y: py - r - 5 - h, w, h };
+        case 'bottom-right':
+          return { x: px + r + 5, y: py + r + 5, w, h };
+        case 'top-left':
+          return { x: px - r - 5 - w, y: py - r - 5 - h, w, h };
+        case 'bottom-left':
+          return { x: px - r - 5 - w, y: py + r + 5, w, h };
+      }
+    };
+
+    const rectOverlapArea = (
+      a: { x: number; y: number; w: number; h: number },
+      b: { x: number; y: number; w: number; h: number },
+      pad = 0
+    ) => {
+      const ox = Math.max(0, Math.min(a.x + a.w + pad, b.x + b.w + pad) - Math.max(a.x - pad, b.x - pad));
+      const oy = Math.max(0, Math.min(a.y + a.h + pad, b.y + b.h + pad) - Math.max(a.y - pad, b.y - pad));
+      return ox * oy;
+    };
+
+    const getMapPadding = () => {
+      const cw = mapEl?.clientWidth || window.innerWidth;
+      if (cw >= 980) {
+        return {
+          top: 64,
+          bottom: 48,
+          left: Math.round(Math.min(540, cw * 0.38)),
+          right: 52,
+        };
+      }
+      return { top: 56, bottom: 20, left: 12, right: 12 };
+    };
+
+    const layoutMarkerLabels = () => {
+      layoutRaf = 0;
+      if (!map || !mapEl) return;
+      const cw = mapEl.clientWidth;
+      const ch = mapEl.clientHeight;
+      if (!cw || !ch) return;
+
+      const step = steps[currentStepIndex];
+      const focusIds: string[] = step?.focusCityIds || [];
+      // Left safe edge: clear of the desktop narrative card (.scrolly-card)
+      const leftSafeEdge = cw >= 980 ? Math.min(556, Math.round(cw * 0.4) + 16) : 10;
+
+      // Project all cities once
+      const projected = new Map<string, { x: number; y: number }>();
+      cities.forEach((c: any) => {
+        const pt = map!.project(c.coords);
+        projected.set(c.id, { x: pt.x, y: pt.y });
+      });
+
+      // Keep unfocused hover tooltips inside visible safe bounds
+      cities.forEach((c: any) => {
+        if (focusIds.includes(c.id)) return;
+        const el = cityMarkerEls.get(c.id);
+        const pt = projected.get(c.id);
+        if (!el || !pt) return;
+        el.classList.remove('is-crowded');
+        setMarkerDir(el, c.id, pt.x > cw * 0.72 ? 'left' : 'right');
+      });
+
+      const focusDots = focusIds
+        .map((id) => {
+          const pt = projected.get(id);
+          return pt ? { id, rect: { x: pt.x - 8, y: pt.y - 8, w: 16, h: 16 } } : null;
+        })
+        .filter(Boolean) as { id: string; rect: { x: number; y: number; w: number; h: number } }[];
+
+      const placedRects: { x: number; y: number; w: number; h: number }[] = [];
+
+      focusIds.forEach((cityId) => {
+        const el = cityMarkerEls.get(cityId);
+        const pt = projected.get(cityId);
+        const city = cityById.get(cityId);
+        if (!el || !pt || !city) return;
+
+        // Hide label if the pin itself sits behind the left story card or off-screen
+        if (pt.x < leftSafeEdge - 14 || pt.x > cw - 8 || pt.y < 52 || pt.y > ch - 28) {
+          el.classList.add('is-crowded');
+          return;
+        }
+
+        const labelEl = el.querySelector<HTMLElement>('.hist-marker__label');
+        const w = Math.max(labelEl?.offsetWidth || 165, 90);
+        const h = Math.max(labelEl?.offsetHeight || 34, 26);
+        const prevDir = cityLabelDirs.get(cityId);
+
+        let bestDir: LabelDir = 'right';
+        let bestRect = candidateRect('right', pt.x, pt.y, w, h);
+        let bestScore = Infinity;
+
+        for (const dir of DIRS) {
+          const rect = candidateRect(dir, pt.x, pt.y, w, h);
+          let score = DIR_BASE_PENALTY[dir] - (dir === prevDir ? 14 : 0);
+
+          // Hard safe-zone bounds (left story card, HUD top bar, bottom legend, right SceneCompass)
+          const compassRightGuard = rect.y > ch * 0.28 && rect.y < ch * 0.72 ? cw - 54 : cw - 14;
+          if (rect.x < leftSafeEdge) score += 5000 + (leftSafeEdge - rect.x) * 45;
+          if (rect.x + rect.w > compassRightGuard) score += 5000 + (rect.x + rect.w - compassRightGuard) * 45;
+          if (rect.y < 68) score += 5000 + (68 - rect.y) * 45;
+          if (rect.y + rect.h > ch - 52) score += 4000 + (rect.y + rect.h - (ch - 52)) * 40;
+
+          // Avoid covering other focused city dots
+          for (const d of focusDots) {
+            if (d.id === cityId) continue;
+            if (rectOverlapArea(rect, d.rect, 4) > 0) {
+              score += 2400;
+            }
+          }
+
+          // Avoid overlapping already-placed higher-priority labels
+          for (const placed of placedRects) {
+            const area = rectOverlapArea(rect, placed, 6);
+            if (area > 0) {
+              score += 1400 + area * 14;
+            }
+          }
+
+          if (score < bestScore) {
+            bestScore = score;
+            bestDir = dir;
+            bestRect = rect;
+          }
+        }
+
+        setMarkerDir(el, cityId, bestDir);
+
+        let rawOverlap = 0;
+        for (const placed of placedRects) {
+          rawOverlap += rectOverlapArea(bestRect, placed, 2);
+        }
+        const compassRightGuard = bestRect.y > ch * 0.28 && bestRect.y < ch * 0.72 ? cw - 54 : cw - 14;
+        const outOfSafeZone =
+          bestRect.x < leftSafeEdge - 4 ||
+          bestRect.x + bestRect.w > compassRightGuard + 4 ||
+          bestRect.y < 60 ||
+          bestRect.y + bestRect.h > ch - 44;
+        const crowded = outOfSafeZone || rawOverlap > bestRect.w * bestRect.h * 0.08;
+        el.classList.toggle('is-crowded', crowded);
+        if (!crowded) {
+          placedRects.push(bestRect);
+        }
+      });
+    };
+
+    const scheduleMarkerLayout = () => {
+      if (layoutRaf) return;
+      layoutRaf = window.requestAnimationFrame(layoutMarkerLabels);
+    };
 
     const syncBasemapPaint = () => {
       if (!map || !styleReady) return;
@@ -363,10 +565,11 @@ const mapPayload = JSON.stringify({
           });
         });
 
-        // Add Historical City HTML Markers
+        // Add Historical City HTML Markers (centered on exact geographic coordinates)
         cities.forEach((city: any) => {
           const el = document.createElement('div');
-          el.className = `hist-marker hist-marker--${city.faction}`;
+          el.className = `hist-marker hist-marker--${city.faction} hist-marker--dir-right`;
+          cityLabelDirs.set(city.id, 'right');
           if (steps[currentStepIndex]?.focusCityIds.includes(city.id)) {
             el.classList.add('is-focused');
           }
@@ -378,10 +581,20 @@ const mapPayload = JSON.stringify({
             </span>
           `;
           cityMarkerEls.set(city.id, el);
-          new maplibregl.Marker({ element: el, anchor: 'left' }).setLngLat(city.coords).addTo(map!);
+          new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(city.coords).addTo(map!);
         });
 
+        map!.setPadding(getMapPadding());
+        map!.jumpTo({
+          center: steps[currentStepIndex].camera.center,
+          zoom: steps[currentStepIndex].camera.zoom,
+          pitch: steps[currentStepIndex].camera.pitch,
+          bearing: steps[currentStepIndex].camera.bearing,
+        });
+        map!.on('move', scheduleMarkerLayout);
+        map!.on('moveend', scheduleMarkerLayout);
         syncBasemapPaint();
+        scheduleMarkerLayout();
       });
     } catch {
       mapEl.innerHTML =
@@ -421,9 +634,11 @@ const mapPayload = JSON.stringify({
           zoom: step.camera.zoom,
           pitch: step.camera.pitch,
           bearing: step.camera.bearing,
+          padding: getMapPadding(),
           duration: 1700,
           essential: true,
         });
+        scheduleMarkerLayout();
       }
     };
 
@@ -437,7 +652,13 @@ const mapPayload = JSON.stringify({
         activateStep(res.index);
       });
 
-    const onResize = () => scroller.resize();
+    const onResize = () => {
+      scroller.resize();
+      if (map) {
+        map.setPadding(getMapPadding());
+      }
+      scheduleMarkerLayout();
+    };
     window.addEventListener('resize', onResize);
 
     stepDots.forEach((btn) => {
@@ -463,6 +684,10 @@ const mapPayload = JSON.stringify({
     }
 
     cleanupFn = () => {
+      if (layoutRaf) {
+        window.cancelAnimationFrame(layoutRaf);
+        layoutRaf = 0;
+      }
       window.removeEventListener('resize', onResize);
       scroller.destroy();
       if (map) {
@@ -844,30 +1069,44 @@ const mapPayload = JSON.stringify({
     opacity: 0.92;
   }
 
-  /* Global styles for dynamically injected MapLibre HTML Markers */
+  /* Global styles for dynamically injected MapLibre HTML Markers (keep .maplibregl-marker position:absolute!) */
   :global(.hist-marker) {
-    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    display: flex;
     align-items: center;
-    gap: 0.45rem;
-    opacity: 0.42;
-    transform: scale(0.9);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    pointer-events: none;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: auto;
+    cursor: pointer;
   }
 
   :global(.hist-marker.is-focused) {
-    opacity: 1;
-    transform: scale(1.04);
-    z-index: 10;
+    z-index: 14;
+  }
+
+  :global(.hist-marker:hover) {
+    z-index: 45;
   }
 
   :global(.hist-marker__dot) {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #d99b4e;
-    border: 2px solid #f3ede2;
+    border: 1.5px solid rgba(243, 237, 226, 0.72);
+    opacity: 0.52;
     box-shadow: 0 0 0 rgba(217, 155, 78, 0.6);
+    transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  :global(.hist-marker.is-focused .hist-marker__dot),
+  :global(.hist-marker:hover .hist-marker__dot) {
+    width: 11px;
+    height: 11px;
+    border-width: 2px;
+    border-color: #f3ede2;
+    opacity: 1;
   }
 
   :global(.hist-marker--crusader .hist-marker__dot),
@@ -893,32 +1132,128 @@ const mapPayload = JSON.stringify({
   }
 
   :global(.hist-marker.is-focused .hist-marker__dot) {
-    box-shadow: 0 0 16px 4px rgba(217, 155, 78, 0.75);
+    box-shadow: 0 0 14px 3px rgba(217, 155, 78, 0.72);
+  }
+
+  :global(.hist-marker--georgian.is-focused .hist-marker__dot) {
+    box-shadow: 0 0 14px 3px rgba(167, 139, 250, 0.72);
+  }
+
+  :global(.hist-marker--seljuk.is-focused .hist-marker__dot),
+  :global(.hist-marker--zengid.is-focused .hist-marker__dot) {
+    box-shadow: 0 0 14px 3px rgba(44, 197, 179, 0.72);
   }
 
   :global(.hist-marker--hydrology.is-focused .hist-marker__dot) {
-    box-shadow: 0 0 16px 4px rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 14px 3px rgba(56, 189, 248, 0.75);
   }
 
   :global(.hist-marker__label) {
+    position: absolute;
     display: flex;
     flex-direction: column;
-    padding: 0.22rem 0.52rem;
+    max-width: 220px;
+    padding: 0.24rem 0.54rem;
     border-radius: 6px;
-    background: rgba(9, 11, 16, 0.84);
-    border: 1px solid rgba(243, 237, 226, 0.16);
-    line-height: 1.18;
+    background: rgba(9, 11, 16, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(243, 237, 226, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    line-height: 1.2;
     white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  /* Only active step's uncrowded focus cities show labels at rest; hover reveals any dot */
+  :global(.hist-marker.is-focused:not(.is-crowded) .hist-marker__label),
+  :global(.hist-marker:hover .hist-marker__label) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 8-direction label placement relative to centered dot */
+  :global(.hist-marker--dir-right .hist-marker__label) {
+    left: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  :global(.hist-marker--dir-left .hist-marker__label) {
+    right: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  :global(.hist-marker--dir-top .hist-marker__label) {
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    text-align: center;
+    align-items: center;
+  }
+
+  :global(.hist-marker--dir-bottom .hist-marker__label) {
+    left: 50%;
+    top: calc(100% + 6px);
+    transform: translateX(-50%);
+    text-align: center;
+    align-items: center;
+  }
+
+  :global(.hist-marker--dir-top-right .hist-marker__label) {
+    left: calc(100% + 3px);
+    bottom: calc(100% + 3px);
+  }
+
+  :global(.hist-marker--dir-bottom-right .hist-marker__label) {
+    left: calc(100% + 3px);
+    top: calc(100% + 3px);
+  }
+
+  :global(.hist-marker--dir-top-left .hist-marker__label) {
+    right: calc(100% + 3px);
+    bottom: calc(100% + 3px);
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  :global(.hist-marker--dir-bottom-left .hist-marker__label) {
+    right: calc(100% + 3px);
+    top: calc(100% + 3px);
+    text-align: right;
+    align-items: flex-end;
   }
 
   :global(.hist-marker__label strong) {
     font-size: 0.74rem;
     color: #f3ede2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 208px;
   }
 
   :global(.hist-marker__label small) {
-    font-size: 0.63rem;
+    font-size: 0.62rem;
     color: #bfb6a6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 208px;
+  }
+
+  :global(.hist-marker:hover .hist-marker__label) {
+    max-width: 290px;
+    border-color: rgba(217, 155, 78, 0.55);
+  }
+
+  :global(.hist-marker:hover .hist-marker__label strong),
+  :global(.hist-marker:hover .hist-marker__label small) {
+    max-width: 276px;
   }
 
   @media (max-width: 760px) {
