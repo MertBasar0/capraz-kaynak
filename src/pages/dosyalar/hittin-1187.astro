@@ -21,6 +21,7 @@ import {
   saladinCommanderProfile,
   saladinUnificationReasons,
   hittinArmySegments,
+  hittinMilitaryComparison,
   hittinChronicleStages,
   hittinActorFates,
   thirdCrusadeFronts,
@@ -72,29 +73,30 @@ import { withBase } from '../../utils/paths';
   />
 
   <ArmyAndKerbogha
-    eyebrow="SAHNE 03 · KOMUTAN KİMLİĞİ, TEREKE VE ÇOK ULUSLU ORDU ANATOMİSİ"
-    title="Selahaddin Eyyûbî Kimdi, 1187 Ordusu Hangi Unsurlardan Oluşuyordu?"
-    lead="12. yüzyıl Zengî–Eyyûbî yönetici elitini bugünkü dışlayıcı ulus-devlet kalıplarına hapsetmeden; birincil vakıf kayıtları, kardeş adları, mali iktâ terimleri (tavâşî, karagulâm, halka) ve 4 Mart 1193 Şam terekesi üzerinden inceleyelim."
+    eyebrow="SAHNE 03 · KOMUTAN KİMLİĞİ, TEREKE, DİVAN YOKLAMASI VE KARŞILAŞTIRMALI ASKERÎ TARİH"
+    title="Selahaddin Eyyûbî Kimdi, 1187 İki Ordu Hangi Askerî Yapılarla Çarpıştı?"
+    lead="12. yüzyıl Zengî–Eyyûbî ve Haçlı ordularını bugünkü ulus-devlet kalıplarına veya tahmini etnik yüzdelere hapsetmeden; Kâdî el-Fâzıl’ın divânü’l-ceyş yoklaması (Receb 577 / Kasım 1181), 26 Haziran 1187 Tell Aşterâ sahra teftişi, Haçlı arrière-ban seferberliği, teçhizat, kuşatma ve lojistik kapasiteleri üzerinden inceleyelim."
     campVisual={hittinHeroVisuals.coalitionCamp}
     commander={saladinCommanderProfile}
     reasonsPanel={saladinUnificationReasons}
     coalition={{
-      pill: 'HITTÎN SAVAŞ NİZAMI (~30.000 ASKER · 12.000 DÜZENLİ İKTÂ SÜVARİSİ)',
-      title: 'Türk–Kürt–Arap Sentezi: 1187 Eyyûbî Ordusunun Bileşimi',
+      pill: '26 HAZİRAN 1187 TELL AŞTERÂ YOKLAMASI (12.000 DÜZENLİ İKTÂLI SÜVARİ + ~14.000+ YARDIMCI UNSUR)',
+      title: 'Divânü’l-Ceyş ve Bölgesel İktâ Kolları: 1187 Eyyûbî Ordusunun Belgeli Yapısı',
       verdictHtml:
-        '<strong>Savaş Nizamı:</strong> Merkezde (<em>Kalb</em>) bizzat Selahaddin ve sarı üniformalı <strong>Halka</strong> muhafızları; sağ kanatta (<em>Meymene</em>) yeğeni <strong>Takıyyüddin Ömer</strong>; sol kanatta (<em>Meysere</em>) eniştesi Erbil Türkmen Beyi <strong>Muzafferüddin Gökböri</strong>.',
-      barAriaLabel: '1187 Hıttîn ordusu etnik ve kurumsal bileşim çubuğu',
+        '<strong>Kaynak Kritiği Notu:</strong> Ortaçağ Eyyûbî askerî defterleri (<em>Kâdî el-Fâzıl → el-Makrîzî, el-Hıtat, I, s. 86</em>) ve <em>İbnü’l-Esîr</em> (<em>el-Kâmil, XI, s. 530</em>) orduyu modern etnik yüzdelerle değil, <strong>askerî-malî statü (<em>halka, tavâşî, karagulâm, mutavvia</em>) ve bölgesel iktâ kontenjanlarına</strong> göre kaydeder. Merkezde Selahaddin, sağ kanatta <strong>Takıyyüddin Ömer</strong>, sol kanatta Erbil Türkmen Beyi <strong>Muzafferüddin Gökböri</strong> yer almıştır.',
+      barAriaLabel: '1187 Tell Aşterâ Eyyûbî ordusu belgeli bölgesel ve kurumsal kontenjan çubuğu',
       segments: hittinArmySegments,
     }}
+    militaryComparison={hittinMilitaryComparison}
   />
 
   <SplitBattleAndFates
     battleHeader={{
-      eyebrow: 'SAHNE 04 · İKİ CEPHE, İKİ KIRILMA ANI (4 TEMMUZ & 2 EKİM 1187)',
-      title: 'Hıttîn Boynuzları ve Kudüs Teslimi: Yan Yana Özgün Kayıtlar',
+      eyebrow: 'SAHNE 04 · ÜÇ KATMANLI ÇAPRAZ OKUMA: HITTÎN, KUDÜS VE SONBAHAR 1187 YANKILARI',
+      title: 'Hıttîn Boynuzları, Kudüs Emân Teslimi ve Diplomatik Mektuplar: Yan Yana Özgün Kayıtlar',
       leadHtml:
-        'Önce <strong>4 Temmuz 1187 Hıttîn</strong>’de kırmızı kraliyet çadırının çöküşünü, ardından <strong>2 Ekim 1187 Kudüs emân teslimi</strong> ile <strong>1099 Haçlı katliamı</strong> arasındaki farkı hem Arapça hem Latince/Frank görgü tanıklarından yan yana okuyun.',
-      toggleBtnLabel: 'Arapça ve Latince Orijinal Metin Satırlarını Göster / Gizle',
+        'Önce <strong>4 Temmuz 1187 Hıttîn</strong> kırılmasını ve <strong>2 Ekim 1187 Kudüs emân teslimini</strong> görgü tanıklarından; ardından <strong>Patrik Heraklius, Ceneviz, Terricus ve <em>Audita tremendi</em> mektuplarını</strong> <strong>Süryani Mihail</strong> ile <strong>Niketas Khoniates</strong>’in Doğu Hristiyan / Bizans kayıtlarıyla yan yana okuyun.',
+      toggleBtnLabel: 'Arapça, Latince ve Ortaçağ Yunancası Orijinal Metin Satırlarını Göster / Gizle',
     }}
     chronicleStages={hittinChronicleStages}
     fatesHeader={{

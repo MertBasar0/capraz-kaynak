@@ -34,7 +34,19 @@ interface Props {
     title: string;
     verdictHtml: string;
     barAriaLabel?: string;
-    segments: typeof defaultSegments;
+    segments: (typeof defaultSegments[number] & { barLabel?: string })[];
+  };
+  militaryComparison?: {
+    pill: string;
+    title: string;
+    leadHtml: string;
+    eastHeader: string;
+    westHeader: string;
+    rows: {
+      aspect: string;
+      eastHtml: string;
+      westHtml: string;
+    }[];
   };
 }
 
@@ -66,7 +78,7 @@ const {
     title: 'Sultan Berkyaruk Komutayı Neden Bizzat Almadı da Kürboğa’ya Verdi?',
     items: defaultReasons,
   },
-  coalition = {
+      coalition = {
     pill: 'KOALİSYON ANATOMİSİ',
     title: 'Bu Ordu Bir "Türk Ordusu" Sayılır mıydı?',
     verdictHtml:
@@ -74,6 +86,7 @@ const {
     barAriaLabel: 'Koalisyon ordusu tahmini bileşim çubuğu',
     segments: defaultSegments,
   },
+  militaryComparison,
 } = Astro.props;
 ---
 
@@ -172,7 +185,7 @@ const {
               style={`--seg-width: ${seg.percent}%; --seg-color: ${seg.color}`}
               data-army-seg={seg.id}
             >
-              <span class="stacked-bar__pct">~%{seg.percent}</span>
+              <span class="stacked-bar__pct">{seg.barLabel || `~%${seg.percent}`}</span>
             </button>
           ))
         }
@@ -198,6 +211,35 @@ const {
         }
       </div>
     </div>
+
+    {
+      militaryComparison && (
+        <div class="mil-comp-box reveal">
+          <div class="mil-comp-box__head">
+            <span class="pill pill--turquoise">{militaryComparison.pill}</span>
+            <h3>{militaryComparison.title}</h3>
+            <p set:html={militaryComparison.leadHtml} />
+          </div>
+
+          <div class="mil-comp-table" role="region" aria-label={militaryComparison.title}>
+            <div class="mil-comp-row mil-comp-row--header">
+              <div class="mil-comp-cell mil-comp-cell--aspect">ASKERÎ BOYUT</div>
+              <div class="mil-comp-cell mil-comp-cell--east">{militaryComparison.eastHeader}</div>
+              <div class="mil-comp-cell mil-comp-cell--west">{militaryComparison.westHeader}</div>
+            </div>
+            {militaryComparison.rows.map((r) => (
+              <div class="mil-comp-row">
+                <div class="mil-comp-cell mil-comp-cell--aspect">
+                  <strong>{r.aspect}</strong>
+                </div>
+                <div class="mil-comp-cell mil-comp-cell--east" set:html={r.eastHtml} />
+                <div class="mil-comp-cell mil-comp-cell--west" set:html={r.westHtml} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -536,12 +578,88 @@ const {
     line-height: 1.6;
   }
 
+  .mil-comp-box {
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(155deg, rgba(16, 21, 31, 0.94), rgba(10, 13, 20, 0.96));
+    border: 1px solid var(--border-subtle);
+  }
+
+  .mil-comp-box__head {
+    margin-bottom: 1.4rem;
+  }
+
+  .mil-comp-box__head h3 {
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    margin: 0.55rem 0 0.5rem;
+  }
+
+  .mil-comp-box__head p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    max-width: 920px;
+  }
+
+  .mil-comp-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .mil-comp-row {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: rgba(9, 11, 17, 0.72);
+    border: 1px solid rgba(243, 237, 226, 0.08);
+  }
+
+  .mil-comp-row--header {
+    padding: 0.65rem 1.15rem;
+    background: rgba(217, 155, 78, 0.08);
+    border-color: rgba(217, 155, 78, 0.25);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+  }
+
+  .mil-comp-row--header .mil-comp-cell--east {
+    color: var(--accent-gold);
+  }
+
+  .mil-comp-row--header .mil-comp-cell--west {
+    color: var(--accent-crimson);
+  }
+
+  .mil-comp-cell {
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+  }
+
+  .mil-comp-cell--aspect strong {
+    color: var(--text-primary);
+    font-size: 0.88rem;
+  }
+
   @media (max-width: 980px) {
     .kerbogha-grid {
       grid-template-columns: 1fr;
     }
     .segments-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mil-comp-row {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+    .mil-comp-row--header {
+      display: none;
     }
   }
 

@@ -761,7 +761,7 @@ export const primarySourcesGuide = [
   {
     name: 'Urfalı Mateos & Süryani Mihail Vekâyinâmeleri',
     side: 'Doğu Hristiyan (Ermeni & Süryani) Kaynakları',
-    desc: 'Bölgenin yerli Hristiyan tanıkları; Kürboğa’nın Urfa önündeki 3 haftalık gecikmesini ve Doğu kiliselerinin Bizans ile Selçuklu idaresi arasındaki gerçek konumunu belgeler.',
+    desc: 'Bölgenin yerli Hristiyan tanıkları; Kürboğa’nın Urfa önündeki 3 haftalık gecikmesini, Antakya kuşatmasını (Süryani Mihail, Livre XV, Ch. VII, nşr. J.-B. Chabot, Tome III, s. 182–185) ve Doğu kiliselerinin Bizans baskısı karşısında Frank ve Türk idaresine bakışını (Livre XVI, Ch. I, s. 222) belgeler.',
   },
   {
     name: 'Kahire Genizası Belgeleri',

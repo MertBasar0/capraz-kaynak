@@ -96,7 +96,7 @@ function truncateText(text: string, maxLen = 210): string {
 }
 
 const antakyaModernRefsText =
-  'Işın Demirkent Haçlı Seferleri Urfa Haçlı Kontluğu Tarihi Abdülkerim Özaydın Sultan Berkyaruk Devri Selçuklu Tarihi Kürboğa Ali Sevim Suriye ve Filistin Selçukluları Tarihi Claude Cahen Osmanlılardan Önce Anadolu Carole Hillenbrand John France Jonathan Riley-Smith Thomas Asbridge Peter Frankopan';
+  'Ebru Altan Antakya Haçlı Prinkepsliği Tarihi Kuruluş Devri Aydın Usta Haçlı Seferlerinde Kuşatma Çıkarların Gölgesinde Haçlı Seferleri Elif Ünal Doğu Akdeniz Şehirleri Işın Demirkent Haçlı Seferleri Urfa Haçlı Kontluğu Tarihi Abdülkerim Özaydın Sultan Berkyaruk Devri Selçuklu Tarihi Kürboğa Ali Sevim Suriye ve Filistin Selçukluları Tarihi Claude Cahen Osmanlılardan Önce Anadolu Carole Hillenbrand John France Jonathan Riley-Smith Thomas Asbridge Peter Frankopan';
 
 export function buildSearchIndex(): SearchEntry[] {
   const entries: SearchEntry[] = [];

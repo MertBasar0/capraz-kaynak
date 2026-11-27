@@ -113,13 +113,13 @@ export const hittinHeroVisuals: {
 export const hittinPrologueConfig = {
   badges: [
     { text: 'DOSYA 02 · ETKİLEŞİMLİ BELGESEL', variant: 'east' as const },
-    { text: '8 BİRİNCİL VEKÂYİNÂME ÇAPRAZ OKUMASI', variant: 'west' as const },
-    { text: 'TOPOGRAFİK HİDROLOJİ & DİVAN ARŞİVİ', variant: 'turquoise' as const },
+    { text: '12 BİRİNCİL KRONİK & DİPLOMATİK BELGE ÇAPRAZ OKUMASI', variant: 'west' as const },
+    { text: 'ASKERÎ TEŞKİLAT, HİDROLOJİ & KAYNAK KRİTİĞİ', variant: 'turquoise' as const },
   ],
   titleMain: 'Susuzluk, Ateş ve Diplomasi:',
   titleAccent: '1187 Hıttîn, Kudüs’ün Geri Alınışı ve III. Haçlı Seferi',
   leadHtml:
-    '1098’de Antakya önünde emîrlerin birbirine düşmesiyle açılan Kudüs yolu, 89 yıl sonra nasıl kapandı? Bir cephenin <em>«Şeytan yalan söyledi!»</em> diyerek kırmızı kraliyet çadırının devrilişini izlediği, karşı cephenin <em>«o gece orada sudan çok kan döküldü»</em> diye yazdığı Hıttîn’i ve 1099 katliamıyla taban tabana zıt 1187 Kudüs teslimini iki tarafın görgü tanıkları nasıl kaydetti?',
+    '1098’de Antakya önünde emîrlerin birbirine düşmesiyle açılan Kudüs yolu, 89 yıl sonra nasıl kapandı? <strong>Surlu William</strong>’ın kaydettiği 1181–1183 siyasi krizinden <strong>Hıttîn Boynuzları</strong>’na, <strong>2 Ekim 1187 Kudüs emân tesliminden</strong> Avrupa’yı sarsan diplomatik mektuplara (<em>Heraklius, Ceneviz Mektubu, Terricus, Audita tremendi</em>) ve <strong>Süryani–Bizans</strong> yankılarına uzanan kırılmayı özgün metinlerle yan yana okuyun.',
   visual: hittinHeroVisuals.prologue,
   chronometer: [
     {
@@ -127,12 +127,12 @@ export const hittinPrologueConfig = {
       desc: 'Kudüs’ün kılıçla düşüşü; parçalı Suriye emirlikleri ve Sünnî–Fâtımî bölünmesi',
     },
     {
-      year: '1144 – 1171',
-      desc: 'Zengî karşı-hamlesi (Urfa’nın fethi) ve Kahire’de Fâtımî Halifeliği’nin ilgası',
+      year: '1144 – 1183',
+      desc: 'Urfa’nın fethi (1144), Fâtımî ilgası (1171), el-Fûle seferi ve ilk Kerek kuşatması (1183)',
     },
     {
-      year: 'Mart 1186',
-      desc: 'Musul Antlaşması ile Kahire–Şam–Halep–Cezîre kıskacının tek komutada birleşmesi',
+      year: 'Mart 1186 – Mayıs 1187',
+      desc: 'Musul Antlaşması ile tek komuta, Kudüs taht darbesi ve 1 Mayıs Cresson baskını',
     },
     {
       year: '4 Temmuz & 2 Ekim 1187',
@@ -148,8 +148,9 @@ export const hittinCities: CityMarker[] = [
   { id: 'halep', name: 'Halep', historicalName: 'Haziran 1183 Birleşme', coords: [37.161, 36.199], faction: 'ayyubid' },
   { id: 'sam', name: 'Şam (Dımaşk)', historicalName: '1154 Nûreddin · 1174 Selahaddin', coords: [36.291, 33.513], faction: 'ayyubid' },
   { id: 'kahire', name: 'Kahire', historicalName: 'Eylül 1171 Fâtımî İlgası', coords: [31.259, 30.049], faction: 'ayyubid' },
-  { id: 'kerek', name: 'Kerek Kalesi', historicalName: 'Renaud Kervan Baskın Üssü', coords: [35.701, 31.181], faction: 'crusader' },
-  { id: 'tell-astera', name: 'Tell Aşterâ (Havran)', historicalName: '26 Haziran 1187 · 30.000 Asker Yoklaması', coords: [36.015, 32.815], faction: 'ayyubid' },
+  { id: 'kerek', name: 'Kerek Kalesi', historicalName: '1181/87 Kervan Baskınları · Kasım 1183 & 1184 Kuşatmaları', coords: [35.701, 31.181], faction: 'crusader' },
+  { id: 'el-fule', name: 'el-Fûle (La Fève / Tubania)', historicalName: 'Ekim 1183 Seferi · Guy’ın Savaştan Kaçışı ve Naiplikten Azli', coords: [35.291, 32.607], faction: 'contested' },
+  { id: 'tell-astera', name: 'Tell Aşterâ (Havran)', historicalName: '26 Haziran 1187 · 12.000 İktâlı Süvari + Gönüllü Yoklaması', coords: [36.015, 32.815], faction: 'ayyubid' },
   { id: 'saffuriye', name: 'Saffûriye Pınarları', historicalName: 'Haçlı Bol Sulu Ordugâhı (~20.000)', coords: [35.279, 32.746], faction: 'hydrology' },
   { id: 'cresson', name: 'Cresson (Ayn Gozeh)', historicalName: '1 Mayıs 1187 İmha Çarpışması', coords: [35.335, 32.712], faction: 'contested' },
   { id: 'ayn-turan', name: 'Ayn Tur‘ân', historicalName: 'Yetersiz Yaz Debisi (3 Temmuz Öğle)', coords: [35.372, 32.775], faction: 'hydrology' },
@@ -299,27 +300,28 @@ export const hittinMapSteps: MapStep[] = [
   },
   {
     id: 'step-kerak-cresson',
-    stepLabel: 'SAHNE 1B · ATEŞKESİN İHLALİ VE İLK ŞOK',
-    dateBadge: 'Kış 1186/87 – 1 Mayıs 1187',
-    locationBadge: 'Kerek Kalesi & Cresson Pınarları (Ayn Gozeh)',
-    title: 'Saray Darbesi, Kervan Baskını ve Cresson Felaketi',
+    stepLabel: 'SAHNE 1B · HITTÎN’E GİDEN SİYASİ VE ASKERÎ KRİZ (1181–1187)',
+    dateBadge: '1181 – 1 Mayıs 1187',
+    locationBadge: 'el-Fûle (La Fève) · Kerek Kalesi · Cresson Pınarları',
+    title: 'Surlu William’dan Estoire d’Eracles’e: el-Fûle Travması, Kerek Kuşatmaları ve Cresson',
     narrative: [
-      'Cüzzamlı Kral IV. Baudouin (ö. 1185) ve çocuk kral V. Baudouin’in (ö. 1186) ölümüyle Kudüs iki hizbe bölündü: Yerli baronların (İbelinler ve Trablus Kontu III. Raymond) müzakereci kanadı ile yeni gelen şahin saray hizbi (Guy de Lusignan, Kerek Lordu Renaud de Châtillon ve Tapınak Üstadı Gérard de Ridefort). Sibylla ve Guy bir oldu-bittiyle taç giyince dışlanan III. Raymond, kendi bölgesi Celile için Selahaddin ile ayrı ateşkes yaptı; Renaud ise yürürlükteki antlaşmayı çiğneyip Kahire–Şam kervanını vurdu ve Kral Guy’ın tazminat emrini dahi reddetti.',
-      '1 Mayıs 1187’de Muzafferüddin Gökböri, Bedreddin Dildirim ve Sârimüddin Kaymaz komutasındaki ~7.000 kişilik Eyyûbî keşif süvarisi, Raymond’dan tek günlük geçiş izniyle Celile’ye girdi. Aynı gün Raymond ile uzlaşmaya giden Haçlı elçi heyetindeki Gérard de Ridefort, Hospitalier Üstadı Roger de Moulins’i korkaklıkla suçlayarak ~140 şövalye ve ~350 piyadeyle Cresson Pınarları’nda 7.000 atlıya saldırdı: Haçlı birliği tamamen imha edildi, Roger de Moulins öldürüldü; sarsılan III. Raymond anlaşmasını bozup Kral Guy’a biat etti.',
+      '<strong>Surlu Başpiskopos William (<em>Willermus Tyrensis, Historia / Chronicon</em>, nşr. Huygens, CCCM 63A)</strong> Hıttîn felaketinin tohumlarını 1181–1183 krizlerinde gösterir: Kerek Lordu Renaud de Châtillon daha <strong>1181/1182 kışında</strong> ateşkes yürürlükteyken Arap kafilesini vurup tazminatı reddetti (XXII, 15 [RHC XXII.14], s. 1026–1028). Eylül–Ekim 1183’te ağır hastalanan cüzzamlı Kral IV. Baudouin’in naip (<em>procurator</em>) atadığı <strong>Guy de Lusignan</strong>, Selahaddin Merc ibn Âmir ovasına girdiğinde <strong>el-Fûle / Ayn Câlût (<em>Fontes Tubaniae / La Fève</em>)</strong> pınarlarına kapanıp sekiz gün savaştan kaçınınca öfkelenen IV. Baudouin, Guy’ı «tedbirsizliği ve mutlak yetersizliği» nedeniyle <strong>Kasım 1183’te naiplikten azletti</strong> (XXII, 26–28, 30, s. 1048–1059); aynı ay Selahaddin Toronlu IV. Humphrey ile Prenses Isabella’nın düğünü sırasında <strong>Kerek Kalesi’ni</strong> 8 mancınıkla kuşattıysa da (XXII, 29 &amp; 31; krş. Ağustos 1184 ikinci kuşatma) kale düşmedi.',
+      'Willermus’un metni 1184 başında (XXIII, 1) kesildikten sonraki hizip parçalanmasını Eski Fransızca zeyiller <strong><em>Estoire d’Eracles</em></strong> (<em>Lyon Eracles</em>, nşr. M. R. Morgan 1982, §§ 1–31, s. 19–44) ve <strong><em>Ernoul Kroniği</em></strong> (nşr. Mas Latrie 1871, ch. XI–XII, s. 120–154) tamamlar: IV. Baudouin (1185) ve çocuk kral V. Baudouin (1186) ölünce Sibylla ve Guy saray darbesiyle taç giydi; dışlanan Trablus Kontu III. Raymond Celile için Selahaddin’le ateşkes yaptı, Renaud ise 1186/87 kış kervanını yağmaladı (<em>Lyon Eracles</em> § 22). <strong>1 Mayıs 1187</strong>’de Gökböri komutasındaki ~7.000 Eyyûbî süvarisi keşfe çıktığında Tapınak Üstadı Gérard de Ridefort ~140 şövalye ve ~350 piyadeyle <strong>Cresson Pınarları</strong>’nda intiharvari bir hücuma kalktı: Birlik imha edildi, Hospitalier Üstadı Roger de Moulins öldürüldü ve sarsılan III. Raymond Kral Guy’a biat etti.',
     ],
     highlightNote: {
-      source: 'Kaynak Özeti · Ernoul Kroniği & İbnü’l-Esîr (el-Kâmil fi’t-Târîh, 20 Safer 583 / 1 Mayıs 1187)',
-      text: 'Cresson’dan yaralı halde yalnızca 3 şövalyeyle kaçabilen Tapınak Üstadı Gérard de Ridefort’un bu küçük düşürücü yenilgiden duyduğu öfke ve III. Raymond’a beslediği kin, iki ay sonra Hıttîn kararını zehirleyecektir.',
+      source:
+        'Doğrudan Alıntı (Çeviri) · Willermus Tyrensis, Chronicon (XXII, 30 [RHC Occ. I, XXII.29], nşr. R. B. C. Huygens, CCCM 63A, 1986, s. 1057)',
+      text: '«Kral [IV. Baudouin], krallık idaresini tevdi ettiği Yafa Kontu’nun [Guy de Lusignan] Tubania pınarlarındaki [el-Fûle] söz konusu seferde ne gayretli ne de basiretli davrandığını ve onun tedbirsizliği ile mutlak yetersizliği yüzünden krallığın neredeyse yıkımın eşiğine geldiğini görerek [...] ona verdiği naiplik yetkisini geri aldı.» — (1183’te su başında kaldığı için görevden alınan Guy, Temmuz 1187’de Saffûriye’de aynı "korkaklık" suçlamasından ürkerek bu kez orduyu susuzluğa sürecektir.)',
       tone: 'west',
     },
     camera: {
-      center: [35.58, 32.08],
+      center: [35.54, 32.16],
       zoom: 7.45,
       pitch: 42,
       bearing: -14,
     },
     activeRouteIds: ['kerak-cresson-raids'],
-    focusCityIds: ['kerek', 'tell-astera', 'cresson', 'kudus'],
+    focusCityIds: ['kerek', 'el-fule', 'cresson', 'tell-astera', 'kudus'],
     visual: {
       src: withBase('/images/arsiv/hittin-1187/step1b-cresson-raid-bl.jpg'),
       badge: 'BRITISH LIBRARY YATES THOMPSON MS 12 · 13. YY',
@@ -461,8 +463,8 @@ export const hittinMapSteps: MapStep[] = [
     locationBadge: 'Akka · Askalân · Zeytin Dağı & Kudüs',
     title: 'Garnizonsuz Kalelerin Çöküşü, Balian’ın Resti ve Katliamsız Teslim',
     narrative: [
-      'Krallığın bütün garnizonları Hıttîn’e götürüldüğü için savunmasız kalan Taberiye (Kontes Eschiva serbestçe uğurlandı), Akka, Yafa, Beyrut ve Mısır kapısı Askalân peş peşe düştü; yalnızca denizden yetişen Montferratlı Conrad sayesinde Sûr kenti tutunabildi. 20 Eylül’de Kudüs önüne gelen Selahaddin, 25 Eylül’de karargâhını Zeytin Dağı – kuzeydoğu surları hattına taşıdı ve 29 Eylül’de lağımcılar surda büyük bir gedik açtı.',
-      'İbnü’l-Esîr ve Ernoul’un aktardığına göre savunma komutanı İbelinli Balian huzura çıktığında Selahaddin ilkin 1099 katliamına karşılık Kudüs’ü kılıçla alacağını söyledi. Balian bunun üzerine son kozunu oynadı: Emân verilmezse içerideki 5.000 Müslüman esiri öldürecekler, Kubbetü’s-Sahra ile Mescid-i Aksâ’yı temellerine dek yıkacaklar ve son neferine kadar çarpışacaklardı. Selahaddin ulemâsıyla istişare ederek sulh ve fidye ile teslimi kabul etti; 2 Ekim 1187 Cuma (Mi‘râc Kandili) Kudüs tek bir sivil katliamı yaşanmadan devralındı.',
+      'Krallığın bütün garnizonları Hıttîn’e götürüldüğü için savunmasız kalan Taberiye (Kontes Eschiva serbestçe uğurlandı), Akka, Yafa, Beyrut, Tibnîn (Toron) ve Mısır kapısı Askalân peş peşe düştü; yalnızca denizden yetişen Montferratlı Conrad sayesinde Sûr kenti tutunabildi. 20 Eylül’de Kudüs’ün batı surları (Davud Kapısı – Tankred Burcu hattı) önüne gelen Selahaddin, buradaki dik vadi ve güçlü tahkimatı görünce 25–26 Eylül gecesi karargâhını Zeytin Dağı – kuzeydoğu surları (Bâbü’l-Amûd / St. Stephen Kapısı – Yehoshafat köşesi) hattına taşıdı: 11–12 ağır mancınık ve <em>arrâde</em>, <em>neft</em> atışı ve yoğun ok baskısı altında <em>dabbâbe</em> siperleriyle yanaşan <strong>1.000 Halep ve Cezîre lağımcısı (<em>nakkâbûn</em>)</strong> iki günde ~30 metrelik sur altını oyup 29 Eylül’de ahşap dikmeleri ateşe vererek suru çökertti.',
+      'İbnü’l-Esîr ve Ernoul’un aktardığına göre savunma komutanı İbelinli Balian huzura çıktığında Selahaddin ilkin 1099 katliamına karşılık Kudüs’ü kılıçla alacağını söyledi. Balian bunun üzerine son kozunu oynadı: Emân verilmezse içerideki 5.000 Müslüman esiri öldürecekler, Kubbetü’s-Sahra ile Mescid-i Aksâ’yı temellerine dek yıkacaklar ve son neferine kadar çarpışacaklardı. Selahaddin ulemâsıyla istişare ederek sulh ve fidye ile teslimi kabul etti; 2 Ekim 1187 Cuma (27 Receb 583) Kudüs katliamsız devralındı ve yerli Doğu Hristiyanları (Süryani, Ermeni, Kıptî, Rum Ortodoks) <em>cizye</em> hukukuyla şehirde bırakıldı.',
     ],
     highlightNote: {
       source: 'Tarihsel Karşılaştırma · 15 Temmuz 1099 ↔ 2 Ekim 1187',
@@ -614,50 +616,107 @@ export const saladinUnificationReasons = {
 
 export const hittinArmySegments = [
   {
-    id: 'turks',
-    label: 'Türk Unsurlar (Memlûk Hassa Alayları + Uç Türkmenleri)',
-    shareText: '%45 – %50',
-    percent: 48,
+    id: 'halqa-egypt-askar',
+    label: 'Sultan Halka-i Hâssa’sı ve Mısır Seferî ‘Askeri',
+    shareText: '~5.000 Düzenli İktâlı/Maaşlı Süvari (12.000 Düzenli Atlının ~%42’si)',
+    barLabel: '5.000 Mısır & Halka',
+    percent: 19,
     color: '#2cc5b3',
     commandNote:
-      'Esediyye & Salâhiyye Memlûkleri (Bozkuş, Kaymaz, Karakuş) + Sol Kanatta Gökböri ve Dildirim Türkmenleri',
+      '1.000 Halka-i Hâssa & Müfredûn (Selahaddin merkezi) + 4.000 Mısır Tavâşî ve Karagulâm Süvarisi',
     detail:
-      'Merkez ve Zengî alaylarındaki Kıpçak/Türk kökenli ağır zırhlı kapıkulu süvarileri ile Muzafferüddin Gökböri ve Bedreddin Dildirim el-Yârûkî komutasındaki hareketli Türkmen atlı okçuları. Vur-kaç ok yağmuruyla Haçlı piyadesini şövalyelerden koparan ana vurucu güç.',
+      'Kâdî el-Fâzıl’ın el-Makrîzî (el-Hıtat, Bulak c. I, s. 86; nşr. E. F. Seyyid, c. I, s. 232–235) içinde korunan Receb 577 / Kasım 1181 Mısır divan yoklaması toplam 8.640 düzenli süvari (111 emîr, 6.976 tam teçhizatlı tavâşî, 1.553 [yazmada 1.153] karagulâm; 3.670.600 dinar iktâ) kaydeder. İskenderiye ve Dimyat sahil emniyeti için yarısı el-Melikü’l-Âdil ile Mısır’da bırakılmış, ~4.000 düzenli atlı Hıttîn seferine katılmıştır (Gibb 1962, s. 74–82; Lev 1999, s. 141–148).',
   },
   {
-    id: 'kurds',
-    label: 'Kürt Emîr ve İktâ Alayları (Ekrâd)',
-    shareText: '%20 – %25',
-    percent: 22,
+    id: 'jazira-mosul-diyarbakr',
+    label: 'el-Cezîre, Musul ve Diyar-ı Bekr Müttefik İktâ Kolları',
+    shareText: '~4.500 – 5.000 Düzenli İktâlı Süvari (12.000 Düzenli Atlının ~%40’ı)',
+    barLabel: '4.750 Cezîre',
+    percent: 18,
     color: '#a78bfa',
     commandNote:
-      'Hakkâriyye (el-Meştûb, Ziyâeddin Îsâ), Hezbâniyye (Ebü’l-Heycâ es-Semîn), Mihrâniyye ve Humeydiyye',
+      'Sol Kanatta Muzafferüddin Gökböri (Harran–Urfa) + Musul/Sincar Zengî ve Mardin/Hısnıkeyfâ Artuklu Kıtaları',
     detail:
-      'Yukarı Mezopotamya ve Zûzânü’l-Ekrâd kuşağından gelen köklü aşiret-iktâ alayları. Hem Hıttîn kanatlarında ağır/orta süvari olarak çarpıştılar hem de Akka ve Kudüs gibi kilit kuşatma ve garnizon komutanlıklarını üstlendiler.',
+      'Mart 1186 Musul Antlaşması sonrasında katılan doğu kanadı: Esediyye–Zengî kapıkulu süvarileri, Türkmen beyleri ve Yukarı Mezopotamya / Zûzânü’l-Ekrâd kuşağındaki köklü Kürt emîr alayları (Hakkâriyye’den Seyfeddin el-Meştûb ve Ziyâeddin Îsâ, Hezbâniyye’den Ebü’l-Heycâ es-Semîn, Mihrâniyye). Hıttîn’de sol kanadı (meysere) ve Kudüs/Akka kuşatma komutanlıklarını üstlendiler.',
   },
   {
-    id: 'arabs',
-    label: 'Arap İktâ Süvarileri ve Bedevî Yardımcı Atlıları',
-    shareText: '%15 – %20',
-    percent: 18,
+    id: 'damascus-aleppo-syria',
+    label: 'Şam ve Halep (Orta–Kuzey Suriye) İktâ Alayları',
+    shareText: '~2.000 – 2.500 Düzenli İktâlı Süvari (12.000 Düzenli Atlının ~%18’i)',
+    barLabel: '2.250 Suriye',
+    percent: 11,
     color: '#d99b4e',
     commandNote:
-      'Mısır/Suriye yerel ecnâdı (Münkızoğulları), Askalânlı Kinâniyye ve Benî Tayy / Cüzâm atlıları',
+      'Sağ Kanatta Takıyyüddin Ömer (Hama) + Şam (~1.000) ve Halep–Tel Bâşir (Bedreddin Dildirim, ~1.000–1.500) Alayları',
     detail:
-      'Mısır ve Suriye iktâ süvarileri ile Ürdün–Havran–Sina kuşağı bedevî birlikleri. Hıttîn’de yan kanat perdelemesi, pınar ve su kuyularının tutulması ile çemberden sızmaya çalışanların takibinde görev aldılar.',
+      'Nûreddin Zengî mirası üzerine kurulu Suriye cündü: Şam’dan ~1.000, Halep ve Kuzey Suriye’den ~1.000–1.500 düzenli iktâ süvarisi (Lyons & Jackson 1982, s. 254–256). 4 Temmuz 1187’de III. Raymond’un hücumuna karşı safları ikiye açıp tekrar kapatan (ferrece lehüm) ve kırmızı çadırla Gerçek Haç’ı düşüren sağ kanat manevrasını yönetti.',
   },
   {
-    id: 'mutavvia',
-    label: 'Şehirli Gönüllüler (Mutavvia), Lağımcılar ve Su Katarı',
-    shareText: '%10 – %12',
-    percent: 12,
+    id: 'auxiliaries-mutavvia-sappers',
+    label: 'Gönüllüler (Mutavvia), Aşiret Atlıları, Lağımcılar ve Lojistik Kol',
+    shareText: '~13.000 – 16.000 Yardımcı Muharip (İktâ Defteri Dışı Unsurlar)',
+    barLabel: '~14.000+ Gönüllü & Yardımcı Unsurlar',
+    percent: 52,
     color: '#d9485f',
     commandNote:
-      '4 Temmuz sabahı kuru çalıları ateşe veren öncüler, Halep/Musul lağımcıları ve 70+ develik su kolu',
+      'Uç Türkmen Okçuları, Kinâniyye / Cüzâm-Tayy Bedevî Süvarileri, Yaya Mutavvia, 1.000 Lağımcı ve 70+ Deve Katarı',
     detail:
-      'Şam, Kahire, Halep ve Musul’dan katılan yaya okçular ve sûfî/fakih gönüllüler (mutavvia), Kudüs surlarında gedik açan istihkâmcılar ve Taberiye Gölü’nden muharebe hattına aralıksız su tulumu taşıyan lojistik kol.',
+      'İbnü’l-Esîr’in (el-Kâmil, XI, s. 530) «12.000 iktâ ve maaş sahibi süvari» kaydının dışında kalan geniş saha halkası: Vur-kaç baskısıyla Haçlı yürüyüş kolunu yavaşlatan Türkmen atlı okçuları, su pınarlarını ve kaçış gediklerini tutan Filistin/Sina Arap aşiretleri (Cüzâm, Sa‘âlibe, Askalân kökenli Kinâniyye), kuru çalıları ateşe veren mutavvia gönüllüleri ve Kudüs surunu oyan Halep–Cezîre lağımcıları (nakkâbûn).',
   },
 ];
+
+export const hittinMilitaryComparison = {
+  pill: 'KARŞILAŞTIRMALI ASKERÎ TARİH MERCEĞİ · HITTÎN VE KUDÜS (1187)',
+  title: 'Eyyûbî ve Haçlı Ordularının Teşkilat, Taktik, Teçhizat, Kuşatma ve Lojistik Karşılaştırması',
+  leadHtml:
+    'Hıttîn ve Kudüs kuşatmasının sonucunu tekil kahramanlıklar değil, iki farklı askerî-kurumsal sistemin arazi ve lojistik üzerindeki çarpışması belirledi (<em>Gibb 1962; Smail 1995; Kedar 1992; Aydın Usta 2015; France 2015</em>):',
+  eastHeader: 'EYYÛBÎ SAVAŞ MEKANİZMASI (~25.000–30.000)',
+  westHeader: 'KUDÜS HAÇLI KRALLIĞI ORDUSU (~20.000)',
+  rows: [
+    {
+      aspect: '1. Ordu Teşkilatı ve Seferberlik',
+      eastHtml:
+        '<strong>Divânü’l-Ceyş ve İktâ Ağı:</strong> Sultan’ın maaşlı <em>Halka-i Hâssa / müfredûn</em> muhafızları (~1.000) etrafında Mısır, Suriye ve Cezîre’den toplanan <strong>12.000 iktâlı düzenli süvari</strong> (<em>tavâşî</em> ve <em>karagulâm</em>) ile ~13.000–16.000 Türkmen, Kürt, Bedevî ve <em>mutavvia</em> yardımcı kuvveti.',
+      westHtml:
+        '<strong>Feodal Hizmet + Tarikatlar + <em>Arrière-ban</em>:</strong> Feodal baronluk kontenjanları ve <strong>Tapınak/Hospitalier</strong> daimî şövalyelerinden oluşan <strong>~1.200 ağır şövalye</strong>, <strong>~3.000–4.000 hafif atlı (<em>turkopol</em>)</strong> ve İngiltere Kralı II. Henry’nin kefaret hazinesiyle kiralanan paralı askerler dahil <strong>~15.000–18.000 piyade</strong> (<em>Libellus</em>, s. 220).',
+    },
+    {
+      aspect: '2. Süvari ve Piyade Doktrini',
+      eastHtml:
+        '<strong>Esnek Kanatlar ve Ateş-Darbe Uyumu:</strong> Hafif atlı okçular (Türkmen ve <em>karagulâm</em>) düşman yürüyüş kolunu uzaktan yıpratıp piyadeyi şövalyeden ayırır; tam zırhlı <em>tavâşî</em> ve memlûk alayları düzeni bozulan hedefe yakın göğüs göğüse darbe indirir.',
+      westHtml:
+        '<strong>«Yürüyen Kale» (<em>Fighting March</em>):</strong> Ağır şövalyeler savaş atlarını (<em>destrier</em>) ok yağmurundan koruyan sıkı mızrakçı ve arbaletçi piyade çemberinin içinde yürür (Öncü: III. Raymond, Merkez: Kral Guy ve Gerçek Haç, Artçı: Balian ve Tapınaklılar). Piyade kalkanı kırıldığı an şövalye atları savunmasız kalır.',
+    },
+    {
+      aspect: '3. Askerî Teçhizat ve Silahlanma',
+      eastHtml:
+        '<strong>Bileşik Yay ve Katmanlı Zırh:</strong> At sırtında yüksek atış hızına sahip geri kıvrımlı bileşik yay (<em>kavs</em>), demir/sert deri <em>cevşen</em> (lamellar), örme zırh (<em>dir‘</em>) veya ipek kapitone <em>kazagand</em>, <em>beyza</em> miğfer, yuvarlak <em>daraka</em> kalkan, kargı, kılıç ve zırh delici <em>debbûs</em> (gürz).',
+      westHtml:
+        '<strong>Ağır Zincir Zırh ve Yaya Arbaleti:</strong> Keçe <em>aketon</em> üzerine tam boy perçinli zincir <em>hauberk</em>, zincir başlık/çorap, yüz maskeli konik veya düz tepeli miğfer, üçgen kalkan ve koltuk altı şok kargısı (<em>couched lance</em>); piyadede <em>gambeson</em>, demir şapka ve bileşik yaydan daha uzun menzilli <strong>arbalet</strong>.',
+    },
+    {
+      aspect: '4. Meydan Muharebesi Taktiği',
+      eastHtml:
+        '<strong>Çevreleme, İklim Kullanımı ve Kapan:</strong> Su kaynaklarını önceden tutma, artçıyı mıhlayarak yürüyüş kolunu susuz <em>Birket Meskene</em>’de durdurma, rüzgâr üstünden çalı yangınıyla duman perdesi kurma ve ağır süvari hücumuna karşı safları açıp kapatma (<em>ferrece lehüm</em>).',
+      westHtml:
+        '<strong>Toplu Şok Hücumu (<em>Conroi</em>):</strong> Düzenli ve dinç zeminde ağır zırhlı şövalye hücumu yıkıcıdır; ancak susuzluk ve duman altında piyadeler kayalıklara kaçınca şövalyeler yalnız kaldı ve Hıttîn Boynuzları’nda yalnızca atlı karşı-hücumlara mecbur bırakıldı.',
+    },
+    {
+      aspect: '5. Kuşatma Teknikleri ve Kale-Kentler',
+      eastHtml:
+        '<strong>Mancınık Baskısı ve Lağımcılık (<em>Nakb</em>):</strong> Kudüs’te 11–12 ağır mancınık ve <em>arrâde</em>, <em>neft</em> (Rum ateşi) ve ok barajıyla sur üstünü sindirirken, <em>dabbâbe / setâir</em> korumasındaki <strong>1.000 Halep–Cezîre lağımcısı</strong> sur temelini kazıp ahşap dikmeleri yakarak 30 metrelik gedik açtı (<em>Aydın Usta 2015</em>).',
+      westHtml:
+        '<strong>Kale-Kent Ağı, Ama Boşaltılan Garnizonlar:</strong> Krallık Yafa–Askalân ve Celile hatlarında güçlü kale-kentlere (<em>Kerek, Tibnîn, Belvoir, İbelin, Bethgibelin, Blanchegarde, Latrun</em>) sahipti; ancak garnizonlar Saffûriye’ye çekildiği için Hıttîn sonrası Sûr hariç çoğu kale kısa sürede düştü.',
+    },
+    {
+      aspect: '6. Lojistik Kapasite ve Su İkmali',
+      eastHtml:
+        '<strong>Deve Su ve Cephane Köprüsü:</strong> Taberiye Gölü’nden <strong>70+ deve katarıyla</strong> ileri hatlara kesintisiz su tulumu ve İmâdüddin’in kaydıyla <strong>400 yük yedek ok</strong> taşındı; stratejik sınır ise iktâ askerlerinin sonbahar hasadında memleketlerine dönme mecburiyetiydi.',
+      westHtml:
+        '<strong>Saffûriye’den Kopuşla Çöken İkmal:</strong> ~20.000 insan ve binlerce atın kavurucu Temmuz sıcağındaki devasa su ihtiyacı taşınabilir kırbalarla karşılanamadı; <em>Ayn Tur‘ân</em> yetersiz, <em>Birket Meskene</em> ise kuru çıkınca lojistik sistem 24 saat içinde çöktü.',
+    },
+  ],
+};
 
 export const hittinChronicleStages: ChronicleStage[] = [
   {
@@ -753,6 +812,46 @@ export const hittinChronicleStages: ChronicleStage[] = [
         '1187 Kudüs teslimi modern bir "koşulsuz serbest bırakma" değildi (nitekim zengin tarikatların fidyesini ödemediği ~15.000 kişi süre sonunda esir sayıldı); ancak 1099’da güvenlik sancağı verilmiş sığınmacıların bile doğrandığı tabloyla kıyaslandığında, <strong>verilen emân sözüne tek bir istisna ve yağma olmaksızın sadık kalınması</strong> bizzat Batı kroniklerinde Selahaddin’i efsaneleştiren tarihsel kırılma oldu.',
     },
   },
+  {
+    id: 'stage-4c-letters-syriac-byzantium',
+    stageBadge: 'KARŞILAŞTIRMA 4C · SONBAHAR 1187: DİPLOMATİK MEKTUPLAR, DOĞU HRİSTİYANLARI VE BİZANS YANKISI',
+    stageTitle: 'Kudüs’ün Düşüşü Doğu Kiliselerinde, Konstantinopolis’te ve Batı Saraylarında Nasıl Karşılandı?',
+    stageLead:
+      ' Kroniklerin dışına çıkıp farklı dinî-kültürel çevrelerin tepkilerini ve diplomatik mektupları yan yana okuduğumuzda çok katmanlı bir tablo belirir: Sol sütunda Süryani Mihail ile Bizans tarihçisi Niketas Khoniates’i; sağ sütunda ise Patrik Heraklius, Cenevizliler, Tapınaklı Terricus ve Papa VIII. Gregorius’un (Audita tremendi) mektuplarını kaynak kritiğiyle karşılaştırın.',
+    east: {
+      pill: 'DOĞU HRİSTİYANLARI & BİZANS SARAYI',
+      date: '1187 – 1190 (ve 1204 Sonrası) · Chabot III, s. 403–405 & CFHB XI/1, s. 409–417, 576',
+      titleHtml: 'Süryani Mihail (<em>Kronik</em>) &amp; Niketas Khoniates (<em>Historia / Oratio 9</em>)',
+      authorDesc:
+        'Antakya Süryani Ortodoks Patriği Mihail’in (nşr. J.-B. Chabot, Tome III, Paris 1905, Livre XXI, Ch. VI, s. 403–406 [Süry. s. 734–735]; krş. XVI.1, s. 222) yerel Doğu Hristiyan tanıklığı ile Bizans devlet adamı Niketas Khoniates’in (CFHB XI/1, nşr. van Dieten 1975, s. 409–410, 416–417, 576–577 & Oratio 9 [6 Ocak 1190], CFHB III, s. 85–101) Bizans–Selahaddin diplomasisi kaydı.',
+      origLang: 'el',
+      origScript:
+        '«[Niketas Khoniates, Historia, CFHB XI/1, s. 416–417 (1204 öncesi katman)]: Κατὰ δὲ τὸν καιρὸν τοῦτον τοῖς τὴν Παλαιστίνην κατασχοῦσι Σαρακηνοῖς καὶ τὰ Ἱεροσόλυμα ἐκπορθήσασιν ἀντικατέστησαν μὲν καὶ Γερμανοί [...] [CFHB XI/1, s. 576 (1204 sonrası karşılaştırma)]: Ἀλλ’ οὐχ οὕτως οἱ τοῦ Ἰσμαὴλ υἱοὶ διεπράξαντο· ὡς γὰρ τὴν Σιὼν ἐχειρώσαντο [...] ὀλίγων χρυσίνων τιμήματος ἕκαστον ἀφέντες ἀπαλλάττεσθαι, τὸ λύτρον μόνον λαβόντες τὴν ὕπαρξιν ἅπασαν τοῖς ἀνθρώποις κατέλιπον [...] οὔτε ξίφει οὔτε πυρὶ οὔτε λιμῷ οὔτε διωγμῷ [...]»',
+      translationParagraphsHtml: [
+        '<strong>[Süryani Mihail · Livre XXI, Ch. VI, Chabot III, s. 403–405]:</strong> Doğu Hristiyanlarının 1187 deneyimi tek renkli değildi: Daha önce Bizans’ın mezhep baskısına kıyasla Frankların ve Türklerin iç inanç sorgulaması yapmadığını belirten Mihail (XVI.1, s. 222), Hıttîn’den hemen sonra Şam, Halep, Harran, Urfa, Âmid, Mardin ve Musul’da yerli Hristiyanların ağır halk hakaretlerine maruz kaldığını saklamaz (s. 404). Kudüs’te ise Selahaddin’in kuzeydoğu surunu yıktığını, <mark class="hl-east">fidye ödeyemeyenlerden 4.000 yaşlı erkek ve kadını karşılıksız azat ettiğini</mark> ve geçici olarak kapatılan Kıyamet Kilisesi kapısında kalan Hristiyanların ağlayarak dua ettiğini yazar (s. 404–405; <em>İmâdüddin s. 141–145</em>, Sultan’ın kiliseyi yıkma teklifini reddedip Süryani, Ermeni, Kıptî ve Rum cemaatleri <em>cizye</em> statüsüyle şehirde bıraktığını tamamlar).',
+        '<strong>[Niketas Khoniates · Bizans–Selahaddin İttifakı ve İki Aşamalı Algı]:</strong> 1187 sonrasında İmparator <strong>II. İsaakios Angelos</strong>, Latin çöküşünü Kutsal Kabir’de Ortodoks imtiyazlarını geri alma fırsatı görerek Selahaddin’le diplomatik ittifak kurdu ve Konstantinopolis’teki <em>Mitaton</em> Camii’nde hutbe okuttu. Ancak <strong>Dimiter G. Angelov’un (2006, s. 49–68)</strong> kanıtladığı üzere Khoniates, <strong>6 Ocak 1190 Epifani Söylevi</strong>’nde (<em>Oratio 9</em>) örtük belagatle bu ittifaka içerideki bürokratik muhalefeti dile getirdi. <strong>Michael Angold’un (2019, s. 156–168)</strong> gösterdiği gibi Khoniates 1204 öncesi metninde 1187’yi hâlâ «Kudüs’ün yağmalanması [<em>Ἱεροσόλυμα ἐκπορθήσασιν</em>]» (s. 417) diye anarken, <mark class="hl-east">Selahaddin’in «yalnızca birkaç altın fidye alıp kimseye kılıç, ateş ve açlık çektirmediği»</mark> yönündeki meşhur övgüsünü (s. 576, bkz. Dosya 04) <strong>Nisan 1204 Haçlı yağmasından sonra</strong> Batılıları mahkûm etmek üzere kaleme almıştır.',
+      ],
+    },
+    west: {
+      pill: 'DİPLOMATİK MEKTUPLAR & PAPALIK FERMANI',
+      date: 'Ağustos – 29 Ekim 1187 · Jaspert 2004 & Stubbs, Gesta II, s. 10–29',
+      titleHtml: 'Heraklius, Ceneviz Mektubu, <em>Terricus</em> &amp; <em>Audita tremendi</em>',
+      authorDesc:
+        'Kudüs düşmeden önce Patrik Heraklius’un Eylül 1187 yardım çağrıları (nşr. B. Z. Kedar, DA 38, 1982, s. 112–122 & N. Jaspert, DA 60, 2004, s. 483–516), Roger of Howden’ın Gesta Regis Henrici Secundi’sinde korunan Ceneviz ve Terricus mektupları (nşr. W. Stubbs, RS 49, Londra 1867, c. II, s. 10–29, 40–41; krş. John H. Pryor, MHR 25/2, 2010, s. 147–168) ve Papa VIII. Gregorius’un Audita tremendi fermanı (29 Ekim 1187; Stubbs II, s. 15–19 / MGH N.S. 5, s. 6–10).',
+      origLang: 'la',
+      origScript:
+        '«[Patrik Heraklius, 4–17 Eylül 1187, nşr. Jaspert 2004, Nr. 2, s. 512, 516]: Preciosissimum lignum dominicum, quod peccatis nostris exigentibus a nobis ablatum est [...] Due tantum supersunt civitates [Iherusalem et Tyrus]... — [Ceneviz Mektubu, Stubbs II, s. 11]: Januenses de communi [...] Ex celebris famae relatu, sanctissime pater, et lugubri civis nostri de ultramarinis partibus redeuntis narratione... — [Terricus, Stubbs II, s. 13]: Quot quantisque calamitatibus ira Dei, nostris peccatis exigentibus, nos in praesenti flagellari permiserit... — [VIII. Gregorius, Audita tremendi, 29 Ekim 1187]: Audita tremendi severitate iudicii, quod super terram Ierusalem divina manus exercuit, tanto sumus nos et fratres nostri horrore confusi...»',
+      translationParagraphsHtml: [
+        '<strong>[1. Kuşatma Öncesi Son Çığlık · Patrik Heraklius (4–20 Eylül 1187, Jaspert 2004, s. 483–516)]:</strong> Kudüs henüz düşmeden, Askalân’ın kaybından hemen sonra Patrik Heraklius Papa III. Urbanus’a (Kedar 1982) ve Batı hükümdarlarına (Jaspert Nr. 2, s. 511–516) iki acil yardım mektubu gönderdi: İbelin, Beyt Nûbâ, Latrun (<em>Castellum Arnaldi</em>), Yafa ve Askalân dahil düşen 33 şehir ve kaleyi tek tek sayıp <mark class="hl-west">«Eldeki son iki şehir [Kudüs ve Sûr] kaldı!»</mark> diye feryat etti <em>(Kaynak kritiği: Jaspert’in yayımladığı diğer sadaka/endüljans mektubu [Nr. 1, s. 508–511] ise Katalonya’da sonradan üretilmiş sahte bir belgedir).</em>',
+        '<strong>[2. Haber Mektupları ve Kaynak Kritiği · Roger of Howden (Stubbs II, s. 10–29) &amp; Pryor (2010)]:</strong> <em>Gesta Regis Henrici Secundi</em>’de peş peşe korunan <strong>Tapınaklı Terricus mektubu</strong> (s. 13–14; ikinci mektup s. 40–41) ile <strong>Cenevizlilerin Papa III. Urbanus’a mektubu</strong> (<em>Januenses de communi</em>, s. 11–13) felaketi Batı’ya duyurdu. Ancak bu metinler ham vakayiname değil, <strong>sıkı kaynak kritiğine tabi tutulması gereken haber ve seferberlik belgeleridir</strong>: Ceneviz mektubu resmî Ceneviz konsül/kançılarya kayıtlarında yer almayıp yalnızca İngiliz/Latin kronik geleneğinde korunmuş, III. Raymond’u suçlayan ve Ceneviz ticari mülk kaygılarını öne çıkaran taraflı bir rapordur; <strong>John H. Pryor (2010, s. 147–168)</strong> da bu külliyat üzerindeki incelemesinde özellikle Batı yazmalarındaki mektupların III. Haçlı Seferi’ni kışkırtmak üzere retorik müdahalelerle (<em>excitationes</em>) yeniden yoğrulduğunu kanıtlamıştır. Bu haber dalgasının zirvesinde <strong>Papa VIII. Gregorius</strong>, <strong>29 Ekim 1187’de <em>Audita tremendi</em></strong> (Stubbs II, s. 15–19) fermanını yayımlayarak <mark class="hl-west">«Kudüs diyarı üzerinde İlahi elin icra ettiği korkunç hükmün şiddeti duyulduğunda...»</mark> sözleriyle tüm Avrupa’yı tövbe ve III. Haçlı Seferi’ne çağırdı.',
+      ],
+    },
+    synthesisBridge: {
+      title: 'Çapraz Okuma Sentezi (4C): Tek Bir Olay, Dört Farklı Siyasi ve Teolojik Mercek',
+      bodyHtml:
+        'Kroniklerin yanına diplomatik mektuplar ve Doğu Hristiyan/Bizans metinleri eklendiğinde 1187’nin küresel sarsıntısı bütünüyle görünür olur: <strong>Patrik Heraklius, Terricus ve Ceneviz mektupları</strong> askeri çöküşü anbean Avrupa’ya taşırken <strong><em>Audita tremendi</em></strong> yenilgiyi Batı Hristiyanlığının günahlarıyla açıklayıp III. Haçlı Seferi’ni başlattı; aynı anda <strong>Konstantinopolis</strong> Selahaddin ile <em>realpolitik</em> ittifak arayışına girdi, <strong>Süryani Mihail</strong> ise iki ateş arasında kalan yerli Doğu Hristiyanlarının hem sarsıntısını hem Kudüs’teki kalıcılığını kaydetti.',
+    },
+  },
 ];
 
 export const hittinActorFates: ActorFate[] = [
@@ -845,12 +944,12 @@ export const thirdCrusadeFronts = [
   },
   {
     id: 'arsuf-beit-nuba',
-    tabTitle: '3. Arsûf ve Beyt Nûbâ Çıkmazı',
-    period: '7 Eylül 1191 – Temmuz 1192 (Kudüs Önünde Stratejik Duvar)',
+    tabTitle: '3. Arsûf, Latrun ve Beyt Nûbâ Çıkmazı',
+    period: '7 Eylül 1191 – Temmuz 1192 (Yafa–Kudüs Kale-Kent Koridoru)',
     summary:
-      'I. Richard filosunun korumasında kıyıdan güneye inerken yaya arbaletçilerle ağır şövalyeleri kenetleyerek Hıttîn hatasını tekrarlamadı ve 7 Eylül 1191 Arsûf Muharebesi’nde taktik saha üstünlüğü elde etti. Ancak Eyyûbî ordusu imha olmadı! Selahaddin derhal strateji değiştirerek Askalân surlarını bizzat yıktırdı, iç bölge ikmal kuyularını tahrip ettirdi ve ordusunu Kudüs tepelerinde diri tuttu.',
+      'I. Richard filosunun korumasında kıyıdan güneye inerken yaya arbaletçilerle ağır şövalyeleri kenetleyerek Hıttîn hatasını tekrarlamadı ve 7 Eylül 1191 Arsûf Muharebesi’nde taktik saha üstünlüğü elde etti. Ancak Eyyûbî ordusu imha olmadı! Selahaddin derhal strateji değiştirerek Mısır kapısı Askalân’ın yanı sıra Yafa–Kudüs güzergâhını kilitleyen Latrun (Toron des Chevaliers / en-Natrûn) ve çevresindeki kale-kentleri bizzat yıktırdı, ikmal kuyularını tahrip ettirdi ve ordusunu Kudüs tepelerinde diri tuttu.',
     keyFact:
-      'I. Richard Kudüs’e 20 km mesafedeki Beyt Nûbâ’ya iki kez (Ocak ve Haziran–Temmuz 1192) sokulmasına rağmen, denizden kopuk bir iç kuşatmada Mısır-Suriye kuvvetlerince çevrileceğini görerek Kudüs’e saldıramadan geri döndü.',
+      'I. Richard, Latrun–Beyt Nûbâ koridorundan Kudüs’e 20 km mesafeye iki kez (Ocak ve Haziran–Temmuz 1192) sokulmasına rağmen, ara kaleleri yıkılmış ve su kaynakları kesilmiş iç kuşatmada Mısır–Suriye kuvvetlerince çevrileceğini görerek Kudüs’e saldıramadan geri döndü.',
   },
   {
     id: 'jaffa-diplomacy',
@@ -935,31 +1034,51 @@ export const hittinPrimarySources = [
     desc: 'Selahaddin’e mesafeli/eleştirel Musul bakışıyla Nûreddin–Selahaddin gerilimini ("şeker kamışı" meclisini) korurken, aynı zamanda el-Melikü’l-Efdal’in Hıttîn’deki ("Kezebe’ş-Şeytân!") tanıklığını en berrak şekilde aktarır.',
   },
   {
-    name: 'Kâdî el-Fâzıl’ın Divan Mektupları (Kitâbü’r-Ravzateyn içinde)',
+    name: 'Kâdî el-Fâzıl’ın Divan Kayıtları (Kitâbü’r-Ravzateyn & Makrîzî el-Hıtat içinde)',
     side: 'Eyyûbî Başveziri ve Devlet Arşivi (1135–1200)',
-    desc: 'Mısır’ın vergi-iktâ dökümlerini (1181 yoklaması), 1187 ordusunun mali sınırlarını ve Bağdat Halifeliği’ne gönderilen resmî fetihnâmeleri içeren birincil bürokratik belgeler.',
+    desc: 'Receb 577 / Kasım 1181 Mısır ordu yoklamasını (8.640 düzenli süvari = 111 emîr, 6.976 tavâşî, 1.553 karagulâm; el-Hıtat, Bulak c. I, s. 86), 1187 seferinin mali sınırlarını ve Bağdat Halifeliği’ne gönderilen fetihnâmeleri içeren birincil bürokratik belgeler.',
+  },
+  {
+    name: 'Surlu William (Willermus Tyrensis — Chronicon / Historia)',
+    side: 'Kudüs Krallığı Başpiskoposu ve Şansölyesi (ykl. 1130–1186)',
+    desc: 'Hıttîn öncesi krallığın iç siyasi çözülmesini, Renaud’nun 1181/82 kervan baskınını (XXII, 15, nşr. R. B. C. Huygens, CCCM 63A, 1986, s. 1026–1028), Guy de Lusignan’ın 1183 naipliği ile el-Fûle (Fontes Tubaniae) seferindeki aczini (XXII, 26–28, 30, s. 1048–1059) ve Kasım 1183 Kerek kuşatmasını (XXII, 29 & 31) ilk elden kaydeder; metin 1184 başında (XXIII, 1, s. 1064) kesilir.',
+  },
+  {
+    name: 'Estoire d’Eracles (Lyon Eracles) & Ernoul Kroniği (Eski Fransızca Zeyiller)',
+    side: 'İbelinli Balian Çevresi ve Outremer Baronluk Geleneği (1184–1197)',
+    desc: 'Surlu William’ın 1184’te kesilen tarihini sürdüren Eski Fransızca zeyiller (La Continuation de Guillaume de Tyr, nşr. M. R. Morgan 1982, §§ 1–46; Chronique d’Ernoul, nşr. L. de Mas Latrie 1871, ch. IX–XV): 1186 taht darbesini, 1186/87 kervan baskınını, Cresson’u, Saffûriye savaş meclisini ve Kudüs emân müzakerelerini içeriden aktarır.',
   },
   {
     name: 'De Expugnatione Terrae Sanctae per Saladinum Libellus',
     side: 'Haçlı / Latin Görgü Tanığı (1187)',
-    desc: 'Hem Meskene–Hıttîn susuzluk ve çalı yangını cehennemini hem de Kudüs kuşatmasını içeriden yaşamış isimsiz bir Latin katılımcının sarsıcı güncesi.',
+    desc: 'Hem ~1.200 şövalye ve ~18.000 piyadelik Haçlı mevcudunu, hem Meskene–Hıttîn susuzluk ve çalı yangını cehennemini hem de Kudüs kuşatmasını içeriden yaşamış isimsiz Latin katılımcının sarsıcı güncesi (nşr. Stevenson 1875; Brewer & Kane 2019).',
   },
   {
-    name: 'Epistola Terrici (Tapınak Preseptörü Terricus’un Mektubu)',
-    side: 'Hıttîn’den Sağ Kurtulan Tapınak Yetkilisi (Temmuz/Ağustos 1187)',
-    desc: 'Felaketten hemen sonra Avrupa krallarına gönderilen acil durum raporu; dağlarda sıkışan Haçlı ordusunu, Gerçek Haç’ın kaybını ve Sûr dışında tüm kentlerin düştüğünü bildirir.',
+    name: 'Roger of Howden (Gesta Regis Henrici Secundi) · Ceneviz Mektubu, Terricus & Audita tremendi',
+    side: 'Diplomatik Haber Mektupları, Papalık Fermanı ve İngiliz Saray Kroniği (1187–1192)',
+    desc: 'William Stubbs neşrinde (Rolls Series 49, Londra 1867, c. II, s. 10–29, 40–41) Hıttîn sonrası Avrupa’ya ulaşan haberleri ve III. Haçlı Seferi hazırlıklarını bir arada korur: Ceneviz mektubu (Januenses de communi, s. 11–13), Tapınak Preseptörü Terricus’un iki mektubu (s. 13–14, 40–41; retorik/metin kritiği için bkz. Pryor 2010) ve Papa VIII. Gregorius’un 29 Ekim 1187 tarihli Audita tremendi fermanı (s. 15–19; MGH N.S. 5, s. 6–10).',
   },
   {
-    name: 'Ernoul Kroniği & Estoire d’Eracles (Eski Fransızca)',
-    side: 'İbelinli Balian’ın Silahtarı / Yerli Baron Çevresi',
-    desc: 'Cresson öncesi elçilik heyetinde bulunan ve Kudüs’ü teslim eden Balian’ın yakın halkasına dayanan kaynak; Saffûriye savaş meclisi ile Kudüs içi müzakerelerin en canlı Frank tanıklığıdır.',
+    name: 'Kudüs Patriği Heraklius’un Yardım Mektupları (Eylül 1187)',
+    side: 'Kuşatma Arifesinde Kudüs’ten Avrupa’ya Gönderilen Acil Çağrılar',
+    desc: 'Askalân’ın düşüşünden hemen sonra ve Kudüs kuşatması kapanmadan önce (4–20 Eylül 1187) Papa III. Urbanus’a (nşr. B. Z. Kedar, DA 38, 1982, s. 112–122) ve Batılı hükümdarlara (nşr. N. Jaspert, DA 60, 2004, Nr. 2, s. 511–516) gönderilen, düşen 33 kale-kenti sayıp «yalnızca iki şehir [Kudüs ve Sûr] kaldı» diye yardım isteyen özgün diplomatik mektuplar.',
+  },
+  {
+    name: 'Süryani Mihail Kroniği (Chronique de Michel le Syrien, XXI.6–7)',
+    side: 'Doğu Hristiyan / Süryani Ortodoks Patrikliği Perspektifi (1126–1199)',
+    desc: 'Çağdaş Antakya Süryani Patriği; 4 Temmuz 1187 Hıttîn bozgununu, Kudüs’ün kuzeydoğu surundan alınışını, 4.000 yaşlı esirin azadını ve zafer sonrasında yerli Doğu Hristiyanlarının hem yaşadığı toplumsal sarsıntıyı hem de Eyyûbî idaresi altındaki statüsünü kaydeder (nşr. ve Fr. çev. J.-B. Chabot, Tome III, Paris 1905, s. 403–410 [Süry. s. 734–737]).',
+  },
+  {
+    name: 'Niketas Khoniates — Historia & 6 Ocak 1190 Epifani Söylevi (Oratio 9)',
+    side: 'Bizans Saray Bürokrasisi ve Doğu Roma Perspektifi (ykl. 1155–1217)',
+    desc: '1187’de Kudüs’ün düşüşünün Bizans’taki yankısını, İmparator II. İsaakios Angelos’un Selahaddin Eyyûbî ile kurduğu ittifakı, buna içeride yöneltilen örtük muhalefeti (Oratio 9, CFHB III, s. 85–101) ve 1204 yağması sonrasında kurgulanan ünlü «1187 Selahaddin – 1204 Latin Haçlıları» karşılaştırmasını belgeler (CFHB XI/1, nşr. J.-L. van Dieten 1975, s. 409–417, 525, 553–554, 576–577).',
   },
   {
     name: 'Itinerarium Peregrinorum et Gesta Regis Ricardi & Ambroise',
     side: 'III. Haçlı Seferi Anglo-Norman Görgü Tanıkları (1191–1192)',
-    desc: 'I. Richard’ın ordusundaki din adamı ve ozanların kaleminden Akka kuşatmasını, Tellü’l-Ayyâdiyye infazlarını, Arsûf yürüyüş düzenini, Beyt Nûbâ çıkmazını ve 1192 barışını anlatır.',
+    desc: 'I. Richard’ın ordusundaki din adamı ve ozanların kaleminden Akka kuşatmasını, Tellü’l-Ayyâdiyye infazlarını, Arsûf yürüyüş düzenini, Latrun–Beyt Nûbâ çıkmazını ve 1192 barışını anlatır.',
   },
 ];
 
 export const hittinModernRefsHtml =
-  '<strong>Çağdaş Araştırmalar:</strong> Benjamin Z. Kedar (<em>“The Battle of Hattin Revisited”</em>, The Horns of Hattin, Yad Izhak Ben-Zvi, 1992; <em>“The Jerusalem Massacre of July 1099 in the Western Historiography of the Crusades”</em>, Crusades 3, 2004), Malcolm C. Lyons &amp; D. E. P. Jackson (<em>Saladin: The Politics of the Holy War</em>, Cambridge University Press, 1982), Ramazan Şeşen (<em>Salâhaddîn Devrinde Eyyûbîler Devleti</em>, İÜ Ed. Fak. Yay., 1983; <em>Salâhaddîn Eyyûbî ve Devri</em>, IRCICA, 2000; TDV İA <em>“Selâhaddîn-i Eyyûbî”</em>), Vladimir Minorsky (<em>Studies in Caucasian History: III. Prehistory of Saladin</em>, Cambridge University Press, 1953), H. A. R. Gibb (<em>The Life of Saladin: From the Works of ‘Imād ad-Dīn and Bahā’ ad-Dīn</em>, Oxford, 1973), Yaacov Lev (<em>Saladin in Egypt</em>, Brill, 1999), Anne-Marie Eddé (<em>Saladin</em>, Flammarion, 2008 / Harvard University Press, 2011), Bernard Hamilton (<em>The Leper King and His Heirs: Baldwin IV and the Crusader Kingdom of Jerusalem</em>, Cambridge University Press, 2000), Peter W. Edbury (<em>The Conquest of Jerusalem and the Third Crusade: Sources in Translation</em>, Ashgate, 1996) ve Işın Demirkent (<em>Haçlı Seferleri</em>, Dünya Yay., 1997).';
+  '<strong>Çağdaş Araştırmalar:</strong> Benjamin Z. Kedar (<em>“The Battle of Hattin Revisited”</em>, The Horns of Hattin, Yad Izhak Ben-Zvi, 1992, s. 190–207; <em>“Ein Hilferuf aus Jerusalem vom September 1187”</em>, Deutsches Archiv, 38, 1982, s. 112–122), Malcolm C. Lyons &amp; D. E. P. Jackson (<em>Saladin: The Politics of the Holy War</em>, Cambridge University Press, 1982), Ramazan Şeşen (<em>Salâhaddîn Devrinde Eyyûbîler Devleti</em>, İÜ Ed. Fak. Yay., 1983; <em>Salâhaddîn Eyyûbî ve Devri</em>, IRCICA, 2000; TDV İA <em>“Selâhaddîn-i Eyyûbî”</em>), H. A. R. Gibb (<em>“The Armies of Saladin”</em>, Cahiers d’Histoire Égyptienne III, 1951 / Studies on the Civilization of Islam, 1962, s. 74–90; <em>The Life of Saladin</em>, Oxford, 1973), Yaacov Lev (<em>Saladin in Egypt</em>, Brill, 1999, s. 141–160), Aydın Usta (<em>Haçlı Seferlerinde Kuşatma</em>, Yeditepe Yayınevi, İstanbul, 2015 [2. bs. 2021]), Elif Ünal (<em>Kudüs Haçlı Krallığı’nda Kale-Kentler</em>, Bilge Kültür Sanat, İstanbul, 2026; <em>“Gazze: Haçlı Seferleri Döneminde Bir Hudut Şehri ve Kalesi (1099–1187)”</em>, Tarih Dergisi, sy. 90, 2026, s. 21–40; <em>“Latrun (Natrun) ve Toron des Chevaliers: Yafa-Kudüs Güzergâhında Strateji ve Hâkimiyet”</em>, Kırklareli Üniv. SBD, 10/1, 2026, s. 111–140; <em>“Bir Ortaçağ Haçlı Kalesi: Tibnîn (Toron) 1099–1187”</em>, Şarkiyat Mecmuası, sy. 41, 2022, s. 123–158), R. C. Smail (<em>Crusading Warfare, 1097–1193</em>, 2. bs., Cambridge University Press, 1995), John France (<em>Hattin</em>, Oxford University Press, 2015), Bernard Hamilton (<em>The Leper King and His Heirs: Baldwin IV and the Crusader Kingdom of Jerusalem</em>, Cambridge University Press, 2000), Anne-Marie Eddé (<em>Saladin</em>, Harvard University Press, 2011), Peter W. Edbury (<em>The Conquest of Jerusalem and the Third Crusade: Sources in Translation</em>, Ashgate, 1996), John H. Pryor (<em>“Two excitationes for the Third Crusade: the letters of brother Thierry of the Temple”</em>, Mediterranean Historical Review, 25/2, 2010, s. 147–168), Nikolas Jaspert (<em>“Zwei unbekannte Hilfsersuchen des Patriarchen Eraclius vor dem Fall Jerusalems (1187)”</em>, Deutsches Archiv für Erforschung des Mittelalters, 60, 2004, s. 483–516), Dimiter G. Angelov (<em>“Domestic Opposition to Byzantium’s Alliance with Saladin: Niketas Choniates and His Epiphany Oration of 1190”</em>, Byzantine and Modern Greek Studies, 30/1, 2006, s. 49–68), Michael Angold (<em>“The Fall of Jerusalem in 1187 to Saladin and its Impact on Byzantine Opinion”</em>, Byzantium and the West: Perception and Reality (11th–15th c.) içinde, ed. N. G. Chrissis vd., Routledge, 2019, s. 156–168), Vladimir Minorsky (<em>Studies in Caucasian History: III. Prehistory of Saladin</em>, Cambridge University Press, 1953) ve Işın Demirkent (<em>Haçlı Seferleri</em>, Dünya Yay., 1997).';
