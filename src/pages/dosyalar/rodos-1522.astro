@@ -1,0 +1,350 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SceneCompass from '../../components/SceneCompass.astro';
+import CinematicPrologue from '../../components/CinematicPrologue.astro';
+import ScrollyMapEngine from '../../components/ScrollyMapEngine.astro';
+import PropagandaLens from '../../components/PropagandaLens.astro';
+import ArmyAndKerbogha from '../../components/ArmyAndKerbogha.astro';
+import SplitBattleAndFates from '../../components/SplitBattleAndFates.astro';
+import TwoCenturyBalance from '../../components/TwoCenturyBalance.astro';
+import {
+  rodosCompassScenes,
+  rodosPrologueConfig,
+  rodosMapSteps,
+  rodosCities,
+  rodosRoutes,
+  rodosLegendItems,
+  rodosRingHighlights,
+  rodosHeroVisuals,
+  rodosPropagandaCases,
+  rodosVerifiedFacts,
+  suleymanCommanderProfile,
+  rodosStrategicReasons,
+  rodosArmySegments,
+  rodosMilitaryComparison,
+  rodosChronicleStages,
+  rodosActorFates,
+  post1522Fronts,
+  rodosPhilologySpotlight,
+  rodosBalanceRows,
+  rodosPrimarySources,
+  rodosModernRefsHtml,
+} from '../../data/rodos1522';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  title="Dosya 06 (Akademik Ön İnceleme Taslağı): 1522 Kanuni Yolu ve Rodos Kuşatması — Çapraz Kaynak"
+  description="Akademik ön inceleme taslağı: 16 Haziran 1522 Üsküdar çıkışından Kütahya, Çine, Bozüyük, Muğla, Sakar Geçidi (Kargasekmez) ve Marmaris İskelesi’ne uzanan «Kanuni Yolu» menzil altyapısı ile 145 günlük Rodos Kuşatması ve 20 Aralık 1522 Ahidnâmesi’nin Osmanlı Türkçesi, Fransızca ve Latince görgü tanıklıklarıyla karşılaştırmalı okuması."
+  ogImage="/images/arsiv/rodos-1522/prologue-rhodes-siege-miniature.jpg"
+  noindex={true}
+>
+  <section class="academic-preview-banner" aria-label="Akademik Ön İnceleme Bilgilendirmesi">
+    <div class="container academic-preview-banner__inner">
+      <div class="academic-preview-banner__copy">
+        <div class="academic-preview-banner__badges">
+          <span class="preview-pill preview-pill--gold">
+            ✦ AKADEMİK ÖN İNCELEME TASLAĞI · PROF. DR. ADNAN ÇEVİK &amp; KANUNİ YOLU PROJESİ İŞ BİRLİĞİ
+          </span>
+          <span class="preview-pill">GENEL KATALOG ÖNCESİ ÖZEL BAĞLANTI</span>
+        </div>
+        <p>
+          Bu çalışma taslağı, genel yayın kataloğuna açılmadan önce görüş, eleştiri ve katkılarınız için özel bağlantı
+          üzerinden paylaşılmaktadır. <strong>Prof. Dr. Adnan Çevik</strong>’in akademik yürütücülüğünü üstlendiği
+          <strong>Muğla «Kanuni Yolu Projesi»</strong> saha bulguları (<em>Gökbel Derbendi, Bozüyük Pınarbaşı Otağı ve Hanı, Muğla Karabağlar Sahrası, Kargasekmez = Sakar Geçidi taş kaldırım yolları ve sarnıçları, Taşhan, Marmaris Kalesi ve 1545 Hafsa Sultan Kervansarayı</em>),
+          <strong>Rodos Seferi Rûznâmesi</strong> (<em>Münşeâtü’s-Selâtîn</em> I / Nuruosmaniye nr. 4317),
+          <strong>Tabîb Ramazan</strong>, <strong>Celâlzâde Mustafa</strong>, <strong>Pîrî Reis</strong> ve karşı cephedeki
+          görgü tanıkları <strong>Jacques de Bourbon (1525)</strong> ile <strong>Jacobus Fontanus (1524)</strong> eşliğinde
+          3B harita üzerinde birleştirilmiştir.
+        </p>
+      </div>
+      <div class="academic-preview-banner__jumps">
+        <a href="#sahne-harita" class="preview-jump-btn">
+          Sahne 01 · 3B Kanuni Yolu &amp; Rodos Haritası ↓
+        </a>
+        <a href="#sahne-kopru-kapisi" class="preview-jump-btn">
+          Sahne 04 · Rûznâme &amp; Bourbon Özgün Metinler ↓
+        </a>
+        <a href="#sahne-bilanco" class="preview-jump-btn">
+          Sahne 06 · Kargasekmez/Ula Saha Tashihi &amp; Kaynakça ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <SceneCompass scenes={rodosCompassScenes} />
+
+  <CinematicPrologue
+    badges={rodosPrologueConfig.badges}
+    titleMain={rodosPrologueConfig.titleMain}
+    titleAccent={rodosPrologueConfig.titleAccent}
+    leadHtml={rodosPrologueConfig.leadHtml}
+    visual={rodosPrologueConfig.visual}
+    chronometer={rodosPrologueConfig.chronometer}
+  />
+
+  <ScrollyMapEngine
+    steps={rodosMapSteps}
+    cities={rodosCities}
+    routes={rodosRoutes}
+    legendItems={rodosLegendItems}
+    ringHighlights={rodosRingHighlights}
+  />
+
+  <PropagandaLens
+    eyebrow="SAHNE 02 · SAYISAL ABARTILAR, ŞANSÖLYE D’AMARAL DAVASI VE KIŞ LOJİSTİĞİ"
+    title="200 Bin Kişilik Ordu Söylemi, İç İhanet İddiası ve 1480 Kış Ezberinin Çöküşü"
+    leadHtml='1522 Rodos Kuşatması, Avrupa matbaalarında basılan ilk güncel kuşatma bültenlerinden 18. yüzyıl Aydınlanma tarihçiliğine kadar pek çok abartı ve dramatik kalıpla anlatıldı. Aşağıdaki dört vakada <strong>"Dönem Söylemi / Yaygın İddia"</strong> ile <strong>"Birincil Kaynak ve Saha Kritiği"</strong> arasında geçiş yaparak kuşatmanın gerçek mekaniğini inceleyin.'
+    cases={rodosPropagandaCases}
+    spotlightVisual={rodosHeroVisuals.propagandaIsleAdam}
+    verifiedBox={{
+      pill: 'DÜRÜST TARİHÇİLİK İLKESİ · İKİ CEPHENİN BİRLEŞTİĞİ ÜÇ SERT TARİHSEL OLGU',
+      title: 'Abartılar Ayıklandığında Osmanlı ve Hospitalier Görgü Tanıklarının Uzlaştığı Üç Temel Gerçek',
+      leadHtml:
+        'Sayısal mübalağaları ve hizip suçlamalarını paranteze aldığımızda <strong>Rodos Seferi Rûznâmesi</strong>, <strong>Tabîb Ramazan</strong>, <strong>Jacques de Bourbon (1525)</strong> ve <strong>Jacobus Fontanus (1524)</strong> şu üç tarihsel olguda tam mutabakat halindedir:',
+      facts: rodosVerifiedFacts,
+    }}
+  />
+
+  <ArmyAndKerbogha
+    eyebrow="SAHNE 03 · KARA–DENİZ MÜŞTEREK HAREKÂTI, LAĞIM OCAĞI VE «TRACE ITALIENNE» BURLARI"
+    title="Genç Kanuni Rodos Kuşatmasını Nasıl Kurdu ve Surlarda Hangi Teknolojiler Çarpıştı?"
+    lead="1480’de yalnızca denizden yüklenip ikmalsiz kalan kuşatmanın aksine 1522 harekâtı; Menteşe kara menzilleri, 700 parçalık donanma, dik mermi yollu humbara havanları ve 50’yi aşkın yeraltı lağım tünelinin İtalyan tipi şevli şövalye burçlarıyla çarpıştığı erken modern bir mühendislik savaşıydı."
+    campVisual={rodosHeroVisuals.coalitionCamp}
+    commander={suleymanCommanderProfile}
+    reasonsPanel={rodosStrategicReasons}
+    coalition={{
+      pill: '1522 MÜŞTEREK SEFER KUVVETLERİ (~50.000–70.000 OSMANLI KARA-DENİZ KUVVETİ KARŞISINDA ~6.500–7.000 KALE SAVUNMACISI)',
+      title: 'Eyalet Sipahileri, Yeniçeri Tüfekendâzları, Balkan Lağımcıları ve 700 Parçalık Donanma',
+      verdictHtml:
+        '<strong>Saha Dengesi:</strong> Rodos’un 8 Dil burcunu savunan ~600 tam zırhlı şövalye, ~1.500–2.000 Batılı paralı arkebüzcü/denizci ve ~4.000 Rum-Latin şehir milisine karşı Osmanlı ordusu sayısal üstünlüğe sahipti; ancak 7 zira kalınlığındaki taş şevler ve Martinengo’nun karşı-lağımları sayısal üstünlüğü tek başına etkisiz kıldı. Kilidi çözen unsur, <strong>Marmaris «Kanuni Yolu» menzil üssünün</strong> kış ortasında bile kuşatmayı besleyebilmesi oldu.',
+      barAriaLabel: '1522 Rodos Seferi Osmanlı müşterek kara-deniz kuvvetleri bileşim çubuğu',
+      segments: rodosArmySegments,
+    }}
+    militaryComparison={rodosMilitaryComparison}
+  />
+
+  <SplitBattleAndFates
+    battleHeader={{
+      eyebrow: 'SAHNE 04 · İKİ DÜŞMAN CEPHE, GÜNÜ GÜNÜNE AYNI KAYIT (EYLÜL – ARALIK 1522)',
+      title: 'Yeraltı Lağım Savaşları (24 Eylül) ve Ahidnâme İle Tahliye (20 Aralık – 2 Ocak): Yan Yana Özgün Kayıtlar',
+      leadHtml:
+        'Önce Rodos burçlarının altını boşluğa çeviren lağım-karşı lağım savaşını ve <strong>24 Eylül 1522 genel yürüyüşünü</strong>; ardından <strong>20 Aralık Ahidnâmesi</strong>, 30 Osmanlı kalafatçısı yardımı ve <strong>Kanuni – Villiers de l’Isle-Adam</strong> görüşmelerini <em>Rodos Seferi Rûznâmesi</em> ile <strong>Jacques de Bourbon (1525)</strong>’un özgün satırlarından yan yana okuyun.',
+      toggleBtnLabel: 'Osmanlı Türkçesi ve 16. Yüzyıl Fransızcası Orijinal Metin Satırlarını Göster / Gizle',
+    }}
+    chronicleStages={rodosChronicleStages}
+    fatesHeader={{
+      eyebrow: 'SAHNE 05 · SULTAN, BÜYÜK ÜSTAT, VEZİRLER VE MÜHENDİSLER',
+      title: '1522 Rodos Kuşatmasının Altı Kilit Aktörüne Sonra Ne Oldu?',
+      leadHtml:
+        'Rodos’tan el öperek ayrılıp sekiz yıl sonra Malta’yı kuran Büyük Üstat’tan, sadrazamlık mührünü alamayınca on dört ay sonra Kahire’de sultanlığını ilan eden Rodos başkomutanı Ahmed Paşa’ya uzanan altı çarpıcı biyografiyi kartları çevirerek inceleyin.',
+      frontLabel: '1522 SEFERİNDEKİ KARARI VE ROLÜ',
+      backLabel: 'SONRAKİ YILLARDAKİ TARİHSEL AKIBETİ',
+      flipBackText: '← 1522’deki Rolüne Geri Dön',
+    }}
+    actors={rodosActorFates}
+  />
+
+  <TwoCenturyBalance
+    eyebrow="SAHNE 06 · MENTEŞE «KANUNİ YOLU» MİRASI, PÎRÎ REİS VE AKDENİZ TERAZİSİ"
+    title="1522 Rodos Fethi Batı Anadolu ve Akdeniz Düzenini Nasıl Değiştirdi?"
+    leadHtml='1522 seferi yalnızca Doğu Akdeniz’deki 213 yıllık Hospitalier üssünü kapatıp İstanbul–İskenderiye deniz damarını güvenceye almakla kalmadı; <strong>Çine–Bozüyük–Muğla–Sakar–Taşhan–Marmaris</strong> hattında bugün hâlâ arazide yürünebilen somut bir <strong>«Kanuni Yolu»</strong> mimari mirası ve <strong>Pîrî Reis’in <em>Kitâb-ı Bahriye</em></strong> haritalarını doğurdu.'
+    explorerVisual={rodosHeroVisuals.post1522PiriReis}
+    tabsAriaLabel="1522 Rodos Seferi Sonrası Dört Tarihsel ve Mekânsal Miras Alanı"
+    fronts={post1522Fronts}
+    philologySpotlight={rodosPhilologySpotlight}
+    balanceHeader={{
+      pill: '1522 – 1565 DOĞU AKDENİZ VE BATI ANADOLU BİLANÇOSU',
+      title: 'Sefer Hedefleri, Lojistik Model ve Uzun Vadeli Sonuçlar',
+      leadHtml:
+        '1291 Akka’nın düşüşünden (Dosya 01 &amp; 02) sonra Rodos’ta kurulan ada devleti, 1522’de Menteşe kara lojistiğiyle birleşen Osmanlı kuşatma gücü karşısında kapandı; ancak emânla korunan tarikat çekirdeği mücadeleyi 1530–1565 Malta hattına taşıdı.',
+      westSideLabel: 'SAİNT-JEAN (HOSPİTALİER) TARİKATI',
+      eastSideLabel: 'OSMANLI İMPARATORLUĞU & MENTEŞE ÜSSÜ',
+    }}
+    rows={rodosBalanceRows}
+    sourcesTitle="Birincil Kaynaklar ve Çağdaş Araştırmalar (Tıklayıp İnceleyin)"
+    sources={rodosPrimarySources}
+    modernRefsHtml={rodosModernRefsHtml}
+  />
+
+  <section class="next-dossier-banner">
+    <div class="container next-dossier-banner__inner reveal">
+      <div>
+        <span class="eyebrow">DOSYA 06 ÖN İNCELEME TASLAĞI · KRONOLOJİK VE SAHA BAĞLANTILARI</span>
+        <h2>1071 Malazgirt Saha Arkeolojisinden 1187 Hıttîn ve 1522 Kanuni Yolu’na</h2>
+        <p>
+          2020–2026 savaş alanı arkeolojisi ve CBS bulgularıyla hazırlanan <strong>1071 Malazgirt Muharebesi (Dosya 03)</strong>
+          ile Saint-Jean (Hospitalier) Tarikatı’nın Kudüs ve Akka evresini ele alan <strong>1187 Hıttîn (Dosya 02)</strong>
+          dosyalarını serinin kataloğunda inceleyebilirsiniz.
+        </p>
+      </div>
+      <div class="next-dossier-banner__actions">
+        <a href={withBase('/dosyalar/malazgirt-1071/')} class="next-dossier-primary-btn">
+          Savaş Alanı Arkeolojisi · Dosya 03: Malazgirt 1071 →
+        </a>
+        <a href={withBase('/dosyalar/hittin-1187/')} class="back-catalog-btn">
+          Şövalyelerin Kudüs Evresi · Dosya 02: Hıttîn 1187 →
+        </a>
+        <a href={withBase('/')} class="back-catalog-btn">Tüm Dosyalar Kataloğu</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .academic-preview-banner {
+    background: linear-gradient(135deg, rgba(217, 155, 78, 0.13), rgba(20, 26, 38, 0.96));
+    border-bottom: 1px solid rgba(217, 155, 78, 0.38);
+    padding: 1.15rem 0;
+  }
+
+  .academic-preview-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.1rem 1.8rem;
+  }
+
+  .academic-preview-banner__copy {
+    flex: 1 1 560px;
+  }
+
+  .academic-preview-banner__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .preview-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .preview-pill--gold {
+    color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.15);
+    border-color: rgba(217, 155, 78, 0.48);
+  }
+
+  .academic-preview-banner__copy p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.62;
+    color: var(--text-primary);
+  }
+
+  .academic-preview-banner__jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .preview-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.52rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.1);
+    border: 1px solid rgba(217, 155, 78, 0.36);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .preview-jump-btn:hover {
+    background: var(--accent-gold);
+    color: #090a0e;
+  }
+
+  @media (max-width: 640px) {
+    .academic-preview-banner {
+      padding: 0.95rem 0;
+    }
+
+    .academic-preview-banner__copy p {
+      font-size: 0.81rem;
+    }
+
+    .preview-jump-btn {
+      font-size: 0.74rem;
+      padding: 0.45rem 0.8rem;
+      white-space: normal;
+    }
+  }
+
+  .next-dossier-banner {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(90deg, rgba(217, 155, 78, 0.08), rgba(44, 197, 179, 0.06));
+  }
+
+  .next-dossier-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .next-dossier-banner h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    margin: 0.6rem 0 0.6rem;
+  }
+
+  .next-dossier-banner p {
+    max-width: 680px;
+    margin: 0;
+  }
+
+  .next-dossier-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .next-dossier-primary-btn {
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e0a354, #c57e2c);
+    color: #090a0e;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    box-shadow: 0 12px 28px rgba(217, 155, 78, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .next-dossier-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(217, 155, 78, 0.36);
+  }
+
+  .back-catalog-btn {
+    padding: 0.85rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .back-catalog-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+</style>
