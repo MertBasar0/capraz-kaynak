@@ -24,6 +24,7 @@ const dossier01Href = withBase('/dosyalar/antakya-1098/');
 const dossier02Href = withBase('/dosyalar/hittin-1187/');
 const dossier03Href = withBase('/dosyalar/malazgirt-1071/');
 const dossier04Href = withBase('/dosyalar/konstantinopolis-1204/');
+const dossier05Href = withBase('/dosyalar/didgori-1121/');
 const methodologyHref = withBase('/metodoloji/');
 const isHome = currentPath === homeHref || currentPath === homeHref.replace(/\/$/, '');
 const canonicalUrl = new URL(currentPath, Astro.site || 'https://caprazkaynak.basarlabs.com.tr').toString();
@@ -165,6 +166,12 @@ const ogImageUrl = new URL(
             <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>04<span class="nav-sublabel">: Konstantinopolis 1204</span>
           </a>
           <a
+            href={dossier05Href}
+            class:list={['site-nav__link', { active: currentPath.includes('didgori-1121') }]}
+          >
+            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>05<span class="nav-sublabel">: Didgori 1121</span>
+          </a>
+          <a
             href={methodologyHref}
             class:list={['site-nav__link', { active: currentPath.includes('metodoloji') }]}
           >
@@ -208,6 +215,7 @@ const ogImageUrl = new URL(
           <a href={dossier02Href}>Dosya 02: Hıttîn 1187</a>
           <a href={dossier03Href}>Dosya 03: Malazgirt 1071</a>
           <a href={dossier04Href}>Dosya 04: Konstantinopolis 1204</a>
+          <a href={dossier05Href}>Dosya 05: Didgori 1121</a>
           <a href={`${homeHref}#ataturk-kosesi`}>Atatürk Köşesi</a>
           <a href={methodologyHref}>Kaynak Kritiği İlkeleri</a>
           <button type="button" class="footer-search-btn" data-open-site-search>
@@ -329,8 +337,9 @@ const ogImageUrl = new URL(
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: min(100% - 2rem, 1360px);
     height: 68px;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .brand {
@@ -370,13 +379,13 @@ const ogImageUrl = new URL(
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
+    gap: 0.14rem;
   }
 
   .site-nav__link {
-    padding: 0.38rem 0.56rem;
+    padding: 0.36rem 0.48rem;
     border-radius: 999px;
-    font-size: 0.77rem;
+    font-size: 0.74rem;
     font-weight: 500;
     color: var(--text-secondary);
     white-space: nowrap;
@@ -502,7 +511,7 @@ const ogImageUrl = new URL(
     display: none;
   }
 
-  @media (max-width: 1380px) {
+  @media (max-width: 1420px) {
     .nav-sublabel,
     .site-search-btn__kbd {
       display: none;
@@ -511,14 +520,14 @@ const ogImageUrl = new URL(
       display: none;
     }
     .site-header__inner {
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
     .site-nav {
-      gap: 0.16rem;
+      gap: 0.14rem;
     }
     .site-nav__link {
-      padding: 0.32rem 0.48rem;
-      font-size: 0.73rem;
+      padding: 0.32rem 0.44rem;
+      font-size: 0.72rem;
     }
     .site-search-btn {
       padding: 0.32rem 0.5rem;
@@ -527,7 +536,7 @@ const ogImageUrl = new URL(
     }
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 740px) {
     .nav-dosya-prefix,
     .site-search-btn__text {
       display: none;
@@ -536,33 +545,50 @@ const ogImageUrl = new URL(
       display: inline;
     }
     .site-header__inner {
-      width: min(100% - 1rem, var(--max-width));
-      gap: 0.22rem;
+      width: min(100% - 0.9rem, var(--max-width));
+      gap: 0.18rem;
     }
     .brand {
-      gap: 0.3rem;
+      gap: 0.26rem;
     }
     .brand__mark {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
     }
     .brand__text strong {
-      font-size: 0.58rem;
+      font-size: 0.55rem;
       letter-spacing: 0.02em;
     }
     .site-nav {
-      gap: 0.06rem;
+      gap: 0.04rem;
     }
     .site-nav__link {
-      padding: 0.22rem 0.26rem;
-      font-size: 0.6rem;
+      padding: 0.2rem 0.23rem;
+      font-size: 0.58rem;
     }
     .site-search-btn {
-      width: 25px;
-      height: 25px;
+      width: 24px;
+      height: 24px;
       padding: 0;
-      margin-left: 0.04rem;
+      margin-left: 0.03rem;
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand__text {
+      display: none;
+    }
+    .brand__mark {
+      width: 26px;
+      height: 26px;
+    }
+    .site-nav {
+      gap: 0.05rem;
+    }
+    .site-nav__link {
+      padding: 0.22rem 0.28rem;
+      font-size: 0.6rem;
     }
   }
 

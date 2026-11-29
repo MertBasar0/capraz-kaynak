@@ -3,10 +3,10 @@ import { withBase } from '../utils/paths';
 
 const indexUrl = withBase('/search-index.json');
 const quickChips = [
+  { label: '1121 Didgori & Kıpçaklar', query: 'Didgori' },
+  { label: 'Tiflis Ahitnamesi', query: 'Tiflis Ahitnamesi' },
   { label: '1074 Partskhisi', query: 'Partskhisi' },
   { label: 'Didi Turkoba', query: 'Didi Turkoba' },
-  { label: 'Sıbt İbnü’l-Cevzî', query: 'Sıbt İbnü’l-Cevzî' },
-  { label: 'Dorylaeum & Krya Pege', query: 'Krya Pege' },
   { label: 'Kürboğa', query: 'Kürboğa' },
   { label: 'Hıttîn & Su Tuzağı', query: 'Birket Meskene' },
 ];
@@ -418,13 +418,13 @@ const quickChips = [
       const normTokens = normFull ? normFull.split(/\s+/).filter(Boolean) : [];
 
       if (!normTokens.length) {
-        // Varsayılan önerilen kayıtlar: 3 canlı dosya + Partskhisi + Didgori + Metodoloji
+        // Varsayılan önerilen kayıtlar: 5 canlı dosya + Metodoloji
         const featuredIds = [
+          'dossier-didgori-1121',
+          'dossier-konstantinopolis-1204',
           'dossier-malazgirt-1071',
-          'malazgirt-1074-partskhisi-battle',
           'dossier-hittin-1187',
           'dossier-antakya-1098',
-          'dossier-didgori-1121',
           'page-metodoloji',
         ];
         currentItems = featuredIds

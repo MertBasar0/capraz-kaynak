@@ -31,7 +31,7 @@ export const didgoriHeroVisuals: {
     src: withBase('/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg'),
     badge: 'GELATİ MANASTIRI KRALİYET BÂNİ FRESKİ · KUTAİSİ',
     caption:
-      'Sol Elinde Kurduğu Gelati Katedrali’nin Mimari Maketini, Sağ Elinde Vakfiye Fermanını Taşıyan Gürcistan Kralı Kurucu IV. David (Davit Ağmaşenebeli, س. 1089–1125): Kuzey Duvarı Bâni Tasviri',
+      'Sol Elinde Kurduğu Gelati Katedrali’nin Mimari Maketini, Sağ Elinde Vakfiye Fermanını Taşıyan Gürcistan Kralı Kurucu IV. David (Davit Ağmaşenebeli, hük. 1089–1125): Kuzey Duvarı Bâni Tasviri',
     credit:
       'Gelati Manastırı Meryem’in Doğuşu Katedrali Kuzey Duvarı Freski, Kutaisi; Gürcistan Ulusal Arşivi Keşif Heyeti Fotoğrafı (Kamu Malı)',
     isEngraving: false,
@@ -68,7 +68,7 @@ export const didgoriHeroVisuals: {
     src: withBase('/images/arsiv/didgori-1121/tbilisi-baths-mosque-prokudin.jpg'),
     badge: 'PROKUDİN-GORSKİ ERKEN RENKLİ ARŞİVİ · ESKİ TİFLİS CAMİİ, HAMAMLAR VE METEKHİ',
     caption:
-      'Sololaki Sırtlarından Eski Tiflis’in Çok Dinli Dokusu: Kura Kıyısında Camii, Abanotubani («İsmâil Hamamı») Kükürtlü Hamamlar Mahalli, Kiliseler ve Metekhi Kayalığı — İbnü’l-Ezrak’ın 1153’te Bizzat Gördüğü 1122 Ahitnamesinin Mekânsal Mirası',
+      'Sololaki Sırtlarından Eski Tiflis’in Çok Dinli Dokusu: Kura Kıyısında Camii, Abanotubani («İsmâil Hamamı») Kükürtlü Hamamlar Mahalli, Kiliseler ve Metekhi Kayalığı — İbnü’l-Ezrak’ın 1153’te Bizzat Gördüğü 1122 Tiflis Ahitnamesi’nin Mekânsal Mirası',
     credit:
       'Sergey Mihayloviç Prokudin-Gorski Koleksiyonu, Library of Congress, LC-DIG-prokc-21562 (ykl. 1905–1915, Kamu Malı)',
     objectPosition: 'center 58%',
@@ -85,35 +85,32 @@ export const didgoriHeroVisuals: {
 
 export const didgoriPrologueConfig = {
   badges: [
-    { text: 'DOSYA 05 · AKADEMİK İŞ BİRLİĞİ BELGESELİ', variant: 'gold' as const },
-    { text: 'DOÇ. DR. AYŞE BEYZA ERCAN DANIŞMANLIĞI & GÜRCÜCE ÇEVİRİLERİ', variant: 'crimson' as const },
+    { text: 'DOSYA 05 · ETKİLEŞİMLİ BELGESEL', variant: 'east' as const },
+    { text: 'AKADEMİK DANIŞMANLIK & GÜRCÜCE ÇEVİRİ: DOÇ. DR. AYŞE BEYZA ERCAN', variant: 'west' as const },
     { text: 'KLASİK GÜRCÜCE, ARAPÇA, LATİNCE & ERMENİCE KAYITLAR', variant: 'turquoise' as const },
   ],
   titleMain: 'Dar Boğazda Koalisyon ve Kıpçak Hamlesi:',
   titleAccent: 'IV. David, 12 Ağustos 1121 Didgori Zaferi ve 1122 Tiflis',
   leadHtml:
-    '1080 <em>Didi Turkoba</em> sarsıntısıyla ormanlara çekilen ve Büyük Selçuklu hazinesine haraç ödeyen Gürcistan Krallığı, otuz yıl içinde nasıl Kuzey Kafkasya’dan <strong>Şaragan/Şaruhan oğlu Atrak</strong> liderliğindeki Kıpçakları indirip <strong>12 Ağustos 1121’de Didgori’de</strong> Necmeddin İlgazi koalisyonunu üç saatte dağıttı; ertesi yıl (<strong>1122</strong>) dört asırlık İslam idaresindeki <strong>Tiflis’i</strong> ele geçirirken Müslüman ahaliye nasıl Bağdat’ta bile gıpta edilen bir kent ahitnamesi tanıdı? <em>Kartlis Tskhovreba</em>, <strong>İbnü’l-Esîr</strong>, <strong>İbnü’l-Ezrak</strong> ve <strong>Şansölye Walter</strong>’ın özgün satırlarını yan yana okuyun.',
+    '1080 <em>Didi Turkoba</em> («Büyük Türk İstilası») sarsıntısıyla ormanlara çekilen ve Büyük Selçuklu hazinesine haraç ödeyen Gürcistan Krallığı, otuz yıl içinde nasıl Kuzey Kafkasya’dan <strong>Şaragan/Şaruhan oğlu Atrak</strong> liderliğindeki Kıpçakları indirip <strong>12 Ağustos 1121’de Didgori’de</strong> Necmeddin İlgazi koalisyonunu üç saate kalmadan dağıttı; ertesi yıl (<strong>1122</strong>) dört asırlık İslam idaresindeki <strong>Tiflis’i</strong> ele geçirirken Müslüman ahaliye nasıl Bağdat’ta bile gıpta edilen <strong>Tiflis Ahitnamesi</strong>’ni tanıdı? <em>Kartlis Tskhovreba</em>, <strong>İbnü’l-Esîr</strong>, <strong>İbnü’l-Ezrak</strong>, <strong>Urfalı Mateos</strong> ve <strong>Şansölye Walter</strong>’ın özgün satırlarını yan yana okuyun.',
   visual: didgoriHeroVisuals.prologue,
   chronometer: [
     {
-      value: '1089 & 1104',
-      label: 'Tahta Çıkış & Ruisi-Urbnisi',
-      detail: '16 yaşındaki IV. David’in tacı devralışı, kilise reformu ve Giorgi Çkondideli vezirliği',
+      year: '1089 & 1104',
+      desc: '16 yaşındaki IV. David’in tahta çıkışı, Ruisi–Urbnisi kilise reformu ve Giorgi Çkondideli vezirliği',
     },
     {
-      value: '1118',
-      label: 'Daryal & Kıpçak İskânı',
-      detail: 'Aileleriyle yerleştirilen Kıpçaklardan 40.000 seçkin savaşçı ve ~5.000 kişilik hükümdar maiyeti',
+      year: '1118',
+      desc: 'Daryal Geçidi’nden yerleştirilen Kıpçaklardan 40.000 seçkin savaşçıdan oluşan ordu ve ~5.000 kişilik maiyet',
     },
     {
-      value: '12 Ağustos 1121',
-      label: 'Didgori Zaferi',
-      detail: 'Trialeti–Manglisi–Didgori boğazında İlgazi ve Dübeys koalisyonunun üç saatte bozgunu',
+      year: '12 Ağustos 1121',
+      desc: 'Didgori Zaferi («Dzlevay Sakvirveli»): Dar boğazda İlgazi–Dübeys koalisyonunun üç saate kalmadan bozgunu',
+      active: true,
     },
     {
-      value: '1122 (Ertesi Yıl)',
-      label: 'Tiflis’in Ele Geçirilmesi',
-      detail: '400 yıllık emirlik sonrası Tiflis’in alınışı, yeni kraliyet ikametgâhı ve çok dinli kent ahitnamesi',
+      year: '1122 (Ertesi Yıl)',
+      desc: '400 yıllık emirlik sonrası Tiflis’in alınışı, yeni kraliyet merkezi ve Müslümanlara tanınan Tiflis Ahitnamesi',
     },
   ],
 };
@@ -220,7 +217,7 @@ export const didgoriCities: CityMarker[] = [
   {
     id: 'didgori',
     name: 'Didgori Dağı & Niçbisi Boğazı',
-    historicalName: '12 Ağustos 1121 «Dzlevay Sakvirveli» · Üç Saatlik Kırılma',
+    historicalName: '12 Ağustos 1121 «Dzlevay Sakvirveli» (Mucizevi Zafer) · Üç Saatlik Kırılma',
     coords: [44.51081, 41.76036],
     faction: 'georgian',
   },
@@ -234,7 +231,7 @@ export const didgoriCities: CityMarker[] = [
   {
     id: 'tiflis',
     name: 'Tiflis (Narikala & İsmâil Hamamı)',
-    historicalName: '1122 Ele Geçirilişi · Kraliyet İkametgâhı & Çok Dinli Kent Ahitnamesi',
+    historicalName: '1122 Ele Geçirilişi · Kraliyet İkametgâhı & Tiflis Ahitnamesi',
     coords: [44.80861, 41.68778],
     faction: 'ayyubid',
   },
@@ -262,7 +259,7 @@ export const didgoriCities: CityMarker[] = [
   {
     id: 'ani-1124',
     name: 'Ani (Şeddâdî Sınır Metropolü)',
-    historicalName: 'Ağustos 1124 IV. David’e Teslimi & İvane Orbeliani İdaresi',
+    historicalName: 'Ağustos 1124 IV. David Tarafından Alınışı & Abulet–İvane Orbeliani İdaresi',
     coords: [43.57278, 40.5075],
     faction: 'georgian',
   },
@@ -376,9 +373,9 @@ export const didgoriMapSteps: MapStep[] = [
     stepLabel: 'SAHNE 1A · «DİDİ TURKOBA» VE 1089 TAÇ DEVRİ',
     dateBadge: '1080 – 1089',
     locationBadge: 'Kutaisi · Gelati · Kartli · Kura ve İori Vadileri',
-    title: 'Büyük Türk Akınları («Didi Turkoba»), 1088 Depremi ve On Altı Yaşındaki Kral',
+    title: 'Büyük Türk İstilası («Didi Turkoba»), 1088 Depremi ve On Altı Yaşındaki Kral',
     narrative: [
-      '1080 yılından itibaren Emîr Ahmed’in Kuvel (Kvelistsikhe) zaferi ve ardından Türkmen boylarının Kura–İori vadilerine yaylak-kışlak düzeniyle yerleşmesi, Gürcü kroniğinin <strong>«Didi Turkoba» (დიდი თურქობა — Büyük Türk Dönemi)</strong> adını verdiği derin bir demografik sarsıntı başlattı. Kral II. Giorgi İsfahan’a gidip Sultan Melikşah’a yıllık haraç (<em>harâc / ხარაჯაჲ</em>) ödemeyi kabul etti; üstelik 1088 Paskalya günü Cavaheti–Tmogvi hattını yıkan şiddetli deprem ülkeyi büsbütün ıssızlaştırdı.',
+      '1080 yılından itibaren Emîr Ahmed’in Kuvel (Kvelistsikhe) zaferi ve ardından Türkmen boylarının Kura–İori vadilerine yaylak-kışlak düzeniyle yerleşmesi, Gürcü kroniğinin <strong>«Didi Turkoba» (დიდი თურქობა — Büyük Türk İstilası)</strong> adını verdiği derin bir demografik sarsıntı başlattı. Kral II. Giorgi İsfahan’a gidip Sultan Melikşah’a yıllık haraç (<em>harâc / ხარაჯაჲ</em>) ödemeyi kabul etti; üstelik 1088 Paskalya günü Cavaheti–Tmogvi hattını yıkan şiddetli deprem ülkeyi büsbütün ıssızlaştırdı.',
       'Bu çöküş ortasında II. Giorgi <strong>1089 yılında</strong> çekilerek tacı 16 yaşındaki tek oğlu <strong>IV. David’e</strong> kendi elleriyle giydirdi. Batı Gürcistan’daki <strong>Kutaisi</strong> merkezinden hareket eden genç kral, küçük çevik birliklerle Kartli’ye güveni geri getirirken asi feodal beylerin en güçlüsü Trialeti–Kldekari <em>eristav</em>ı <strong>IV. Liparit Bagvaşi</strong>’yi etkisizleştirip Bizans’a sürgün ederek iç otoriteyi kurdu.',
     ],
     highlightNote: {
@@ -474,13 +471,13 @@ export const didgoriMapSteps: MapStep[] = [
     locationBadge: 'Mtskheta · Cvari Geçidi · Daryal (Alan Kapısı) · Terek Ovası',
     title: 'Şaragan/Şaruhan Oğlu Atrak, 40.000 Seçkin Kıpçak Savaşçı ve Hükümdar Maiyeti',
     narrative: [
-      'Fethedilen kaleleri tutmak ve tarım üreticisi Gürcü köylüsünü topraktan koparmadan Selçuklu süvarisiyle boy ölçüşecek daimî bir atlı ordu kurmak gerekiyordu. Kiev Büyük Knezi <strong>Vladimir Monomach</strong>’ın seferleriyle Kuzey Kafkasya bozkırlarına çekilen Kıpçak başbuğu <strong>Şaragan/Şaruhan oğlu Atrak (Otrok)</strong>’ın kızı <strong>Kraliçe Guranduht</strong> ile evli olan IV. David, bu akrabalık bağını stratejik bir devlet projesine dönüştürdü.',
-      '<strong>1118’de</strong> veziri Giorgi Çkondideli ile birlikte <strong>Daryal Geçidi</strong>’ni (<em>Alan Kapısı</em>) aşan IV. David, Osetler (Alanlar) ile Kıpçakları barıştırıp geçit kalelerini kontrol altına aldı ve kayınpederi Atrak’a bağlı Kıpçak topluluklarını aileleriyle birlikte Gürcistan’a yerleştirdi. Bu ailelerin içinden doğrudan krala bağlı <strong>40.000 seçkin Kıpçak savaşçı</strong> donatıldı; ayrıca <strong>yaklaşık 5.000 kişilik savaşta eğitilmiş seçkin ve güvenilir hükümdar maiyeti (<em>მონანი / monani</em>)</strong> teşkil edildi (dönüş yolunda vefat eden Giorgi Çkondideli büyük törenle Gelati Manastırı’na defnedildi).',
+      'Fethedilen kaleleri tutmak ve tarım üreticisi Gürcü köylüsünü topraktan koparmadan Selçuklu süvarisiyle boy ölçüşecek daimî bir atlı ordu kurmak gerekiyordu. Kiev Büyük Knezi <strong>Vladimir Monomach</strong>’ın seferleri sonucunda Kuzey Kafkasya bozkırlarına çekilen Kıpçak başbuğu <strong>Şaragan/Şaruhan oğlu Atrak (Otrok)</strong>’ın kızı <strong>Kraliçe Guranduht</strong> ile evli olan IV. David, bu akrabalık bağını stratejik bir devlet projesine dönüştürdü.',
+      '<strong>1118’de</strong> veziri Giorgi Çkondideli ile birlikte <strong>Daryal Geçidi</strong>’ni (<em>Alan Kapısı</em>) aşan IV. David, Osetler (Alanlar) ile Kıpçakları barıştırıp geçit kalelerini kontrol altına aldı ve kayınpederi Atrak’a bağlı Kıpçak topluluklarını aileleriyle birlikte Gürcistan’a yerleştirdi. Bu ailelerin içinden doğrudan krala bağlı <strong>40.000 seçkin Kıpçak savaşçıdan oluşan bir ordu</strong> kuruldu; ayrıca <strong>yaklaşık 5.000 kişilik savaşta eğitilmiş seçkin ve güvenilir hükümdar maiyeti (<em>მონანი / monani</em>)</strong> teşkil edildi (Oset [Alan] seferindeyken vefat eden Giorgi Çkondideli büyük törenle Gelati Manastırı’na defnedildi).',
     ],
     highlightNote: {
       source:
         'Doğrudan Alıntı (Çeviri) · Kartlis Tskhovreba — Krallar Kralı David’in Hayatı (nşr. Roin Metreveli, Tiflis 2008, s. 319–320)',
-      text: '«...Kıpçakların başbuğu Şaragan/Şaruhan oğlu Atrak’ın kızı, iyiliğiyle tanınmış kutlu Kraliçe Guranduht’u [eş olarak] getirmişti... Daryal kalelerini, Osetya ve Kafkas Dağı’nın tüm kapılarını ele geçirip Kıpçaklar için güvenli bir geçiş yolu açtı... Kıpçakları aileleriyle birlikte kendilerine elverişli yerlere yerleştirdi; içlerinden savaşa katılabilecek kırk bin seçkin Kıpçak savaşçı vardı. Bunları at ve silahlarla donattı; ayrıca tümü Hristiyan olmuş, savaş konusunda eğitilmiş, yaklaşık beş bin kişilik seçkin ve güvenilir hükümdar maiyeti [მონანი] bulunuyordu...»',
+      text: '«...Kıpçakların başbuğu Şaragan/Şaruhan oğlu Atrak’ın kızı, iyiliğiyle tanınmış kutlu Kraliçe Guranduht’u [eş olarak] getirmişti... Daryal kalelerini, Oset (Alan) ülkesinin ve Kafkas Dağı’nın tüm kapılarını ele geçirip Kıpçaklar için güvenli bir geçiş yolu açtı... Kıpçakları aileleriyle birlikte kendilerine elverişli yerlere yerleştirdi; içlerinden savaşa katılabilecek kırk bin seçkin Kıpçak savaşçı vardı. Bunları at ve silahlarla donattı; ayrıca tümü Hristiyan olmuş, savaş konusunda eğitilmiş, yaklaşık beş bin kişilik seçkin ve güvenilir hükümdar maiyeti [მონანი] bulunuyordu...»',
       tone: 'witness',
     },
     camera: {
@@ -506,7 +503,7 @@ export const didgoriMapSteps: MapStep[] = [
     locationBadge: 'Mardin · Erzurum · Kars · Trialeti · Manglisi (Gence & Duvin Kolları)',
     title: 'Siyahlar Giyen Tiflis Elçileri, Sultan Mahmud’un Çağrısı ve Birleşemeyen Kollar',
     narrative: [
-      'IV. David’in 1120–1121 baharında Şirvan, Kabala ve Berza‘a yönündeki baskınları üzerine Tiflis, Gence ve Dmanisi tüccarları siyahlar giyinerek Irak Selçuklu Sultanı <strong>Mahmud b. Muhammed Tapar</strong>’dan imdat istedi. Sultan, iki yıl önce (Haziran 1119) Antakya Haçlı ordusunu <em>Ager Sanguinis</em>’te (Tell Afrin) imha ederek İslam dünyasında büyük şöhret kazanan Mardin Artuklu Beyi <strong>Necmeddin İlgazi</strong>’yi başkomutan görevlendirdi.',
+      'IV. David’in 1120–1121 baharında Şirvan, Kabala ve Berza‘a yönündeki baskınları üzerine Tiflis, Gence ve Dmanisi tüccarları siyahlar giyinerek Irak Selçuklu Sultanı <strong>Mahmud b. Muhammed Tapar</strong>’dan imdat istedi. Sultan, iki yıl önce (Haziran 1119) Antakya Haçlı ordusunu <em>Ager Sanguinis</em>’te (Tell Afrin) imha ederek İslam dünyasında büyük şöhret kazanan Mardin Artuklu Beyi <strong>Necmeddin İlgazi</strong>’yi görevlendirdi.',
       'İlgazi, damadı Hille (Mezyedî) Emîri <strong>Dübeys b. Sadaka</strong> ile birlikte <strong>Mardin–Erzurum–Kars–Cavaheti–Trialeti</strong> yayla yolundan yürüyerek Tiflis önünde <strong>Gence/Arrân Meliki Tuğrul</strong> (ve Atabeg Kündoğdu) ile Duvin üzerinden gelecek <strong>Bitlis–Erzen Beyi Togan Arslan</strong>’la birleşmeyi planladı. Ancak <strong>İbnü’l-Ezrak</strong>’ın kaydına göre doğudaki müttefik kollar henüz yetişmeden İlgazi ve Dübeys dar dağ geçitleriyle çevrili <strong>Manglisi–Didgori</strong> hattına indi.',
     ],
     highlightNote: {
@@ -526,7 +523,7 @@ export const didgoriMapSteps: MapStep[] = [
     visual: {
       src: withBase('/images/arsiv/didgori-1121/step1e-ilghazi-artuqid-coin-mardin.jpg'),
       badge: 'ARTUKLU HÂKİMİYET MERKEZİ · MARDİN KALESİ (KAL‘ATÜ MÂRDÎN)',
-      caption: '1119 Tell Afrin Galibi ve 1121 Kafkasya Koalisyonu Başkomutanı Necmeddin İlgazi b. Artuk’un Hareket Üssü: Mardin Kalesi',
+      caption: '1119 Tell Afrin Galibi ve 1121 Kafkasya Koalisyonu Komutanı Necmeddin İlgazi b. Artuk’un Hareket Üssü: Mardin Kalesi',
       credit: 'Fotoğraf: Dick Osseman / Dosseman (Wikimedia Commons, CC BY-SA 4.0)',
       objectPosition: 'center 38%',
     },
@@ -538,13 +535,13 @@ export const didgoriMapSteps: MapStep[] = [
     locationBadge: 'Didgori Dağı · Niçbisi Boğazı (ნიჩბისის ჴევი) · Manglisi',
     title: 'Ağaçlarla Kapatılan Boğaz, 200 Kıpçak Süvarisinin Hamlesi ve Üç Saatlik Kırılma',
     narrative: [
-      'Mtskheta’dan <strong>Niçbisi Vadisi (<em>ნიჩბისის ჴევი</em>)</strong> üzerinden Tiflis’in ~40 km batısındaki <strong>Didgori</strong> sırtlarına çıkan IV. David (~40.000 Gürcü, 15.000 Kıpçak, 500–5.000 Alan ve 100–200 Frank şövalyesi), <strong>Şansölye Walter</strong>’ın kaydına göre kendi askerlerinin geri çekilme ihtimalini ortadan kaldırmak için vadi girişini devrilmiş ağaç ve kaya yığınlarıyla kapattırdı; oğlu <strong>Prens Demetre</strong>’yi ise yan yamaç pususuna yerleştirdi.',
-      '<strong>12 Ağustos 1121</strong> sabahı iki taraf karşılaştığında, <strong>İbnü’l-Esîr</strong>’in aktardığı belirleyici taktik hamle yaşandı: <strong>200 Kıpçak atlısı</strong> eman dileyen sığınmacılar (<em>müste’minûn</em>) gibi İslam saflarına yaklaşıp aniden ok yağdırdı; ön hattın karıştığını gören artçı saflar bozgun başladı sanarak dar dağ geçidinde birbirini ezdi! Eşzamanlı olarak IV. David ve Demetre’nin kanatlardan indirdiği darbeyle mücadele <strong>üç saat kadar sürdü</strong>; başından yaralanan İlgazi ile Dübeys güçlükle kurtulurken koalisyon ordusu dağıldı.',
+      'Mtskheta’dan <strong>Niçbisi Vadisi (<em>ნიჩბისის ჴევი</em>)</strong> üzerinden Tiflis’in ~40 km batısındaki <strong>Didgori</strong> sırtlarına çıkan IV. David (<strong>Urfalı Mateos</strong>’a göre [TTK s. 270] Kral David’in başında bulunduğu 40.000 seçme muharip, Kıpçak kralının gönderdiği 15.000 seçme asker, Alanlardan 5.000 ve Franklardan 100 kadar asker; <strong>Şansölye Walter</strong>’a göre [II.16, s. 114] 200 Frank şövalyesi), Walter’ın kaydına göre geri çekilme ihtimalini ortadan kaldırmak için vadi girişini devrilmiş ağaç yığınlarıyla kapattırdı; oğlu <strong>Prens Demetre</strong>’yi ise yan yamaç pususuna yerleştirdi.',
+      '<strong>12 Ağustos 1121</strong> sabahı iki taraf karşılaştığında, <strong>İbnü’l-Esîr</strong>’in aktardığı belirleyici taktik hamle yaşandı: <strong>200 Kıpçak atlısı</strong> eman dileyen sığınmacılar (<em>müste’minûn</em>) gibi İslam saflarına yaklaşıp aniden ok yağdırdı; ön hattın karıştığını gören artçı saflar bozgun başladı sanarak dar dağ geçidinde birbirini ezdi! Eşzamanlı olarak IV. David ve Demetre’nin kanatlardan indirdiği darbeyle saf tutuş <strong>üç saate kadar sürdü</strong>; başından yaralanan İlgazi ile Dübeys güçlükle kurtulurken koalisyon ordusu dağıldı.',
     ],
     highlightNote: {
       source:
         'Doğrudan Alıntı (Çeviri) · Kartlis Tskhovreba — Krallar Kralı David’in Hayatı (nşr. Roin Metreveli, Tiflis 2008, s. 326)',
-      text: '«...David’in böylesine büyük bir kuvvete karşı mücadelesi üç saat kadar sürdü; düşman daha ilk çarpışmada bile karşı koyamadı.»',
+      text: '«...Kral David’in bunca kişiye karşı saf tutuşu üç saate kadar sürdü; ilk hamleye bile karşı duramadılar.»',
       tone: 'witness',
     },
     camera: {
@@ -568,10 +565,10 @@ export const didgoriMapSteps: MapStep[] = [
     stepLabel: 'SAHNE 1G · 1122 TİFLİS VE 1123–1124 ŞİRVAN–ANİ',
     dateBadge: '1122 (Tiflis) · 1123 (Şirvan) · Ağustos 1124 (Ani)',
     locationBadge: 'Tiflis · Şemahı (Şirvan) · Ani',
-    title: 'Ertesi Yıl (1122) Tiflis’in Ele Geçirilmesi, Çok Dinli Kent Ahitnamesi ve Kafkasya’da Yeni Denge',
+    title: 'Ertesi Yıl (1122) Tiflis’in Ele Geçirilmesi, Tiflis Ahitnamesi ve Kafkasya’da Yeni Denge',
     narrative: [
-      'Didgori Zaferi’nden bir yıl sonra, <strong>1122 yılında</strong> IV. David 645’ten beri yaklaşık dört asırdır Müslüman idaresinde (Ca‘ferî Emirliği ve son kırk yılda kent ileri gelenleri şûrası elinde) bulunan <strong>Tiflis’i</strong> batı surlarından kuşatarak ele geçirdi ve kraliyet merkezini Kutaisi’den Tiflis’e taşıdı. İlk kuşatma şiddetinin üçüncü gününde genel <strong>emân</strong> ilan eden Kral, İpek Yolu ticaretini yaşatmak için Müslüman ahaliye vergi indirimi (Gürcü 5, Yahudi 4, Müslüman 3 dinar), ezan-hutbe serbestiyeti ve hamam/mahalle dokunulmazlığı tanıdı.',
-      '<strong>1123’te</strong> Şirvan’a girip <em>«Sen ormanların kralısın, ovalara inemezsin!»</em> diye mektup yollayan Sultan Mahmud, IV. David 50.000 Kıpçakla üzerine yürüyüp Arran Atabegi Aksungur’u bozguna uğratınca Şemahı’dan çekildi; <strong>Ağustos 1124’te</strong> ise Şeddâdî Emîri Ebü’l-Esvâr’ın Saltuklulara satmak istediği <strong>Ani</strong> kenti yerli Hristiyanların davetiyle IV. David’e teslim oldu ve idaresi <strong>Abulet ile İvane Orbeliani</strong>’ye bırakıldı.',
+      'Didgori Zaferi’nden bir yıl sonra, <strong>1122 yılında</strong> IV. David 645’ten beri yaklaşık dört asırdır Müslüman idaresinde (Ca‘ferî Emirliği ve son kırk yılda kent ileri gelenleri şûrası elinde) bulunan <strong>Tiflis’i</strong> batı surlarından kuşatarak ele geçirdi ve kraliyet merkezini Kutaisi’den Tiflis’e taşıdı. Kuşatmanın üçüncü gününde genel <strong>emân</strong> ilan eden Kral, Artuklu tarihçisi <strong>İbnü’l-Ezrak el-Fârikî</strong>’nin 1153 Tiflis ziyaretinde bizzat inceleyerek <em>Târîhu Meyyâfârikîn ve Âmid</em>’de aktardığı <strong>Tiflis Ahitnamesi</strong> (1122 güvence ve imtiyaz ahitnamesi) ile Müslüman ahaliye vergi indirimi (Gürcü 5, Yahudi 4, Müslüman 3 dinar), ezan-hutbe serbestiyeti ve hamam/mahalle dokunulmazlığı tanıdı.',
+      '<strong>1123’te</strong> Şirvan’a girip <em>«Ormanlar kralısın ve asla ovalara inmezsin!»</em> diye mektup yollayan Sultan Mahmud, IV. David 50.000 Kıpçak savaşçının da yer aldığı ordusuyla üzerine yürüyüp Arran Atabegi Aksungur’u bozguna uğratınca Şemahı’dan çekildi; <strong>Ağustos 1124’te</strong> ise Şeddâdî Emîri Ebü’l-Esvâr Şâvur’un Saltuklulara satmak istediği <strong>Ani</strong> şehri, Ermeni ahalinin davetiyle alınarak <strong>Abulet ile İvane Orbeliani</strong> idaresine verildi.',
     ],
     highlightNote: {
       source:
@@ -601,16 +598,16 @@ export const didgoriPropagandaCases: PropagandaCase[] = [
   {
     id: 'coalition-600k-numbers',
     badge: 'VAKA 01 · ORTAÇAĞ KOALİSYON RAKAMLARININ KRİTİĞİ',
-    title: '«Deniz Kıyısındaki Kumlar Kadar: 560.000 – 600.000 Kişilik İlgazi Ordusu» Rakamı',
-    verdict: ' Kitabî Topos · Gerçek Saha ~30.000’e Karşı ~55.000',
+    title: '«Denizin Kumu Gibi: 560.000 – 600.000 Kişilik İlgazi Ordusu» Rakamı',
+    verdict: 'Kitabî Topos · Gerçek Saha ~30.000’e Karşı ~55.000–60.000',
     claimTag: 'HRİSTİYAN VEKÂYİNÂMELERİNDEKİ SAYISAL ABARTI ÖZETİ',
     claimSource:
-      'Kaynak Özeti · Kartlis Tskhovreba (s. 324: «deniz kıyısındaki kumlar gibi»), Urfalı Mateos (§232, TTK s. 268–270: 560.000) & Şansölye Walter (II.16, s. 113–114: 600.000 muharip, 400.000 ölü)',
+      'Kaynak Özeti · Kartlis Tskhovreba (nşr. R. Metreveli 2008, s. 324: «denizin kumu gibi»), Urfalı Mateos (§232, çev. H. D. Andreasyan, TTK 1987, s. 268–270: 560.000) & Şansölye Walter (II.16, nşr. H. Hagenmeyer 1896, s. 113–114: 600.000 muharip, 400.000 ölü)',
     claimQuote:
-      'Ortaçağ Hristiyan kaynaklarındaki rakamların özeti: Kartlis Tskhovreba Eski Ahit kalıbıyla koalisyonun «deniz kıyısındaki kumlar gibi (ვითარცა ქჳშაჲ ზღჳსაჲ)» toprağa sığmadığını yazar; Urfalı Mateos İlgazi (150.000), Melik Tuğrul (400.000) ve Dübeys’in (10.000) toplam 560.000 kişiyle geldiğini, Antakyalı Şansölye Walter ise 600.000 kişiden 400.000’inin kılıçtan geçirildiğini ileri sürer.',
-    critiqueSource: 'İbnü’l-Esîr (el-Kâmil, c. X, s. 398–399: ~30.000), İbnü’l-Ezrak (Amedroz s. 205) & Dağ Geçidi Lojistiği',
+      'Ortaçağ Hristiyan kaynaklarındaki rakamların özeti: Kartlis Tskhovreba Eski Ahit kalıbıyla koalisyonun «denizin kumu gibi bir kalabalıkla (ვითარცა ქჳშაჲ ზღჳსაჲ)» yeryüzüne sığmadığını yazar; Urfalı Mateos İlgazi (150.000), Melik Tuğrul (400.000) ve Dübeys’in (10.000) toplam 560.000 kişiyle geldiğini, Antakyalı Şansölye Walter ise 600.000 kişiden 400.000’inin kılıçtan geçirildiğini ileri sürer.',
+    critiqueSource: 'İbnü’l-Esîr (el-Kâmil, c. X, s. 398–399: ~30.000), İbnü’l-Ezrak (Amedroz s. 205), Urfalı Mateos (TTK s. 270) & Dağ Geçidi Lojistiği',
     critiqueAnalysis:
-      'Trialeti–Manglisi–Didgori dağ boğazlarının dar topografyası yüz binlerce atlıyı ne barındırabilir ne besleyebilir. Nitekim İbnü’l-Esîr İslam ordusunun toplam mevcudunu ~30.000 olarak verir; İbnü’l-Ezrak ise Gence Meliki Tuğrul ile Duvin’den çıkan Togan Arslan kollarının muharebe anında henüz sahaya ulaşmadığını açıkça kaydeder. Dolayısıyla 12 Ağustos 1121 sabahı ~55.000–56.000 kişilik (40.000 Gürcü + 15.000 Kıpçak + Alan + Frank) birleşik Gürcistan ordusu, müttefikleriyle birleşememiş ~25.000–30.000 kişilik İlgazi–Dübeys kolunu sayısal ve konumsal üstünlükle dar boğazda yakalamıştır.',
+      'Trialeti–Manglisi–Didgori dağ boğazlarının dar topografyası yüz binlerce atlıyı ne barındırabilir ne besleyebilir. Nitekim İbnü’l-Esîr İslam ordusunun toplam mevcudunu ~30.000 olarak verir; İbnü’l-Ezrak ise Gence Meliki Tuğrul ile Duvin’den çıkan Togan Arslan kollarının muharebe anında henüz sahaya ulaşmadığını açıkça kaydeder. Karşı cephede Urfalı Mateos (TTK 1987, s. 270) Kral David’in 40.000 seçme muharip asker, Kıpçak kralının gönderdiği 15.000 seçme asker, Alanlardan 5.000 ve Franklardan 100 kadar askerle (Şansölye Walter’da 200 Frank şövalyesi) sahaya çıktığını yazar; dolayısıyla 12 Ağustos 1121 sabahı ~55.000–60.000 kişilik birleşik Gürcistan ordusu, müttefikleriyle birleşememiş ~25.000–30.000 kişilik İlgazi–Dübeys kolunu sayısal ve konumsal üstünlükle dar boğazda yakalamıştır.',
   },
   {
     id: 'st-george-vs-200-kipchaks',
@@ -634,9 +631,9 @@ export const didgoriPropagandaCases: PropagandaCase[] = [
     claimSource: 'Kaynak Özeti · Şansölye Walter (Bella Antiochena, II.16.8, s. 114: 200 Frank) & Modern Haçlı Tarihçiliği Tartışması',
     claimQuote:
       'Antakya Şansölyesi Walter’ın anlatımının özeti: Kral David’in elindeki 200 Frank şövalyesini (CC milites Francigenas) ilk darbeyi vurmak üzere en ön safa yerleştirdiği ve zaferin seyrini bu zırhlı hücumun belirlediği vurgulanır; bazı Batılı çalışmalarda da Didgori "bir Haçlı zaferi" gibi sunulur.',
-    critiqueSource: 'Urfalı Mateos (§232, s. 270: 100 Frank), Kartlis Tskhovreba & Ayşe Beyza Ercan (2023, s. 42, 45–46)',
+    critiqueSource: 'Urfalı Mateos (§232, TTK 1987, s. 270: «100 kadar» Frank), Kartlis Tskhovreba & Ayşe Beyza Ercan (2023, s. 42, 45–46)',
     critiqueAnalysis:
-      'Urfalı Mateos Frank sayısını 100, Şansölye Walter ise 200 olarak verir; yaklaşık 55.000–60.000 kişilik Gürcistan ordusu içinde bu birlik binde üçlük küçük bir ağır süvari bölüğüdür. Antakya Prinkepsliği ile Kudüs Krallığı, 1119 Tell Afrin felaketinin faili İlgazi’ye karşı ortak düşman bilinciyle IV. David ile diplomatik temas kurmuş ve muhtemelen Konstantinopolis deniz yolu üzerinden bu yardımcı şövalye birliğini göndermiştir; ancak savaşın asıl stratejik yükünü Gürcü kraliyet birlikleri ile Kıpçak süvarileri taşımıştır.',
+      'Urfalı Mateos (TTK 1987, s. 270) David’in emri altında «Franklardan 100 kadar asker» bulunduğunu, Şansölye Walter (II.16.8, s. 114) ise 200 Frank şövalyesi yer aldığını yazar; Mateos’un kaydettiği ~60.000 kişilik (40.000 seçme muharip, 15.000 Kıpçak, 5.000 Alan) Gürcistan ordusu içinde bu birlik binde üçlük küçük bir ağır süvari bölüğüdür. Antakya Prinkepsliği ile Kudüs Krallığı, 1119 Tell Afrin felaketinin faili İlgazi’ye karşı ortak düşman bilinciyle IV. David ile diplomatik temas kurmuş ve muhtemelen Konstantinopolis deniz yolu üzerinden bu yardımcı şövalye birliğini göndermiştir; ancak savaşın asıl stratejik yükünü Gürcü kraliyet birlikleri ile Kıpçak süvarileri taşımıştır.',
   },
   {
     id: 'prester-john-bruun-1876',
@@ -657,21 +654,22 @@ export const didgoriPropagandaCases: PropagandaCase[] = [
 export const didgoriVerifiedFacts = [
   {
     title: '1. Daryal Kapısının Açılması ve Kıpçak Askerî İskânıyla Kurulan Daimî Kraliyet Ordusu',
-    sources: 'Kartlis Tskhovreba (Metreveli s. 319–320), Urfalı Mateos (§232) & İbnü’l-Esîr (c. X, s. 398)',
+    sources: 'Kartlis Tskhovreba (Metreveli s. 319–320), Urfalı Mateos (§232, TTK s. 270) & İbnü’l-Esîr (c. X, s. 398)',
     detail:
-      'Hem Gürcü, hem Ermeni, hem de İslam kaynakları; IV. David’in 1118’de Kuzey Kafkasya’dan Kıpçak kitlelerini indirip silahlandırarak feodal beylerden bağımsız bir süvari gücü kurduğu ve Güney Kafkasya’daki askeri teraziyi bu hamleyle değiştirdiği konusunda tam mutabakat halindedir.',
+      'Hem Gürcü, hem Ermeni, hem de İslam kaynakları; IV. David’in 1118’de Kuzey Kafkasya’dan Kıpçak kitlelerini indirip 40.000 seçkin savaşçıdan oluşan feodal beylerden bağımsız bir süvari ordusu kurduğu ve Güney Kafkasya’daki askeri teraziyi bu hamleyle değiştirdiği konusunda tam mutabakat halindedir.',
   },
   {
     title: '2. 12 Ağustos 1121’de Koalisyon Kollarının Birleşemeden Dar Boğazda Üç Saatte Dağılması',
-    sources: 'Kartlis Tskhovreba (s. 324–326), İbnü’l-Ezrak (Amedroz s. 205), İbnü’l-Esîr (s. 398–399) & Şansölye Walter (II.16)',
+    sources:
+      'Kartlis Tskhovreba (s. 324–326), İbnü’l-Ezrak (Amedroz s. 205), İbnü’l-Esîr (s. 398–399), Süryani Mihail (XV.12, c. III, s. 207) & Şansölye Walter (II.16)',
     detail:
-      'Dört farklı dildeki kaynak da Necmeddin İlgazi ve Dübeys b. Sadaka komutasındaki ordunun Tiflis batısındaki dağlık geçitte (Didgori) yakalandığını, ön saflardaki sarsıntının dar vadide zincirleme paniğe dönüştüğünü ve İlgazi’nin ağır kayıpla çekildiğini doğrular.',
+      'Beş ayrı dildeki kaynak da Necmeddin İlgazi ve Dübeys b. Sadaka komutasındaki ordunun Tiflis batısındaki tutulan dağ boğazlarında (Didgori) yakalandığını, ön saflardaki sarsıntının dar vadide zincirleme paniğe dönüştüğünü ve İlgazi’nin ağır kayıpla çekildiğini doğrular.',
   },
   {
-    title: '3. Ertesi Yıl (1122) Tiflis’in Alınışı ve 1153’te Bizzat Gözlemlenen Çok Dinli Kent Ahitnamesi',
+    title: '3. Ertesi Yıl (1122) Tiflis’in Alınışı ve 1153’te Bizzat Gözlemlenen Tiflis Ahitnamesi',
     sources: 'Kartlis Tskhovreba (Metreveli s. 326) & İbnü’l-Ezrak el-Fârikî (BL Or. 5803, vr. 163a–163b · 548 h. / 1153 Görgü Tanıklığı)',
     detail:
-      '1122’de dört asırlık Müslüman Tiflis idaresine son veren IV. David, ilk kuşatma yıkımının üçüncü gününde yürürlüğe koyduğu ahitnameyle Müslüman tüccar ve âlimlere vergi ayrıcalığı, ezan-hutbe özgürlüğü ve mahalle/hamam dokunulmazlığı tanımış; Meyyâfârikînli Müslüman tarihçi İbnü’l-Ezrak 31 yıl sonra (1153) Tiflis’te bu nizamın aynen yaşadığını kendi gözleriyle belgelemiştir.',
+      '1122’de dört asırlık Müslüman Tiflis idaresine son veren IV. David, ilk kuşatma yıkımının üçüncü gününde yürürlüğe koyduğu Tiflis Ahitnamesi (Tiflis Müslümanlarına verilen güvence ve imtiyaz ahitnamesi) ile Müslüman tüccar ve âlimlere vergi ayrıcalığı, ezan-hutbe özgürlüğü ve mahalle/hamam dokunulmazlığı tanımış; Artuklu tarihçisi İbnü’l-Ezrak 31 yıl sonra (1153) Tiflis’te bu nizamın aynen yaşadığını kendi gözleriyle belgelemiştir.',
   },
 ];
 
@@ -689,7 +687,7 @@ export const davidCommanderProfile = {
   factsHtml: [
     '<strong>Devlet, Kilise ve Ordu Reformu:</strong> 16 yaşında harap bir krallık devraldı; <strong>1103/1104 Ruisi–Urbnisi Kurultayı</strong> ve akıl hocası <strong>Giorgi Çkondideli</strong> ile kiliseyi ve bürokrasiyi merkezîleştirdi, Bizans saray unvanlarını terk etti ve <strong>1118 Kıpçak iskânıyla</strong> feodal beylere muhtaç olmayan daimî orduyu kurdu.',
     '<strong>«İkinci Atina» Gelati ve Entelektüel Kimliği:</strong> Seferlerde bile kitap sandığını yanından ayırmayan, <strong>Gelati ve İkhalto akademilerini</strong> (felsefe, astronomi, retorik) kuran ve bir yüzü Arapça <em>«Melikü’l-Mülûk Dâvûd b. Giyorgî Hüsâmü’l-Mesîh»</em> yazılı sikkeler bastıran çok kültürlü bir devlet adamıydı.',
-    '<strong>Vasiyeti ve Kapı Eşiğindeki Mezarı:</strong> 24 Ocak 1125’te 51–52 yaşında vefat ettiğinde, vasiyeti gereği <strong>Gelati Manastırı’nın güney giriş kapısı eşiğine</strong> —manastıra giren herkesin kendi göğsüne basarak geçmesi için— defnedildi (oğlu I. Demetre 1139’da Gence’nin ünlü demir kapısını söküp bu kapının yanına astırmıştır).',
+    '<strong>Vasiyeti ve Gelati Girişindeki Mezarı:</strong> 24 Ocak 1125’te 51–52 yaşında vefat eden IV. David, bizzat kurduğu <strong>Gelati Manastırı’nın giriş kapısına gömülmeyi istedi</strong> ve vasiyeti doğrultusunda oraya defnedildi (oğlu I. Demetre 1139’da Gence’nin ünlü demir kapısını söküp Gelati’ye getirtmiştir).',
   ],
 };
 
@@ -705,7 +703,7 @@ export const didgoriStrategicReasons = {
     {
       num: '02',
       title: 'Sıhrî Diplomasi: Vladimir Monomach Baskısındaki Kıpçak Gücünün Güneye Çekilmesi',
-      text: 'Kraliçe Guranduht üzerinden kayınpederi Şaragan/Şaruhan oğlu Atrak ile ittifak kuran David, Rus knezleriyle yıpranan Kıpçaklara yurt vererek 40.000 seçkin savaşçılık bir havuz kazandı; ancak olası bir saf değiştirme riskine karşı Didgori’de bunun ~15.000’lik dengeli bir kısmını sahaya sürdü.',
+      text: 'Kraliçe Guranduht üzerinden kayınpederi Şaragan/Şaruhan oğlu Atrak ile ittifak kuran David, Rus knezlerinin seferleri sonucunda yıpranan Kıpçaklara yurt vererek 40.000 seçkin savaşçıdan oluşan bir ordu kurdu; Urfalı Mateos’un kaydına göre (TTK s. 270) Didgori’de Kıpçak kralının gönderdiği 15.000 cesur ve seçme asker sahaya çıktı.',
     },
     {
       num: '03',
@@ -723,33 +721,33 @@ export const didgoriStrategicReasons = {
 export const didgoriArmySegments = [
   {
     id: 'georgian-royal-feudal',
-    label: 'Gürcü Kraliyet ve Eyalet Birlikleri (Kartli, İmereti, Kaheti–Hereti, Mesheti)',
-    shareText: '~%68 – %70 (~38.000 – 40.000)',
-    percent: 69,
+    label: 'Kral IV. David’in Ana Muharip Kuvvetleri ve Hükümdar Maiyeti (Monani)',
+    shareText: '~%67 (Mateos s. 270: 40.000 Seçme Muharip)',
+    percent: 67,
     color: '#d9485f',
     commandNote: 'Kral IV. David (merkez/Niçbisi kolu) ve Veliaht Prens Demetre (yamaç pusu kanadı)',
     detail:
-      'Urfalı Mateos’un «savaşta pişmiş 40.000 seçme yiğit» olarak tanımladığı ana omurgadır; içlerinde Kral’ın bizzat yetiştirdiği, savaş konusunda eğitilmiş yaklaşık 5.000 kişilik seçkin ve güvenilir hükümdar maiyeti (monani) vurucu çekirdeği oluşturuyordu.',
+      'Urfalı Mateos’un (TTK 1987, s. 270) Kral David’in başında çıktığı «40.000 seçme muharip asker» olarak kaydettiği ana kuvvettir; Kartlis Tskhovreba’nın (nşr. Metreveli 2008, s. 320) aktardığı krallık birlikleri (Kartli, İmereti, Kaheti–Hereti, Mesheti) ile savaş konusunda eğitilmiş yaklaşık 5.000 kişilik seçkin ve güvenilir hükümdar maiyeti (monani) vurucu çekirdeği oluşturuyordu.',
   },
   {
     id: 'kipchak-cavalry',
-    label: 'Kıpçak Seçkin Süvarileri (Şaragan/Şaruhan Oğlu Atrak’ın İskân Havuzundan)',
-    shareText: '~%25 – %27 (~15.000 Atlı)',
-    percent: 26,
+    label: 'Kıpçak Seçkin Süvarileri (1118’de Kurulan 40.000 Kişilik Kıpçak Ordusundan)',
+    shareText: '~%25 (Mateos s. 270: 15.000 Seçme Kıpçak)',
+    percent: 25,
     color: '#38bdf8',
-    commandNote: '1118’de yerleştirilen 40.000 seçkin Kıpçak savaşçı havuzundan Didgori’ye sürülen çevik kol',
+    commandNote: 'Kartlis Tskhovreba’da 1118’de 40.000 seçkin savaşçıdan oluşan ordu; Mateos’ta Kıpçak kralının gönderdiği 15.000 seçme asker',
     detail:
       'Bozkır savaş usulünü Selçuklu Türkmenleri kadar iyi bilen hafif ve orta süvarilerdir. İbnü’l-Esîr’in kaydına göre muharebe başında eman diler gibi İslam saflarına girip içeriden ok yağdırarak ilk paniği başlatan 200 atlı bu birliktendir.',
   },
   {
     id: 'alans-franks',
-    label: 'Alan (Oset) Dağ Muharipleri ve Ağır Zırhlı Frank Şövalyeleri',
-    shareText: '~%4 – %5 (~500–5.000 Alan + 100–200 Frank)',
-    percent: 5,
+    label: 'Alan (Oset) Muharipleri ve Ağır Zırhlı Frank Şövalyeleri',
+    shareText: '~%8 (Mateos: 5.000 Alan & ~100 Frank · Walter: 200 Frank)',
+    percent: 8,
     color: '#d99b4e',
-    commandNote: 'Kuzey Kafkasya Oset müttefikleri ve Antakya/Kudüs bağlantılı Batılı zırhlı şövalyeler',
+    commandNote: 'Daryal anlaşmasıyla katılan Oset (Alan) müttefikleri ve Antakya/Kudüs bağlantılı Batılı zırhlı şövalyeler',
     detail:
-      'Daryal anlaşmasıyla katılan Alan birlikleri (Mateos: 5.000; modern Gürcü tarihçiliği: ~500) ve Şansölye Walter’ın ilk şok hücumunda en öne sürüldüğünü belirttiği 100–200 ağır zırhlı Frank şövalyesi dar vadi göğüs göğüse çarpışmasında kritik rol oynadı.',
+      'Urfalı Mateos (TTK 1987, s. 270) David’in emri altında «Alanlardan 5.000, Franklardan da 100 kadar asker» bulunduğunu (modern Gürcü tarihçiliğinde Alan kontenjanı kimi zaman ~500 tahmin edilir); Şansölye Walter ise (Bella Antiochena, II.16.8, s. 114) ilk şok hücumunda en öne sürülen 200 Frank şövalyesi (CC milites Francigenas) olduğunu kaydeder.',
   },
 ];
 
@@ -757,7 +755,7 @@ export const didgoriChronicleStages: ChronicleStage[] = [
   {
     id: 'stage-4a-didgori-gorge-1121',
     stageBadge: 'AŞAMA 4A · 12 AĞUSTOS 1121 DİDGORİ MUHAREBESİ (26 CEMÂZİYELEVVEL 515)',
-    stageTitle: 'Dar Boğazda Üç Saat: 200 Kıpçak Süvarisinin Hamlesi ve «Muhteşem Zafer» (Dzlevay Sakvirveli)',
+    stageTitle: 'Dar Boğazda Üç Saat: 200 Kıpçak Süvarisinin Hamlesi ve «Mucizevi Zafer» (Dzlevay Sakvirveli)',
     stageLead:
       '12 Ağustos 1121 sabahı Tiflis’in batısındaki Didgori–Manglisi dağ geçidinde yaşanan üç saatlik kırılmayı; sol sütunda İbnü’l-Esîr’in Klasik Arapça satırlarından, sağ sütunda ise IV. David’in çağdaş anonim saray tarihçisinin Klasik Gürcüce kaydından (ve Şansölye Walter’ın Latince tanıklığıyla birlikte) yan yana okuyun.',
     bannerVisual: didgoriHeroVisuals.battleDidgori4A,
@@ -780,27 +778,27 @@ export const didgoriChronicleStages: ChronicleStage[] = [
       date: '12 Ağustos 1121 · Kartlis Tskhovreba (nşr. R. Metreveli 2008, s. 324, 326)',
       titleHtml: 'Anonim Saray Tarihçisi · <em>Krallar Kralı David’in Hayatı</em>',
       authorDesc:
-        'IV. David’in yakın çevresinden 1120’lerde Klasik Gürcüce ile yazan çağdaş müellif (Klasik Gürcüce aslından çeviri, Doç. Dr. Ayşe Beyza Ercan’ın tashihleriyle; nşr. Roin Metreveli, Kartlis Tskhovreba, Tiflis: Artanuci 2008, s. 324, 326; krş. Şansölye Walter, Bella Antiochena, II.16, nşr. H. Hagenmeyer 1896, s. 113–114).',
+        'IV. David’in yakın çevresinden 1120’lerde Klasik Gürcüce ile yazan çağdaş müellif (Klasik Gürcüce aslından çeviri; nşr. Roin Metreveli, Kartlis Tskhovreba, Tiflis: Artanuci 2008, s. 324, 326; krş. Gürcistan Tarihi, C. III/A, çev. M.-F. Brosset – H. D. Andreasyan, yay. haz. E. Merçil, TTK, Ankara 2003, s. 323–324; Şansölye Walter, Bella Antiochena, II.16, nşr. H. Hagenmeyer 1896, s. 113–115; çev. Asbridge & Edgington 1999, s. 168–171).',
       origLang: 'ka',
       origScript:
         '«მაშინ სულტანმან მოუწოდა არაბეთისა მეფესა დურბეზს სადაყას ძესა და მოსცა ძე თჳსი მალიქი და ყოველი ძალი მისი; და აჩინა სპასალარად ელღაზი, ძე არდუხისი, კაცი დაჰმანი და მრავალ-ღონე; და უბრძანა თურქმანობასა, სადაღაცა ვინ იყო, დამასკოჲთ და ჰალაბითგან ამოღმართ ყოველსა მჴედრობად შემძლებელსა [...] შეიმტკიცნეს სიმრავლითა, ვითარცა ქჳშაჲ ზღჳსაჲ, რომელთა ვერ იტევდა ქუეყანაჲ და აგჳსტოსსა [ა]თორმეტსა მოვიდეს თრიალეთს, მანგლის[ს] და დიდგორთა, და თჳთ ფერჴთა ზედა ვერ ეტეოდეს ამათ ადგილთა. [...] ხოლო მეფემან დავით, უშიშმან და ყოვლად უძრავმან გულითა [...] პირველსავე ომსა იოტა ბანაკი მათი [...] ხოლო მეფისა დავითისი ესეოდენთა მიმართ წინა-განწყობაჲ სამ ჟამადმდე იყო, და ვერცა პირველსა კუეთებასა შეუძლეს წინა-დადგრომად.»',
       translationParagraphsHtml: [
-        '«O vakit Sultan, Arapların meliki <strong>Sadaka oğlu Dübeys</strong>’i çağırdı, kendi oğlu [kardeşi] Melik’i ve bütün kuvvetini ona verdi; <strong>Artuk oğlu İlgazi</strong>’yi —becerikli ve çok tedbirli bir adamı— başkomutan [<em>spasalar</em>] tayin etti; Şam ve Halep’ten yukarıya eli silah tutan ne kadar Türkmen varsa hepsine ferman buyurdu [...] Deniz kıyısındaki kumlar gibi toprağın taşımadığı bir kalabalıkla birleştiler ve <mark class="hl-west">Ağustos’un on ikisinde Trialeti, Manglisi ve Didgori’ye geldiler</mark>; öyle ki bu mevkilerde ayakta duracak yer dahi bulamıyorlardı.»',
-        '«Korkusuz ve yüreği sarsılmaz Kral David ise [...] daha ilk hücumda onların ordugâhını bozguna uğrattı [...] <mark class="hl-west">David’in böylesine büyük bir kuvvete karşı mücadelesi üç saat kadar sürdü; düşman daha ilk çarpışmada bile karşı koyamadı.</mark>» <em>(Paralel Latince Kayıt — Şansölye Walter, Bella Antiochena, II.16, s. 113–114: David’in «kaçmak istesek bile kaçamayalım diye girdiğimiz bu vadinin açık girişlerini yoğun ağaç yığınlarıyla tıkayalım [densissimis lignorum struibus constipemus]» diyerek boğazı kapattığı ve başından yaralanan [in capite uulneratus] İlgazi’nin Dübeys refakatinde güçlükle çekildiği kaydedilir.)</em>',
+        '«O zaman Sultan, Arabistan’ın kralı <strong>Sadaka oğlu Durbez’i (Dübeys)</strong> çağırdı; kendi oğlu Malik’i ve bütün kuvvetini ona verdi. <strong>Artuk oğlu İlgazi’yi</strong> —çok çareler bilen, becerikli bir adamdı— <em>spasalar</em> (başkomutan) tayin etti ve Şam ile Halep’ten yukarıya doğru, nerede olurlarsa olsunlar, atlı hizmetine elverişli bütün Türkmenlere emir verdi. [...] Denizin kumu gibi bir kalabalıkla güçlendiler; yeryüzü onları sığdıramıyordu. <mark class="hl-west">Ağustosun on ikisinde Trialeti’ye, Manglisi’ye ve Didgori’ye geldiler;</mark> bu yerlerde ayakta durmaya bile yer bulamıyorlardı. [...]»',
+        '«Korkusuz ve yüreği hiçbir şekilde sarsılmayan Kral David ise [...] daha ilk muharebede onların ordugâhını [dağıttı]. [...] <mark class="hl-west">Kral David’in bunca kişiye karşı saf tutuşu üç saate kadar sürdü; ilk hamleye bile karşı duramadılar.</mark>» <em>(Çeviri ve Paralel Kaynak Notu: Tenkitli Gürcüce metindeki «სამ ჟამადმდე» [üç saate kadar] ifadesi, Brosset kolundan çevrilen Gürcistan Tarihi [C. III/A, TTK 2003, s. 324] baskısında «üç defa çarpıştı» şeklinde yer alır. Paralel Latince kayıt — Şansölye Walter, Bella Antiochena, II.16, s. 113–114: David’in «kaçmak istesek bile kaçamayalım diye girdiğimiz bu vadinin açık girişlerini yoğun ağaç yığınlarıyla tıkayalım [densissimis lignorum struibus constipemus]» diyerek boğazı kapattığı ve başından yaralanan [in capite uulneratus] İlgazi’nin Dübeys refakatinde güçlükle çekildiği kaydedilir.)</em>',
       ],
     },
     synthesisBridge: {
       title: 'Çapraz Okuma Sentezi: Neden Üç Saatte Tam Bir Kırılma Yaşandı?',
       bodyHtml:
-        'Üç kaynağın parçaları birleştirildiğinde askeri tablo berraklaşır: <strong>İbnü’l-Ezrak</strong> koalisyonun Gence ve Duvin kolları yetişmeden Tiflis’e yarım günlük dağ geçidine girdiğini; <strong>Şansölye Walter</strong> IV. David’in Niçbisi vadisi çıkışını ağaç yığınlarıyla kapatıp yamaçlara yerleştiğini; <strong>İbnü’l-Esîr</strong> ise <strong>200 Kıpçak süvarisinin</strong> safların içine sızarak başlattığı ok yağmurunun dar boğazda gerideki birliklerce "bozgun" sanılıp ölümcül bir izdihama dönüştüğünü belgeler. <strong>Kartlis Tskhovreba</strong>’nın kaydettiği "üç saatlik ilk çarpışmada çöküş", tam olarak bu topografik ve psikolojik kapanın sonucudur.',
+        'Üç kaynağın parçaları birleştirildiğinde askeri tablo berraklaşır: <strong>İbnü’l-Ezrak</strong> koalisyonun Gence ve Duvin kolları yetişmeden Tiflis’e yarım günlük dağ geçidine girdiğini; <strong>Şansölye Walter</strong> IV. David’in Niçbisi vadisi çıkışını ağaç yığınlarıyla kapatıp yamaçlara yerleştiğini; <strong>İbnü’l-Esîr</strong> ise <strong>200 Kıpçak süvarisinin</strong> safların içine sızarak başlattığı ok yağmurunun dar boğazda gerideki birliklerce "bozgun" sanılıp ölümcül bir izdihama dönüştüğünü belgeler. <strong>Kartlis Tskhovreba</strong>’nın kaydettiği "üç saate kadar süren saf tutuş ve ilk hamlede çözülme", tam olarak bu topografik ve psikolojik kapanın sonucudur.',
     },
   },
   {
     id: 'stage-4b-tbilisi-1122-charter',
-    stageBadge: 'AŞAMA 4B · ERTESİ YIL (1122) TİFLİS’İN ELE GEÇİRİLMESİ VE ÇOK DİNLİ KENT AHİTNAMESİ',
+    stageBadge: 'AŞAMA 4B · ERTESİ YIL (1122) TİFLİS’İN ELE GEÇİRİLMESİ VE TİFLİS AHİTNAMESİ',
     stageTitle: 'Dört Asırlık Emirlikten Kraliyet İkametgâhına: 1122 Tiflis Ahitnamesi ve İbnü’l-Ezrak’ın 1153 Görgü Tanıklığı',
     stageLead:
-      'Didgori Zaferi’nden ayrı olarak ertesi yıl (1122) gerçekleşen Tiflis’in zaptı, Ortaçağ Kafkasya tarihinin en çarpıcı belge eşleşmelerinden birini sunar: Gürcü kroniği şehrin «ebedî hazine ve ikametgâh/mesken» oluşunu ve 1123 Şirvan meydan okumasını anlatırken, Tiflis’te bizzat bulunan Müslüman tarihçi İbnü’l-Ezrak 1122 kent ahitnamesinin tüm maddelerini kaydeder.',
+      'Didgori Zaferi’nden ayrı olarak ertesi yıl (1122) gerçekleşen Tiflis’in zaptı, Ortaçağ Kafkasya tarihinin en çarpıcı belge eşleşmelerinden birini sunar: Gürcü kroniği şehrin «ebedî hazine ve ikametgâh/mesken» oluşunu ve 1123 Şirvan meydan okumasını anlatırken, 1153’te Tiflis’te bizzat bulunan Artuklu tarihçisi İbnü’l-Ezrak el-Fârikî, IV. David’in Tiflis Müslümanlarına verdiği güvence ve imtiyaz ahitnamesinin (Tiflis Ahitnamesi) tüm maddelerini kaydeder.',
     bannerVisual: didgoriHeroVisuals.tbilisiCharter4B,
     east: {
       pill: 'MÜSLÜMAN GÖRGÜ TANIĞI · 1153 TİFLİS GÖZLEMİ',
@@ -818,22 +816,22 @@ export const didgoriChronicleStages: ChronicleStage[] = [
     },
     west: {
       pill: 'GÜRCÜ KRALİYET KRONİĞİ · 1122 TİFLİS & 1123 ŞİRVAN',
-      date: '1122 & 1123 · Kartlis Tskhovreba (nşr. R. Metreveli 2008, s. 326–327)',
+      date: '1122 & 1123 · Kartlis Tskhovreba (nşr. R. Metreveli 2008, s. 326–327 · TTK 2003, s. 324)',
       titleHtml: 'Anonim Saray Tarihçisi · <em>Krallar Kralı David’in Hayatı</em>',
       authorDesc:
-        '1122’de Tiflis’in alınışını ve hemen ertesi yıl (1123) Irak Selçuklu Sultanı Mahmud’un Şirvan’dan gönderdiği mektubu aktaran çağdaş Gürcü kroniği (Klasik Gürcüce aslından çeviri, Doç. Dr. Ayşe Beyza Ercan’ın tashihleriyle; nşr. Roin Metreveli, Tiflis 2008, s. 326 [Tiflis] & s. 326–327 [Şirvan]).',
+        '1122’de Tiflis’in alınışını ve hemen ertesi yıl (1123) Irak Selçuklu Sultanı Mahmud’un Şirvan’dan gönderdiği mektubu aktaran çağdaş Gürcü kroniği (Klasik Gürcüce aslından çeviri; nşr. Roin Metreveli, Tiflis 2008, s. 326–327; krş. Gürcistan Tarihi, C. III/A, çev. M.-F. Brosset – H. D. Andreasyan, yay. haz. E. Merçil, TTK, Ankara 2003, s. 324).',
       origLang: 'ka',
       origScript:
         '«მეორესა წელსა აღიღო მეფემან ქალაქი ტფილისი, პირველსავე ომსა, ოთხას წელ ქონებული სპარსთაჲ და დაუმკჳდრა შვილთა თჳსთა საჭურჭლედ და სახლად თჳსად საუკუნოდ. მეორესა წელსა მოვიდა სულტანი შარვანს, შეიპყრა შარვანშა, აღიღო შამახია, მოგზავნა მოციქული მეფისა წინაშე და ეყუედრა წიგნითა, ვითარმედ: "შენ ტყეთა მეფე ხარ და ვეროდეს გამოხუალ ველთა; მე ესერა შარვანშა შევიპყარ და ხარაჯასა ჩემსა ვითხოვ; შენ თუ გენებოს, ძღუენი ჯეროვანი გამოგზავნე და თქუენ[თა] სამალავთაჲთ გამოსრულმან მნახე". ხოლო ესმა რაჲ ესე მეფესა, მსწრაფლ ჴმა-უყო ყოველთა სპათა თჳსთა [...] ყივჩაყნი ოდენ აღთუალულ იყვნეს მაშინ და იპოვა შემბმელი კაცი ორმეოცდაათი ათასი.»',
       translationParagraphsHtml: [
-        '«<mark class="hl-west">Ertesi yıl [1122] Kral, dört yüz yıldır İranlıların [Müslüman emîrlerin] elinde bulunan Tiflis şehrini ilk hücumda aldı ve onu evlatlarına ebedî hazine ve ikametgâh/mesken olarak miras bıraktı.</mark>» <em>(Kaynak Notu: İbnü’l-Esîr [c. X, s. 399] ve Urfalı Mateos [s. 270] kuşatmanın ilk üç günündeki sert direnişi ve yağma/cezalandırmayı kaydederken, Gürcü kroniği Tiflis’in kraliyet hazinesi ve ikametgâhı oluşunu vurgular.)</em>',
-        '«Ertesi yıl [1123] Sultan [Mahmud] Şirvan’a geldi, Şirvanşah’ı tutsak aldı, Şemahı’yı ele geçirdi ve Kral’ın huzuruna elçi gönderip mektupla meydan okuyarak şöyle dedi: <mark class="hl-west">"Sen ormanların kralısın ve asla ovalara inemezsin; işte ben Şirvanşah’ı yakaladım ve haracımı istiyorum;</mark> dilersen münasip hediyeler gönder, yahut sığınaklarınızdan çıkıp karşıma gel!" Kral bunu işitir işitmez bütün ordularına derhal çağrı çıkardı [...] yalnızca Kıpçaklar sayıldığında savaşa girebilecek <strong>elli bin kişi</strong> bulundu [ve üzerine yürüyünce Sultan Şemahı hendeğine çekilip geceleyin ülkesine döndü].»',
+        '«<mark class="hl-west">Ertesi yıl [1122] Kral, dört yüz yıldır İranlıların [Müslüman emîrlerin] elinde bulunan Tiflis şehrini ilk hücumda aldı ve onu evlatlarına ebedî hazine ve ikametgâh/mesken olarak miras bıraktı.</mark>» <em>(Kaynak Notu: İbnü’l-Esîr [c. X, s. 399] ve Urfalı Mateos [TTK 1987, s. 270] kuşatmanın ilk üç günündeki sert direnişi ve yağma/cezalandırmayı kaydederken, Gürcü kroniği Tiflis’in kraliyet hazinesi ve ikametgâhı oluşunu vurgular.)</em>',
+        '«Ertesi yıl [1123] Sultan [Mahmud] Şirvan’a geldi, Şirvanşah’ı yakaladı, Şemahı’yı ele geçirdi ve Kral’ın huzuruna elçi gönderip mektupla sitem ederek şöyle dedi: <mark class="hl-west">"Ormanlar kralısın ve asla ovalara inmezsin; işte ben Şirvanşah’ı yakaladım ve haracımı talep ediyorum;</mark> dilersen uygun hediyeler gönder ve sığınaklarınızdan çıkıp beni görmeye gel!" Kral bunu işitir işitmez bütün askerlerini derhal çağırdı [...] yalnızca Kıpçaklar sayıldığında savaşa çıkabilecek <strong>elli bin savaşçı</strong> bulundu [ve üzerine yürüyünce Sultan karargâh kurduğu ovaları terk edip Şemahı’ya çekilerek geceleyin ülkesine döndü].» <em>(Türkçe Çeviri Karşılaştırması: Metreveli’nin MQm nüshalarına dayalı metnindeki «ხარაჯასა ჩემსა ვითხოვ... თქუენ[თა] სამალავთაჲთ გამოსრულმან მნახე» ibaresi, Brosset/A kolunu izleyen Gürcistan Tarihi [C. III/A, TTK 2003, s. 324] çevirisinde «"Ormanlar kıralısın ve asla ovalara inmezsin. İşte ben Şirvan-şah’ı yakaladım ve kendisinden haraç talep ederim. Onu istiyorsan bana uygun hediyeler gönder, değilse derhal beni görmeğe gel"» şeklinde aktarılmıştır.)</em>',
       ],
     },
     ransomTariffBox: {
-      badge: '1122 TİFLİS KENT AHİTNAMESİ VE VERGİ NİZAMI (İBNÜ’L-EZRAK KAYDI)',
-      title: 'Kral IV. David’in Tiflis’te Kurduğu Çok Dinli Hukuk ve Ticaret Düzeni',
-      lead: 'İbnü’l-Ezrak el-Fârikî’nin Târîhu Meyyâfârikîn’de (BL Or. 5803, vr. 163a–163b) maddeler halinde kaydettiği ve 1153’te yürürlükte gördüğü kent statüsü:',
+      badge: '1122 TİFLİS AHİTNAMESİ VE VERGİ NİZAMI (İBNÜ’L-EZRAK KAYDI)',
+      title: 'Kral IV. David’in Tiflis Müslümanlarına Tanıdığı Güvence ve İmtiyaz Ahitnamesi',
+      lead: 'İbnü’l-Ezrak el-Fârikî’nin Târîhu Meyyâfârikîn ve Âmid’de (BL Or. 5803, vr. 163a–163b) maddeler halinde kaydettiği ve 1153’te bizzat yürürlükte gördüğü Tiflis Ahitnamesi hükümleri:',
       items: [
         {
           label: 'Kademeli Yıllık Vergi (Hidme)',
@@ -858,9 +856,9 @@ export const didgoriChronicleStages: ChronicleStage[] = [
       ],
     },
     synthesisBridge: {
-      title: 'Tarihsel Kırılma: Kuşatma Şiddetinden İmparatorluk Pragmatizmine',
+      title: 'Tarihsel Kırılma: Kuşatma Şiddetinden Tiflis Ahitnamesi’ne',
       bodyHtml:
-        'Çapraz kaynak okuması burada tek boyutlu "tam hoşgörü" veya "salt yıkım" anlatılarının ikisini de aşar: 1122’de Tiflis batı surları yıkılarak alındığında ilk üç gün sert bir kuşatma şiddeti yaşanmış (<em>İbnü’l-Esîr, Mateos, Vardan</em>); ancak <strong>üçüncü günün sonunda IV. David</strong> Tiflis’i yalnızca etnik bir kale değil, tüm Kafkasya’nın ticari kalbi yapacak <strong>çok dinli bir imparatorluk ahitnamesi</strong> kurmuştur. Bu nizamı en parlak cümlelerle öven kişinin <strong>Müslüman bir Diyarbakır-Silvan tarihçisi (İbnü’l-Ezrak)</strong> olması, kanıtın tarihsel değerini eşsiz kılar.',
+        'Çapraz kaynak okuması burada tek boyutlu "tam hoşgörü" veya "salt yıkım" anlatılarının ikisini de aşar: 1122’de Tiflis batı surları yıkılarak alındığında ilk üç gün sert bir kuşatma şiddeti yaşanmış (<em>İbnü’l-Esîr, Mateos, Vardan</em>); ancak <strong>üçüncü günün sonunda IV. David</strong> Tiflis’i tüm Kafkasya’nın ticari kalbi yapacak <strong>Tiflis Ahitnamesi</strong>’ni (Müslüman ahaliye verilen güvence ve imtiyaz ahitnamesini) yürürlüğe koymuştur. Bu belgeyi en parlak cümlelerle aktaran kişinin <strong>Artuklu tarihçisi İbnü’l-Ezrak el-Fârikî</strong> olması, kanıtın tarihsel değerini eşsiz kılar.',
     },
   },
 ];
@@ -868,25 +866,25 @@ export const didgoriChronicleStages: ChronicleStage[] = [
 export const didgoriActorFates: ActorFate[] = [
   {
     name: 'Kral IV. David (Davit Ağmaşenebeli)',
-    role: 'Gürcistan Kralı · Reformların, 1121 Didgori Zaferi’nin ve 1122 Tiflis Nizamının Mimarı',
+    role: 'Gürcistan Kralı · Reformların, 1121 Didgori Zaferi’nin ve 1122 Tiflis Ahitnamesi’nin Mimarı',
     stance: 'loyal',
-    badgeText: 'GELATİ KAPI EŞİĞİNDE MÜTEVAZI MEZAR VE AZİZLİK',
+    badgeText: 'GELATİ GİRİŞİNDEKİ MEZAR VASİYETİ VE ALTIN ÇAĞ MİRASI',
     calculation1098:
       '1099’da Selçuklu haracını kesti, 1103/1104 Ruisi-Urbnisi ile kiliseyi ıslah etti, 1118’de Kıpçakları indirip daimî orduyu kurdu; 12 Ağustos 1121 Didgori Zaferi’nin ardından 1122’de Tiflis’i ve 1124’te Ani’yi krallığa kattı.',
     historicalPayback:
-      '1125 baharı için yeni seferler planlarken 24 Ocak 1125’te Tiflis’te vefat etti. Vasiyeti üzerine kurduğu Gelati Manastırı’nın güney kapısı eşiğine («Burası ebedî istirahatgâhımdır» mezmuruyla) gömüldü; Gürcistan’ın 1220’lere dek sürecek «Altın Çağ» (Okros Hana) temelini bıraktı.',
+      '1125 baharı için yeni seferler planlarken 24 Ocak 1125’te Tiflis’te vefat etti; kurduğu Gelati Manastırı’nın giriş kapısına gömülmeyi istedi ve vasiyeti doğrultusunda oraya defnedildi. Ardında Gürcistan’ın 1220’lere dek sürecek «Altın Çağ» (Okros Hana) temelini bıraktı.',
     endDate: '24 Ocak 1125 · Tiflis / Gelati (51–52 yaşında)',
   },
   {
     name: 'Giorgi Çkondideli (Mtsignobartukhutsesi)',
     role: 'Başvezir ve Çkondidi Başpiskoposu · Merkezî Devlet ve Kıpçak Hamlesinin Başmimarı',
     stance: 'loyal',
-    badgeText: 'DİDGORİ’Yİ GÖREMEDEN OSETYA DÖNÜŞÜNDE VEFAT',
+    badgeText: 'DİDGORİ’Yİ GÖREMEDEN OSET (ALAN) SEFERİNDE VEFAT',
     calculation1098:
       'Gençliğinden itibaren IV. David’in akıl hocası oldu; 1103/1104 reformuyla hem sivil bürokrasiyi hem kiliseyi yönetti, 1110 Samşvilde ve 1115 Rustavi fetihlerini bizzat idare etti ve 1118’de Kıpçakları getirmek üzere Kral’la Daryal Geçidi’ni aştı.',
     historicalPayback:
-      'Kendi elleriyle hazırladığı büyük ordunun 1121 Didgori zaferini göremeden, Ekim/Kasım 1118’de Osetya (Alanya) seferindeyken hayatını kaybetti. IV. David onun naaşını yeni inşa edilen Gelati Manastırı’na naklettirip bir baba gibi 40 gün siyahlar giyerek yas tuttu.',
-    endDate: 'Sonbahar 1118 · Osetya / Defin: Gelati Manastırı',
+      'Kendi elleriyle hazırladığı büyük ordunun 1121 Didgori zaferini göremeden, Ekim/Kasım 1118’de Oset (Alan) seferindeyken hayatını kaybetti. IV. David onun naaşını yeni inşa edilen Gelati Manastırı’na naklettirip bir baba gibi 40 gün siyahlar giyerek yas tuttu.',
+    endDate: 'Sonbahar 1118 · Oset (Alan) Seferi / Defin: Gelati Manastırı',
   },
   {
     name: 'Şaragan/Şaruhan Oğlu Atrak (Otrok)',
@@ -894,18 +892,18 @@ export const didgoriActorFates: ActorFate[] = [
     stance: 'loyal',
     badgeText: 'MONOMACH ÖLÜNCE DON BOZKIRINA DÖNÜŞ DESTANI',
     calculation1098:
-      'Kiev Knezi Vladimir Monomach’ın ağır baskısı karşısında Kuzey Kafkasya’ya çekildi; kızı Kraliçe Guranduht üzerinden damadı IV. David’in davetini kabul edip 1118’de Daryal Geçidi’nden Gürcistan’a inerek Didgori dengesini değiştirdi.',
+      'Kiev Knezi Vladimir Monomach’ın seferleri sonucunda Kuzey Kafkasya’ya çekildi; kızı Kraliçe Guranduht üzerinden damadı IV. David’in davetini kabul edip 1118’de Daryal Geçidi’nden Gürcistan’a inerek Didgori dengesini değiştirdi.',
     historicalPayback:
-      'Rus İpatyev Kroniği’ndeki meşhur anlatıya göre, rakibi Vladimir Monomach 1125’te ölünce kardeşi Sırçan Han’ın gönderdiği ozan (Orev) bozkırın pelin otunu (yavşan) koklatarak Atrak’ı Don bozkırlarına geri çağırdı; Atrak bozkıra döndüyse de Kıpçakların büyük kısmı Gürcistan’da kalıp devlet kademelerinde yükseldi.',
+      'Rus İpatyev Kroniği’ndeki (PSRL, c. II, süt. 716–717; krş. Peter B. Golden 1984, s. 57–63) meşhur anlatıya göre, rakibi Vladimir Monomach 1125’te ölünce kardeşi Sırçan Han’ın gönderdiği ozan (Orev) bozkırın pelin otunu koklatarak Atrak’ı Don bozkırlarına geri çağırdı; Atrak bozkıra döndüyse de Kıpçakların büyük kısmı Gürcistan’da kalıp devlet kademelerinde yükseldi.',
     endDate: '1125 Sonrası · Gürcistan’dan Don Bozkırına Dönüş',
   },
   {
     name: 'Necmeddin İlgazi b. Artuk',
-    role: 'Mardin–Halep–Meyyâfârikîn Artuklu Hükümdarı · 1121 Koalisyon Başkomutanı',
+    role: 'Mardin–Halep–Meyyâfârikîn Artuklu Hükümdarı · 1121 Koalisyon Komutanı',
     stance: 'betrayer',
     badgeText: 'BAŞ YARASIYLA KURTULUŞ VE 15 AY SONRA VEFAT',
     calculation1098:
-      '1119 Tell Afrin’de Antakya Haçlı ordusunu imha etmenin özgüveniyle Sultan Mahmud’un Kafkasya başkomutanlığını üstlendi; ancak Gence Meliki Tuğrul ve Togan Arslan kollarını beklemeden dar Trialeti–Didgori boğazına girdi.',
+      '1119 Tell Afrin’de Antakya Haçlı ordusunu imha etmenin özgüveniyle Sultan Mahmud’un görevlendirmesi üzerine Kafkasya seferinin komutasını üstlendi; ancak Gence Meliki Tuğrul ve Togan Arslan kollarını beklemeden dar Trialeti–Didgori boğazına girdi.',
     historicalPayback:
       '12 Ağustos 1121’de başından yaralanarak damadı Dübeys’le birlikte az sayıda atlıyla kurtulabildi. Ertesi yıl tekrar Suriye’de Haçlılara karşı sefere çıktıysa da hastalandı ve Kasım 1122’de (Ramazan 516) Meyyâfârikîn yakınlarında vefat etti; kale emniyeti için naaşı geceleyin at üstünde dik tutularak şehre sokuldu.',
     endDate: 'Kasım 1122 (Ramazan 516) · Meyyâfârikîn (Silvan)',
@@ -916,9 +914,9 @@ export const didgoriActorFates: ActorFate[] = [
     stance: 'betrayer',
     badgeText: 'HALİFE VE SULTANLARLA ÇATIŞMA · MERÂGA’DA SUİKAST',
     calculation1098:
-      'Kayınpederi İlgazi’ye 100.000 dinar ve Antakya için askeri destek vaat ederek Halep’i devralma hesabıyla 1121 Gürcistan seferine katıldı; Didgori bozgununda yağmalanan zengin çadır ordugâhını bırakıp İlgazi ile birlikte çekildi.',
+      'İbnü’l-Adîm’in Zübdetü’l-Haleb’de (nşr. S. ed-Dehhân, c. II, s. 201–206; çev. A. Sevim, TTK 2014, s. 149–151) kaydettiği üzere kayınpederi İlgazi’ye 100.000 dinar ve Antakya için askeri destek vaat ederek Halep’i devralma hesabıyla 1121 Gürcistan seferine katıldı; Didgori bozgununda yağmalanan zengin çadır ordugâhını bırakıp İlgazi ile birlikte çekildi.',
     historicalPayback:
-      'Didgori yenilgisi yüzünden Halep anlaşması suya düştü. Irak’a döndükten sonra Abbâsî Halifesi Müsterşid-Billâh ile kanlı çatışmalara girdi, bir ara Haçlılarla bile Halep önünde iş birliği yaptı; nihayet Eylül 1135’te Merâga önünde Irak Selçuklu Sultanı Mesud’un adamlarınca suikastla öldürüldü.',
+      'Didgori yenilgisi yüzünden Halep anlaşması suya düştü. Irak’a döndükten sonra Abbâsî Halifesi Müsterşid-Billâh ile kanlı çatışmalara girdi, bir ara Haçlılarla bile Halep önünde iş birliği yaptı (Urfalı Mateos, §245, TTK s. 281); nihayet Eylül 1135’te Merâga önünde Irak Selçuklu Sultanı Mesud’un adamlarınca suikastla öldürüldü.',
     endDate: 'Eylül 1135 · Merâga / Tebriz',
   },
   {
@@ -927,9 +925,9 @@ export const didgoriActorFates: ActorFate[] = [
     stance: 'loyal',
     badgeText: 'GENCE KAPISI GANİMETİ, CAMİ İKRAMI VE İÇ REKABET',
     calculation1098:
-      'Demetre 1117 Şirvan seferinde ve 12 Ağustos 1121 Didgori’de yan kanat hücumunu yönetti; Orbeliani ailesi (Abulet ve İvane) ise Samşvilde’den 1124 Ani fethine kadar Gürcü ordusunun başkomutanlığını (amirspasalar) üstlendi.',
+      'Demetre 1117 Şirvan seferinde ve 12 Ağustos 1121 Didgori’de yan kanat hücumunu yönetti; Orbeliani ailesi (Abulet ve İvane) ise Samşvilde’den 1124 Ani’nin alınışına kadar Gürcü ordusunun başkomutanlığını (amirspasalar) üstlendi.',
     historicalPayback:
-      '1125’te tahta çıkan I. Demetre babasının Tiflis ahitnamesini korudu (1153’te İbnü’l-Ezrak onun Cuma hutbesini dinleyip camiye 200 altın bağışladığını gördü) ve 1139 depreminden sonra Gence’nin demir kapısını Gelati’ye getirdi; 1155’te keşiş olup «Damiane» adıyla ünlü «Sen Üzüm Bağısın» (Şen Har Venahi) ilahisini yazdı.',
+      '1125’te tahta çıkan I. Demetre babasının Tiflis Ahitnamesi’ni korudu (1153’te İbnü’l-Ezrak onun Cuma hutbesini dinleyip camiye 200 altın bağışladığını gördü) ve 1139 depreminden sonra Gence’nin demir kapısını Gelati’ye getirdi; 1155’te keşiş olup «Damiane» adıyla ünlü «Sen Üzüm Bağısın» (Şen Har Venahi) ilahisini yazdı.',
     endDate: '1156 · Geguti / Defin: Gelati Manastırı',
   },
 ];
@@ -937,19 +935,19 @@ export const didgoriActorFates: ActorFate[] = [
 export const post1121Fronts = [
   {
     id: 'tbilisi-silk-road-charter',
-    tabTitle: '1122 Tiflis & Çok Dinli İpek Yolu Başkenti',
+    tabTitle: '1122 Tiflis & Tiflis Ahitnamesi',
     period: '1122 – 1220 (Kraliyet İkametgâhı ve Ticari Merkez)',
     summary:
-      '645’te Habîb b. Mesleme’den itibaren yaklaşık dört asır Müslüman valiler, Ca‘ferî Emirliği ve şehir reisleri şûrasınca yönetilen Tiflis’in 1122’de alınmasıyla Birleşik Gürcistan Krallığı’nın merkezi Kutaisi’den Tiflis’e taşındı. IV. David’in Müslümanlara 3 dinar (Yahudilere 4, Gürcülere 5 dinar) vergi tarifesi, ezan/hutbe serbestiyeti ve İsmâil Hamamı güvencesi getiren ahitnamesi sayesinde Tiflis; Tebriz, Gence, Şirvan ve Erzurum kervanlarının en güvenli kavşağı haline geldi.',
+      '645’te Habîb b. Mesleme’den itibaren yaklaşık dört asır Müslüman valiler, Ca‘ferî Emirliği ve şehir reisleri şûrasınca yönetilen Tiflis’in 1122’de alınmasıyla Birleşik Gürcistan Krallığı’nın merkezi Kutaisi’den Tiflis’e taşındı. IV. David’in Müslümanlara 3 dinar (Yahudilere 4, Gürcülere 5 dinar) vergi tarifesi, ezan/hutbe serbestiyeti ve İsmâil Hamamı güvencesi getiren Tiflis Ahitnamesi sayesinde Tiflis; Tebriz, Gence, Şirvan ve Erzurum kervanlarının en güvenli kavşağı haline geldi.',
     keyFact:
-      'Diyarbakır–Silvanlı tarihçi İbnü’l-Ezrak, 1153’te Tiflis’te Müslüman âlim ve tüccarlara gösterilen saygıyı bizzat görüp «Bağdat’ta bile bu kadar hürmet görmezlerdi» cümlesiyle kaydetmiştir.',
+      'Artuklu tarihçisi İbnü’l-Ezrak el-Fârikî, 1153’te Tiflis’te Müslüman âlim ve tüccarlara gösterilen saygıyı bizzat görüp «Bağdat’ta bile bu kadar hürmet görmezlerdi» cümlesiyle kaydetmiştir.',
   },
   {
     id: 'shirvan-ani-expansion-1123-1124',
     tabTitle: '1123 Şirvan & 1124 Ani Harekâtları',
     period: '1123 – Ağustos 1124 («İki Deniz Arası» Kafkasya Sınırı)',
     summary:
-      '1123’te Irak Selçuklu Sultanı Mahmud Şemahı’ya girip IV. David’e «Sen ormanların kralısın!» diye meydan okuduğunda, David 50.000 Kıpçak savaşçının yer aldığı ordusuyla yürüyüp Arran Atabegi Aksungur’u bozguna uğrattı ve Şirvan’ı nüfuzuna aldı. Ağustos 1124’te ise Şeddâdî Emîri Ebü’l-Esvâr Şâvur’un 60.000 dinara Saltuklulara satmak istediği Ani şehri, Ermeni ahalinin davetiyle kan dökülmeden teslim alındı ve Abulet ile İvane Orbeliani idaresine verildi.',
+      '1123’te Irak Selçuklu Sultanı Mahmud Şemahı’ya girip IV. David’e «Ormanlar kralısın ve asla ovalara inmezsin!» diye meydan okuduğunda, David 50.000 Kıpçak savaşçının yer aldığı ordusuyla yürüyüp Arran Atabegi Aksungur’u bozguna uğrattı ve Şirvan’ı nüfuzuna aldı. Ağustos 1124’te ise Şeddâdî Emîri Ebü’l-Esvâr Şâvur’un 60.000 dinara Saltuklulara satmak istediği Ani şehri, Ermeni ahalinin davetiyle alınarak Abulet ile İvane Orbeliani idaresine verildi (Urfalı Mateos, §243, TTK s. 279–280; Müverrih Vardan, s. 195–196).',
     keyFact:
       '1064’te Sultan Alp Arslan’ın fethettiği Ani’nin 60 yıl sonra (1124) IV. David’e geçmesiyle Gürcü–Selçuklu güç dengesi Kura–Aras havzasında yeni bir aşamaya girdi.',
   },
@@ -967,7 +965,7 @@ export const post1121Fronts = [
     tabTitle: 'Kıpçakların Kafkasya ve Doğu Anadolu Mirası',
     period: '1118 – 13. Yüzyıl («Eski» ve «Yeni» Kıpçaklar)',
     summary:
-      '1125’te Atrak’ın bir kısım boyla Don bozkırına dönmesine rağmen Gürcistan’da kalan yerleşik Kıpçaklar hızla Hristiyanlaşıp Gürcü devlet teşkilatının en üst makamlarına (amirspasalar Kubasar, Kutlu Arslan gibi) yükseldiler; Çıldır, Ahıska ve Yukarı Kura–Çoruh boylarının demografik ve askeri tarihinde kalıcı iz bıraktılar.',
+      '1125’te Atrak’ın bir kısım boyla Don bozkırına dönmesine rağmen Gürcistan’da kalan yerleşik Kıpçaklar hızla Hristiyanlaşıp Gürcü devlet teşkilatının en üst makamlarına (amirspasalar Kubasar, Kutlu Arslan gibi) yükseldiler; Çıldır, Ahıska ve Yukarı Kura–Çoruh boylarının demografik ve askeri tarihinde kalıcı iz bıraktılar (Peter B. Golden 1984, s. 64–85; Ayşe Beyza Ercan 2023, s. 38–41).',
     keyFact:
       'IV. David’in feodal beyleri dengelemek için kurduğu Kıpçak askeri gücü, iki kuşak sonra bizzat Gürcü saray siyasetinde kraliyet yetkilerini sınırlamak isteyen meclis/çadır (karavi) hareketlerinin bile kilit aktörü haline geldi.',
   },
@@ -976,16 +974,16 @@ export const post1121Fronts = [
 export const didgoriPhilologySpotlight = {
   badge: 'FİLOLOJİ, TAKVİM & TOPONİMİ MERCEĞİ · «12 / 18 AĞUSTOS 1121» VE «NİÇBİSİ»',
   title: 'Didgori Savaşı Neden Bazı Türkçe ve Fransızca Eserlerde «18 Ağustos» ve «Nişi» Diye Geçer?',
-  eastLabel: 'EL YAZMASI VARYANTI (ČA NÜSHALARI & BROSSET ÇEVİRİSİ)',
-  eastSource: 'Kartlis Tskhovreba Č ve A Yazmaları («თურამეტსა» = 18) → M.-F. Brosset (1849, s. 366) & TTK Çevirisi (2003, s. 323)',
+  eastLabel: 'EL YAZMASI VARYANTI (ČA NÜSHALARI & BROSSET / TTK ÇEVİRİSİ)',
+  eastSource: 'Kartlis Tskhovreba Č ve A Yazmaları («თურამეტსა» = 18) → M.-F. Brosset (1849, s. 366) & Gürcistan Tarihi, C. III/A (TTK 2003, s. 323–324)',
   eastText:
-    '1849’da Marie-Félicité Brosset’nin Fransızca çevirisi (ve ondan H. D. Andreasyan’ın yaptığı Türkçe çeviri), geç dönem Č ve A el yazmalarındaki «აგჳსტოსსა თურამეტსა» (Ağustos’un on sekizinde) okumasını esas aldığı için eski literatürde savaş tarihi «18 Ağustos» ve vadi adı Fransızca Nitchbis imlasının bozulmasıyla «Nişi» olarak yayılmıştır.',
+    '1849’da Marie-Félicité Brosset’nin Fransızca çevirisi ve ondan Hrand D. Andreasyan’ın yaptığı Türkçe çeviri (Gürcistan Tarihi, C. III/A, yay. haz. Erdoğan Merçil, TTK 2003, s. 323–324), geç dönem Č ve A el yazmalarındaki «აგჳსტოსსა თურამეტსა» (Ağustos’un on sekizinde) okumasını esas aldığı için eski literatürde savaş tarihi «18 Ağustos» ve vadi adı Fransızca Nitchbis imlasının bozulmasıyla «Nişi» olarak yayılmıştır.',
   westLabel: 'TENKİTLİ GÜRCÜCE NEŞİR (MQm NÜSHALARI) & TARİHÎ COĞRAFYA',
-  westSource: 'Kartlis Tskhovreba MQm Yazmaları (nşr. S. Kauhçişvili 1955 & R. Metreveli 2008, s. 324) + Vahuşti Bagrationi',
+  westSource: 'Kartlis Tskhovreba MQm Yazmaları (nşr. S. Kauhçişvili 1955; M. Şanidze 1992; R. Metreveli 2008, s. 324) + Vahuşti Bagrationi (1973)',
   westText:
-    'En eski ve güvenilir el yazmaları olan Mariam (M), Kraliçe Anna (Q) ve m nüshalarında tarih açıkça «აგჳსტოსსა [ა]თორმეტსა» (Ağustos’un on ikisinde) ve Gürcü Kronikonu 341 (341 + 780 = 1121; Hicrî 26 Cemâziyelevvel 515 Cuma) olarak kayıtlıdır; Mtskheta’dan Didgori’ye çıkan vadi ise Vahuşti Bagrationi’de «ნიჩბისის ჴევი» (Niçbisis hevi = Niçbisi Vadisi)’dir.',
+    'En eski ve güvenilir el yazmaları olan Mariam (M), Kraliçe Anna (Q) ve m nüshalarında tarih açıkça «აგჳსტოსსა [ა]თორმეტსა» (Ağustos’un on ikisinde) ve Gürcü Kronikonu 341 (341 + 780 = 1121; Hicrî 26 Cemâziyelevvel 515 Cuma) olarak kayıtlıdır; Mtskheta’dan Didgori’ye çıkan vadi ise Vahuşti Bagrationi’de (Kartlis Tskhovreba, c. IV, nşr. S. Kauhçişvili 1973) «ნიჩბისის ჴევი» (Niçbisis hevi = Niçbisi Vadisi)’dir.',
   resolutionHtml:
-    '<strong>Filolojik ve Kronolojik Çözüm:</strong> Eski Gürcücede <strong>«ათორმეტსა» (<em>atormetsa</em> = 12)</strong> ile <strong>«თურამეტსა» (<em>turametsa</em> = 18)</strong> kelimeleri müstensih kaleminde tek hecelik bir kaymayla birbirine dönüşebilmektedir. Tenkitli Gürcü neşirleri (Kauhçişvili 1955; Şanidze 1992; Metreveli 2008, s. 324) ve çağdaş Gürcü tarihçiliği (her yıl kutlanan <em>Didgoroba</em> dahil) muharebe tarihini kesin olarak <strong>12 Ağustos 1121</strong> kabul eder; <strong>Tiflis’in ele geçirilmesi</strong> ise aynı gün değil, ertesi yıl (<strong>1122</strong>; Kronikon 342) gerçekleşmiş ayrı bir aşamadır.',
+    '<strong>Filolojik ve Kronolojik Çözüm:</strong> Eski Gürcücede <strong>«ათორმეტსა» (<em>atormetsa</em> = 12)</strong> ile <strong>«თურამეტსა» (<em>turametsa</em> = 18)</strong> kelimeleri müstensih kaleminde tek hecelik bir kaymayla birbirine dönüşebilmektedir. Tenkitli Gürcü neşirleri (Kauhçişvili 1955; Şanidze 1992; Metreveli 2008, s. 324) ve çağdaş araştırmalar (Ayşe Beyza Ercan 2023, s. 41–44) muharebe tarihini kesin olarak <strong>12 Ağustos 1121</strong> kabul eder; <strong>Tiflis’in ele geçirilmesi</strong> ise aynı gün değil, ertesi yıl (<strong>1122</strong>; Kronikon 342) gerçekleşmiş ayrı bir aşamadır.',
 };
 
 export const didgoriBalanceRows = [
@@ -1000,21 +998,21 @@ export const didgoriBalanceRows = [
   },
   {
     dimension: '12 Ağustos 1121 Didgori Sahasındaki Askeri Sonuç',
-    crusadersVerdict: 'ÜÇ SAATTE KESİN ZAFER («DZLEVAY SAKVİRVELİ»)',
+    crusadersVerdict: 'ÜÇ SAATTE «MUCİZEVİ ZAFER» (DZLEVAY SAKVİRVELİ)',
     crusadersDetail:
-      'Niçbisi–Didgori dar boğazında kurulan topografik kapan, 200 Kıpçak atlısının eman aldatması ve kanat hücumuyla İlgazi–Dübeys ordusu üç saat içinde dağıldı.',
+      'Niçbisi–Didgori dar boğazında kurulan topografik kapan, 200 Kıpçak atlısının eman aldatması ve kanat hücumuyla İlgazi–Dübeys ordusu üç saate kalmadan dağıldı.',
     turksVerdict: 'BİRLEŞEMEYEN KOLLAR VE BOĞAZ İZDİHAMI',
     turksDetail:
       'Gence Meliki Tuğrul ve Togan Arslan kuvvetleriyle birleşmeden dar dağ geçidine giren koalisyon, manevra alanını yitirip kendi geri çekilme izdihamında ağır kayıp verdi.',
   },
   {
     dimension: '1122 Tiflis’in Ele Geçirilmesi ve Kent Siyaseti',
-    crusadersVerdict: 'YENİ KRALİYET İKAMETGÂHI & ÇOK DİNLİ AHİTNAME',
+    crusadersVerdict: 'YENİ KRALİYET İKAMETGÂHI & TİFLİS AHİTNAMESİ',
     crusadersDetail:
-      '1122’de dört asırlık emirlik sonrası Tiflis ele geçirildi; üçüncü günde ilan edilen emân, düşük vergi (3 dinar) ve ezan/hamam güvencesiyle şehrin İpek Yolu zenginliği korundu.',
+      '1122’de dört asırlık emirlik sonrası Tiflis ele geçirildi; üçüncü günde yürürlüğe giren Tiflis Ahitnamesi, düşük vergi (3 dinar) ve ezan/hamam güvencesiyle şehrin İpek Yolu zenginliğini korudu.',
     turksVerdict: 'TİFLİS EMİRLİĞİ’NİN SONU, KÜLTÜREL-TİCARİ SÜREKLİLİK',
     turksDetail:
-      'Siyasi hâkimiyet sona erdiyse de Müslüman ahali, tüccarlar ve âlimler Tiflis’te dini ve iktisadi varlıklarını 1150’lerde İbnü’l-Ezrak’ın hayranlıkla kaydettiği imtiyazlarla sürdürdü.',
+      'Siyasi hâkimiyet sona erdiyse de Müslüman ahali, tüccarlar ve âlimler Tiflis’te dini ve iktisadi varlıklarını 1153’te İbnü’l-Ezrak’ın hayranlıkla kaydettiği Tiflis Ahitnamesi imtiyazlarıyla sürdürdü.',
   },
   {
     dimension: 'Uzun Vadeli Kafkasya ve Yakındoğu Mirası (1121 – 1220)',
@@ -1030,40 +1028,40 @@ export const didgoriBalanceRows = [
 export const didgoriPrimarySources = [
   {
     name: 'Kartlis Tskhovreba — Krallar Kralı David’in Hayatı (ცხორებაჲ მეფეთ-მეფისა დავითისი)',
-    side: 'Çağdaş Gürcü Kraliyet Kroniği (ykl. 1123–1126)',
-    desc: 'IV. David’in yakın çevresinden anonim bir din/devlet adamının Klasik Gürcüce ile kaleme aldığı temel kaynak. 1080 Didi Turkoba’yı, 1099 haracın kesilişini, 1103/1104 Ruisi-Urbnisi Kurultayı’nı, 1118 Kıpçak iskânını, 12 Ağustos 1121 Didgori Zaferi’ni ve 1122 Tiflis’in alınışını ilk elden aktarır (nşr. Roin Metreveli, Tiflis: Artanuci, 2008, s. 301–350).',
+    side: 'Çağdaş Gürcü Kraliyet Kroniği (ykl. 1123–1126) & Türkçe Çevirisi (TTK 2003)',
+    desc: 'IV. David’in yakın çevresinden anonim müellifin Klasik Gürcüce ile kaleme aldığı temel kaynak; 1080 Didi Turkoba’yı («Büyük Türk İstilası»), 1099 haracın kesilişini, 1103/1104 Ruisi–Urbnisi Kurultayı’nı, 1118 Kıpçak iskânını, 12 Ağustos 1121 Didgori Zaferi’ni ve 1122 Tiflis’in alınışını aktarır (nşr. S. Kauhçişvili, c. I, Tiflis 1955 [ve c. IV: Vahuşti Bagrationi, Tiflis 1973]; nşr. M. Şanidze, Tiflis 1992; nşr. Roin Metreveli, Tiflis: Artanuci 2008, s. 301–350; Fr. çev. M.-F. Brosset, St.-Pétersbourg 1849; Türkçe çev.: Gürcistan Tarihi [Eski Çağlardan 1212 Yılına Kadar], C. III/A, Gürcüceden çev. Marie-Félicité Brosset, çev. Hrand D. Andreasyan, notlar ve yayına haz. Erdoğan Merçil, Türk Tarih Kurumu, Ankara, 2003, s. 308–336, öz. s. 323–324).',
   },
   {
     name: 'İbnü’l-Ezrak el-Fârikî — Târîhu Meyyâfârikîn ve Âmid',
-    side: 'Diyarbakır–Silvan Artuklu Kaynağı & 1153 Tiflis Görgü Tanığı (1116–1176)',
-    desc: 'Hem İlgazi’nin 1121 Kars–Trialeti yürüyüşünü ve Melik Tuğrul ile Togan Arslan’ın sahaya yetişemeyişini, hem de 1122 Tiflis kent ahitnamesinin vergi, ezan, hutbe, domuz yasağı ve İsmâil Hamamı maddelerini 1153–1154’teki bizzat Tiflis gözlemiyle belgeleyen eşsiz İslam kaynağı (BL Or. 5803, vr. 160b–163b; nşr. H. F. Amedroz 1908, s. 205–208; V. Minorsky, BSOAS 13/1, 1949, s. 27–35; C. Hillenbrand 1990).',
+    side: 'Diyarbakır–Silvan Artuklu Kaynağı & 1153 Tiflis Görgü Tanığı (1117–1181)',
+    desc: 'Hem İlgazi’nin 1121 Kars–Trialeti yürüyüşünü ve Melik Tuğrul ile Togan Arslan’ın sahaya yetişemeyişini, hem de 1122 Tiflis Ahitnamesi’nin vergi, ezan, hutbe, domuz yasağı ve İsmâil Hamamı maddelerini 1153–1154’teki bizzat Tiflis gözlemiyle belgeleyen eşsiz İslam kaynağı (BL Or. 5803, vr. 160b–163b; nşr. H. F. Amedroz 1908, s. 205–208; V. Minorsky, BSOAS 13/1, 1949, s. 27–35; C. Hillenbrand 1990, s. 37–46).',
   },
   {
     name: 'İzzeddin İbnü’l-Esîr — el-Kâmil fi’t-Târîh (514 [515] h.)',
     side: 'Musul / İslam Dünyası Ana Sentezi (1160–1233)',
-    desc: '30.000 kişilik İslam koalisyonunu, muharebenin başında 200 Kıpçak atlısının eman diler gibi saflara girip ok yağdırarak yarattığı bozgun ve izdihamı, 10 fersahlık takibi ve 515 h. Tiflis kuşatmasını Tiflisli mültecilerin Bağdat/Hemedan anlatıları üzerinden kaydeder (nşr. C. J. Tornberg, c. X, s. 398–399; Dâr Sâdır, c. X, s. 567–568; çev. A. Özaydın, c. X, s. 450).',
+    desc: '30.000 kişilik İslam koalisyonunu, muharebenin başında 200 Kıpçak atlısının eman diler gibi saflara girip ok yağdırarak yarattığı bozgun ve izdihamı, 10 fersahlık takibi ve 515 h. Tiflis kuşatmasını kaydeder (nşr. C. J. Tornberg, Leiden 1864, c. X, s. 398–399; Dâr Sâdır, Beyrut 1966, c. X, s. 567–568; çev. Abdülkerim Özaydın, İstanbul 1987, c. X, s. 450).',
   },
   {
     name: 'Şansölye Walter (Galterius Cancellarius) — Bella Antiochena (II.16)',
     side: 'Çağdaş Antakya Haçlı Kroniği (ykl. 1119–1122)',
-    desc: '1119 Tell Afrin’de İlgazi’ye esir düşüp kurtulan Antakya Şansölyesi; bizzat çarpışmada bulunan görgü tanıklarından (200 Frank şövalyesi kanalıyla) IV. David’in vadi girişini ağaç yığınlarıyla kapatma nutkunu ve İlgazi’nin başından yaralanarak çekilişini yazar (nşr. H. Hagenmeyer, Innsbruck 1896, s. 113–115; çev. Asbridge & Edgington 1999, s. 168–171).',
+    desc: '1119 Tell Afrin’de İlgazi’ye esir düşüp kurtulan Antakya Şansölyesi; 200 Frank şövalyesi kanalıyla IV. David’in vadi girişini ağaç yığınlarıyla kapatma nutkunu ve İlgazi’nin başından yaralanarak çekilişini yazar (nşr. H. Hagenmeyer, Innsbruck 1896, s. 113–115; İng. çev. Thomas S. Asbridge & Susan B. Edgington, Ashgate 1999, s. 168–171).',
   },
   {
-    name: 'Urfalı Mateos Vekâyinâmesi (§232 / 570 Erm.) & Müverrih Vardan',
-    side: 'Doğu Hristiyan / Ermeni Vekâyinâmeleri (12.–13. Yüzyıl)',
-    desc: 'Urfalı Mateos (çev. H. D. Andreasyan, TTK, s. 268–270) IV. David’in ordusundaki etnik dağılımı (40.000 Gürcü, 15.000 Kıpçak, 5.000 Alan, 100 Frank) ve 1124 Ani teslimini; Müverrih Vardan (s. 61–62 / 195–196) ise Tiflis, Ani ve David’in Bilim/Eğitim hamlelerini aktarır.',
+    name: 'Urfalı Mateos Vekayi-nâmesi (952–1136) & Müverrih Vardan',
+    side: 'Doğu Hristiyan / Ermeni Vekâyinâmeleri (TTK 1987 & 1937 Çevirileri)',
+    desc: 'Urfalı Mateos Vekayi-nâmesi (952–1136) ve Papaz Grigor’un Zeyli (1136–1162) (Türkçeye çev. Hrant D. Andreasyan, notlar Edouard Dulaurier – Prof. M. Halil Yinanç, 2. Baskı, TTK Basımevi, Ankara, 1987 [1. bs. 1962], §232, s. 268–270; §239, s. 275–276; §243–245, s. 279–281) Kral David’in 40.000 seçme muharip, Kıpçak kralının gönderdiği 15.000 seçme asker, Alanlardan 5.000 ve Franklardan 100 kadar askerle sahaya çıkışını ve 1124 Ani’nin alınışını; Müverrih Vardan (“Türk Fütuhatı Tarihi”, çev. H. D. Andreasyan, Tarih Semineri Dergisi, I/2, 1937, s. 195–196) ise Tiflis ve Ani’yi aktarır.',
   },
   {
     name: 'Kemâleddin İbnü’l-Adîm (Zübdetü’l-Haleb) & Süryani Mihail Kroniği',
     side: 'Halep ve Süryani Ortodoks Kaynakları (12.–13. Yüzyıl)',
-    desc: 'İbnü’l-Adîm (nşr. S. ed-Dehhân, c. II, s. 201–206; çev. A. Sevim, TTK 2014, s. 149–151) İlgazi ile Dübeys arasındaki Halep pazarlığını ve dar geçitteki pusu kırgınını; Süryani Mihail (XV.12, c. III, s. 207) ise Gürcülerin dağ boğazlarını tutarak çıkış yollarını kapatmasını belgeler.',
+    desc: 'İbnü’l-Adîm (Zübdetü’l-Haleb, nşr. Sâmî ed-Dehhân, c. II, Dımaşk 1954, s. 201–206; çev. Ali Sevim, TTK, Ankara 2014, s. 149–151) İlgazi ile Dübeys arasındaki Halep pazarlığını ve dar geçitteki pusu kırgınını; Süryani Mihail (Chronique, nşr. J.-B. Chabot, c. III, Paris 1905, XV.12, s. 207) ise Gürcülerin dağ boğazlarını tutarak çıkış yollarını kapatmasını belgeler.',
   },
   {
-    name: 'Freisingli Otto — Chronica sive Historia de duabus civitatibus (VII.33)',
-    side: 'Ortaçağ Latin Evrensel Tarihi (1145 Viterbo Kaydı)',
-    desc: 'Cebele Piskoposu Hugo’nun Kasım 1145’te Papa III. Eugenius’a anlattığı ilk «Presbyter Johannes» (Rahip Kral İoannes) kaydını içerir; P. J. Bruun’un (1876) IV. David / İvane Orbeliani özdeşleştirme tartışmasının ana metnidir (nşr. A. Hofmeister, MGH SS rer. Germ. 45, 1912, s. 365–366).',
+    name: 'Freisingli Otto (Chronica VII.33) & İpatyev Kroniği (PSRL II)',
+    side: 'Ortaçağ Latin Evrensel Tarihi (1145) ve Eski Rus Vekâyinâmesi',
+    desc: 'Freisingli Otto (Chronica sive Historia de duabus civitatibus, nşr. Adolf Hofmeister, MGH SS rer. Germ. 45, Hannover 1912, VII.33, s. 365–366) P. J. Bruun’un (1876) tartıştığı 1145 «Presbyter Johannes» kaydını; İpatyev Kroniği (İpatyevskaya Letopis’, PSRL, c. II, St. Petersburg 1908, süt. 716–717) ise 1125 sonrası Kıpçak başbuğu Atrak’ın Don bozkırına dönüş anlatısını içerir.',
   },
 ];
 
 export const didgoriModernRefsHtml =
-  '<strong>Çağdaş Araştırmalar:</strong> Ayşe Beyza Ercan (<em>Altın Çağ Dönemi Gürcistan’ının Dâhilî ve Haricî Politikaları</em>, Sonçağ Akademi Yayınları, Ankara, 2023, s. 27–62; <em>“Patronqmoba: Orta Çağ Gürcü Krallığı’nda Feodaliteye Genel Bir Bakış”</em>, Kafkasya Çalışmaları - Sosyal Bilimler Dergisi, c. 7, sy. 13, 2022, s. 1–24), Roin Metreveli (ed., <em>Kartlis Tskhovreba</em>, Artanuci Yayınevi, Tiflis, 2008; <em>Davit Aghmashenebeli</em>, Tiflis, 1990), <em>Gürcistan Tarihi (Eski Çağlardan 1212 Yılına Kadar)</em> (çev. Marie-Félicité Brosset – Hrand D. Andreasyan, yay. haz. Erdoğan Merçil, TTK Yay., Ankara, 2003), Robert W. Thomson (<em>Rewriting Caucasian History: The Medieval Armenian Adaptation of the Georgian Chronicles</em>, Oxford University Press, 1996), Vladimir Minorsky (<em>“Caucasica in the History of Mayyāfāriqīn”</em>, BSOAS, 13/1, 1949, s. 27–35; <em>Studies in Caucasian History</em>, Cambridge University Press, 1953), Carole Hillenbrand (<em>A Muslim Principality in Crusader Times: The Early Artuqid State</em>, NHAI, İstanbul, 1990, s. 37–46), Şota Meshia (<em>Dzlevay Sakvirveli [Didgori Savaşı]</em>, Tiflis, 1972), Mariam Lordkipanidze (<em>Georgia in the XI–XII Centuries</em>, Ganatleba, Tiflis, 1987), Donald Rayfield (<em>Edge of Empires: A History of Georgia</em>, Reaktion Books, 2012), Stephen H. Rapp Jr. (<em>Studies in Medieval Georgian Historiography</em>, Peeters, 2003), Peter B. Golden (<em>“Cumanica I: The Qıpčaqs in Georgia”</em>, Archivum Eurasiae Medii Aevi, IV, 1984, s. 45–87), M. Fahrettin Kırzıoğlu (<em>Yukarı-Kür ve Çoruk Boyları’nda Kıpçaklar</em>, TTK Yay., Ankara, 1992), Abdülkerim Özaydın (<em>Sultan Muhammed Tapar Devri Selçuklu Tarihi</em>, TTK Yay., Ankara, 1990), Osman Turan (<em>Doğu Anadolu Türk Devletleri Tarihi</em>, Ötüken Neşriyat), Erhan Ateş (<em>“Selçuklu-Gürcü Mücadelelerinde Bir Dönüm Noktası: Didgori Savaşı (1121) ve Sonuçları”</em>, Tarih Araştırmaları Dergisi, 35/60, 2016, s. 73–96), Tülay Metin (<em>“Emîr Necmeddin İlgâzi Dönemi Artuklu-Haçlı Münasebetleri ve Afrin Zaferi (28 Haziran 1119)”</em>, Belleten, 83/298, 2019, s. 817–848) ve Philipp Jakob Bruun (<em>“Die Verwandlungen des Presbyters Johannes”</em>, Zeitschrift der Gesellschaft für Erdkunde zu Berlin, 11, 1876, s. 279–314).';
+  '<strong>Metinde Atıf Yapılan Neşir, Çeviri ve Çağdaş Araştırmalar:</strong> Ayşe Beyza Ercan (<em>Altın Çağ Dönemi Gürcistan’ının Dâhilî ve Haricî Politikaları</em>, Sonçağ Akademi Yayınları, Ankara, 2023, s. 27–62), Roin Metreveli (nşr., <em>Kartlis Tskhovreba</em>, Artanuci Yayınevi, Tiflis, 2008, s. 301–350), Simon Kauhçişvili (nşr., <em>Kartlis Tskhovreba</em>, c. I, Tiflis, 1955; c. IV [Vahuşti Bagrationi], Tiflis, 1973), Mzekala Şanidze (nşr., <em>Tsxorebay Mefet-Mefisa Davitisi</em>, Tiflis, 1992), <em>Gürcistan Tarihi (Eski Çağlardan 1212 Yılına Kadar)</em> (C. III/A, Gürcüceden çev. Marie-Félicité Brosset [<em>Histoire de la Géorgie</em>, I/1, St.-Pétersbourg, 1849], çev. Hrand D. Andreasyan, notlar ve yayına haz. Erdoğan Merçil, Türk Tarih Kurumu, Ankara, 2003, s. 308–336), <em>Urfalı Mateos Vekayi-nâmesi (952–1136) ve Papaz Grigor’un Zeyli (1136–1162)</em> (Türkçeye çev. Hrant D. Andreasyan, notlar Edouard Dulaurier – Prof. M. Halil Yinanç, 2. Baskı, Türk Tarih Kurumu Basımevi, Ankara, 1987 [1. Baskı: 1962], s. 268–270, 275–276, 279–281), Müverrih Vardan (<em>“Türk Fütuhatı Tarihi (889–1269)”</em>, çev. H. D. Andreasyan, <em>Tarih Semineri Dergisi</em>, I/2, İstanbul, 1937, s. 195–196), Vladimir Minorsky (<em>“Caucasica in the History of Mayyāfāriqīn”</em>, <em>BSOAS</em>, 13/1, 1949, s. 27–35), Carole Hillenbrand (<em>A Muslim Principality in Crusader Times: The Early Artuqid State</em>, NHAI, İstanbul, 1990, s. 37–46), H. F. Amedroz (nşr., İbnü’l-Kalânisî, <em>History of Damascus</em> içinde İbnü’l-Ezrak haşiyeleri, Beyrut, 1908, s. 205–208), Abdülkerim Özaydın (çev., İbnü’l-Esîr, <em>el-Kâmil fi’t-Târîh Tercümesi</em>, c. X, Bahar Yay., İstanbul, 1987, s. 450), Ali Sevim (çev., İbnü’l-Adîm, <em>Zübdetü’l-Haleb</em> seçmeleri, TTK Yay., Ankara, 2014, s. 149–151), Thomas S. Asbridge &amp; Susan B. Edgington (çev., <em>Walter the Chancellor’s The Antiochene Wars</em>, Ashgate, 1999, s. 168–171), Peter B. Golden (<em>“Cumanica I: The Qıpčaqs in Georgia”</em>, <em>Archivum Eurasiae Medii Aevi</em>, IV, 1984, s. 45–87) ve Philipp Jakob Bruun (<em>“Die Verwandlungen des Presbyters Johannes”</em>, <em>Zeitschrift der Gesellschaft für Erdkunde zu Berlin</em>, 11, 1876, s. 279–314).';

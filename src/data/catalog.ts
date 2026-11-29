@@ -126,16 +126,16 @@ export const dossiers: DossierMeta[] = [
   {
     id: 'didgori-1121',
     number: 'DOSYA 05',
-    slug: '#hazirlaniyor',
-    status: 'hazirlaniyor',
+    slug: withBase('/dosyalar/didgori-1121/'),
+    status: 'yayinda',
     period: '1089 – 1125 (12 Ağustos 1121 Didgori Zaferi · 1122 Tiflis’in Ele Geçirilmesi)',
     geography: 'Kutaisi (Gelati) · Daryal Geçidi · Manglisi · Didgori (Niçbisi) · Digomi · Tiflis · Ani',
-    readingTime: 'Planlanan 5. Dosya · Akademik İş Birliği',
+    readingTime: '18 dk etkileşimli deneyim',
     title: 'Dar Boğazda Koalisyon ve Kıpçak Hamlesi: IV. David, 1121 Didgori Zaferi ve 1122 Tiflis',
     subtitle:
-      'Gürcistan Kralı Kurucu IV. David’in Kuzey Kafkasya’dan yerleştirilen Kıpçak ailelerinden 40.000 seçkin savaşçıyı orduya katması, 12 Ağustos 1121’de Necmeddin İlgazi koalisyonuna karşı kazanılan Didgori Zaferi ve ertesi yıl (1122) Tiflis’in ele geçirilerek çok dinli kent nizamının kurulması.',
+      'Gürcistan Kralı Kurucu IV. David’in Kuzey Kafkasya’dan yerleştirilen Kıpçak ailelerinden 40.000 seçkin savaşçıdan oluşan bir ordu kurması, 12 Ağustos 1121’de Necmeddin İlgazi koalisyonuna karşı kazanılan Didgori Zaferi («Mucizevi Zafer») ve ertesi yıl (1122) Tiflis’in ele geçirilerek Tiflis Ahitnamesi’nin yürürlüğe konulması.',
     hookQuestion:
-      'Hristiyan kroniklerinin «deniz kıyısındaki kumlar kadar kalabalık orduyu Aziz Giorgi dağıttı» diye yazdığı, İbnü’l-Esîr’in ise «eman diler gibi yaklaşan 200 Kıpçak süvarisi safları bozdu» diye kaydettiği 12 Ağustos 1121 sabahını Klasik Gürcüce, Arapça, Ermenice ve Latince kaynaklar nasıl anlatıyor?',
+      'Hristiyan kroniklerinin «denizin kumu gibi kalabalık orduyu Aziz Giorgi dağıttı» diye yazdığı, İbnü’l-Esîr’in ise «eman diler gibi yaklaşan 200 Kıpçak süvarisi safları bozdu» diye kaydettiği 12 Ağustos 1121 sabahını Klasik Gürcüce, Arapça, Ermenice ve Latince kaynaklar nasıl anlatıyor?',
     witnessSources: [
       'Kartlis Tskhovreba (Daviti’nin Tarihçisi)',
       "İbnü'l-Esîr (el-Kâmil fi't-Târîh)",

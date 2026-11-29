@@ -52,6 +52,20 @@ import {
   konstantinopolisPrimarySources,
   konstantinopolisModernRefsHtml,
 } from '../data/konstantinopolis1204';
+import {
+  didgoriMapSteps,
+  didgoriPropagandaCases,
+  didgoriVerifiedFacts,
+  davidCommanderProfile,
+  didgoriStrategicReasons,
+  didgoriArmySegments,
+  didgoriChronicleStages,
+  didgoriActorFates,
+  post1121Fronts,
+  didgoriPhilologySpotlight,
+  didgoriPrimarySources,
+  didgoriModernRefsHtml,
+} from '../data/didgori1121';
 
 export interface SearchActivateAction {
   frontTabId?: string;
@@ -106,6 +120,7 @@ export function buildSearchIndex(): SearchEntry[] {
   const hittinHref = withBase('/dosyalar/hittin-1187/');
   const malazgirtHref = withBase('/dosyalar/malazgirt-1071/');
   const konstantinopolisHref = withBase('/dosyalar/konstantinopolis-1204/');
+  const didgoriHref = withBase('/dosyalar/didgori-1121/');
   const methodHref = withBase('/metodoloji/');
 
   // 1. Katalog Dosya Kartları (Yayında + Hazırlanan Dosyalar)
@@ -144,7 +159,7 @@ export function buildSearchIndex(): SearchEntry[] {
     category: 'Sahne 06 · Kafkasya & Melikşah Dönemi',
     title: '1074 Partskhisi Muharebesi (ფარცხისის ბრძოლა) — Melikşah Dönemi Gürcistan Savaşı',
     snippet:
-      'Sultan Melikşah’ın Gence–Arran valisi Emîr Savtegin (Gürcüce kaynakta სარანგი / Sarangi) ile Gürcistan Kralı II. Giorgi ve Kaheti Kralı I. Ağsartan arasında Aşağı Kartli / Algeti Vadisi’nde («ფარცხისს ქუემოთ») yapılan çarpışma ve ardından başlayan 1080 Didi Turkoba süreci.',
+      'Sultan Melikşah’ın Gence–Arran valisi Emîr Savtegin (Gürcüce kaynakta სარანგი / Sarangi) ile Gürcistan Kralı II. Giorgi ve Kaheti Kralı I. Ağsartan arasında Aşağı Kartli / Algeti Vadisi’nde («ფარცხისს ქუემოთ») yapılan çarpışma ve ardından başlayan 1080 Didi Turkoba («Büyük Türk İstilası») süreci.',
     keywords:
       '1074 Partskhisi Muharebesi Partshisi Parçhisi ფარცხისის ბრძოლა ფარცხისს ქუემოთ Sultan Melikşah dönemi Gürcistan savaşı II. Giorgi Kaheti Kralı Ağsartan Emîr Savtegin Serhenk Savtegin Sarangi სარანგი Algeti Vadisi Aşağı Kartli Matiane Kartlisa Kartlis Tskhovreba Didi Turkoba დიდი თურქობა Ayşe Beyza Ercan',
     href: `${malazgirtHref}#front-panel-caucasus-bagrat-diditurkoba`,
@@ -543,6 +558,47 @@ export function buildSearchIndex(): SearchEntry[] {
     philology: konstantinopolisPhilologySpotlight,
     primarySources: konstantinopolisPrimarySources,
     modernRefsText: stripHtml(konstantinopolisModernRefsHtml),
+  });
+
+  // DOSYA 05: 1121 DİDGORİ & 1122 TİFLİS
+  indexDossierContent({
+    key: 'd05',
+    badge: 'DOSYA 05',
+    shortTitle: '1121 Didgori & 1122 Tiflis',
+    href: didgoriHref,
+    mapSteps: didgoriMapSteps,
+    propagandaCases: didgoriPropagandaCases,
+    verifiedFacts: didgoriVerifiedFacts,
+    commander: {
+      name: davidCommanderProfile.name,
+      subtitle: davidCommanderProfile.subtitle,
+      factsText: davidCommanderProfile.factsHtml.map(stripHtml).join(' '),
+    },
+    reasonsTitle: didgoriStrategicReasons.title,
+    reasons: didgoriStrategicReasons.items,
+    armyTitle: '12 Ağustos 1121 Didgori Birleşik Gürcistan Ordusu ve Kıpçak Süvarileri',
+    armySegments: didgoriArmySegments,
+    chronicleStages: didgoriChronicleStages.map((st, idx) => ({
+      id: st.id,
+      targetDomId: idx === 0 ? 'chronicle-stage' : st.id,
+      title: st.stageTitle || '1121 Didgori & 1122 Tiflis Çapraz Kronik',
+      eastTitle: stripHtml(st.east.titleHtml),
+      westTitle: stripHtml(st.west.titleHtml),
+      summaryText: [
+        ...st.east.translationParagraphsHtml.map(stripHtml),
+        ...st.west.translationParagraphsHtml.map(stripHtml),
+      ].join(' '),
+      keywordsText: `${st.east.origScript} ${st.west.origScript} ${
+        st.ransomTariffBox
+          ? st.ransomTariffBox.items.map((i) => `${i.label} ${i.value} ${i.note}`).join(' ')
+          : ''
+      }`,
+    })),
+    actorFates: didgoriActorFates,
+    fronts: post1121Fronts,
+    philology: didgoriPhilologySpotlight,
+    primarySources: didgoriPrimarySources,
+    modernRefsText: stripHtml(didgoriModernRefsHtml),
   });
 
   // Metodoloji & Atatürk Köşesi

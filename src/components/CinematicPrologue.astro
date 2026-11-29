@@ -1,13 +1,24 @@
 ---
 import { sceneHeroVisuals, type VisualAsset } from '../data/antakya1098';
 
+export interface PrologueBadge {
+  text: string;
+  variant: 'east' | 'west' | 'turquoise';
+}
+
+export interface PrologueChronoNode {
+  year: string;
+  desc: string;
+  active?: boolean;
+}
+
 interface Props {
-  badges?: { text: string; variant: 'east' | 'west' | 'turquoise' }[];
+  badges?: PrologueBadge[];
   titleMain?: string;
   titleAccent?: string;
   leadHtml?: string;
   visual?: VisualAsset;
-  chronometer?: { year: string; desc: string; active?: boolean }[];
+  chronometer?: PrologueChronoNode[];
   ctaHref?: string;
   ctaLabel?: string;
 }

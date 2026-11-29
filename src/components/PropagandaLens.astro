@@ -43,13 +43,6 @@ const {
       <span class="eyebrow">{eyebrow}</span>
       <h2 class="section-title">{title}</h2>
       <p class="section-lead" set:html={leadHtml} />
-
-      <div class="lens-master-bar">
-        <button type="button" class="lens-master-btn" id="toggle-all-lenses" data-all-open="false">
-          <span class="lens-master-icon" aria-hidden="true">⌕</span>
-          <span id="toggle-all-lenses-text">Tüm Kartlarda Kaynak Kritiği Perdesini Aç</span>
-        </button>
-      </div>
     </div>
 
     {
@@ -83,6 +76,22 @@ const {
         </figure>
       )
     }
+
+    <div class="lens-master-bar reveal">
+      <button
+        type="button"
+        class="lens-master-btn"
+        id="toggle-all-lenses"
+        data-all-open="false"
+        aria-pressed="false"
+      >
+        <span class="lens-master-icon" aria-hidden="true">⌕</span>
+        <span id="toggle-all-lenses-text">Tüm Kartlarda Kaynak Kritiği Perdesini Aç</span>
+      </button>
+      <span class="lens-master-status" id="lens-master-status" aria-live="polite">
+        Görünüm: İddia / Söylem Katmanı ({cases.length} kart)
+      </span>
+    </div>
 
     <div class="propaganda-grid">
       {
@@ -149,49 +158,93 @@ const {
 <script>
   import { onPageReady } from '../utils/onPageReady';
 
-  function initPropagandaLens() {
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-lens-card]'));
+  const setCardMode = (card: HTMLElement, mode: 'claim' | 'critique') => {
+    card.dataset.mode = mode;
+    const label = card.querySelector('[data-lens-btn-label]');
+    if (label) {
+      label.textContent =
+        mode === 'critique'
+          ? '← İddia / Kurgu Metnine Geri Dön'
+          : 'Perdeyi Arala: Birincil Kaynak Kritiğini Gör →';
+    }
+  };
+
+  const syncMasterUi = (root: ParentNode = document) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-lens-card]'));
     const masterBtn = document.getElementById('toggle-all-lenses');
     const masterText = document.getElementById('toggle-all-lenses-text');
+    const statusEl = document.getElementById('lens-master-status');
+    if (!cards.length) return;
 
-    const setCardMode = (card: HTMLElement, mode: 'claim' | 'critique') => {
-      card.dataset.mode = mode;
-      const label = card.querySelector('[data-lens-btn-label]');
-      if (label) {
-        label.textContent =
-          mode === 'critique'
-            ? '← İddia / Kurgu Metnine Geri Dön'
-            : 'Perdeyi Arala: Birincil Kaynak Kritiğini Gör →';
+    const openCount = cards.filter((c) => c.dataset.mode === 'critique').length;
+    const allOpen = openCount === cards.length;
+
+    if (masterBtn) {
+      masterBtn.dataset.allOpen = String(allOpen);
+      masterBtn.setAttribute('aria-pressed', String(allOpen));
+    }
+    if (masterText) {
+      masterText.textContent = allOpen
+        ? 'Tüm Kartları İddia Görünümüne Döndür'
+        : 'Tüm Kartlarda Kaynak Kritiği Perdesini Aç';
+    }
+    if (statusEl) {
+      statusEl.textContent =
+        openCount === 0
+          ? `Görünüm: İddia / Söylem Katmanı (${cards.length} kart)`
+          : allOpen
+            ? `Görünüm: Birincil Kaynak Kritiği Açık (${openCount}/${cards.length} kart)`
+            : `Görünüm: Karma İnceleme (${openCount}/${cards.length} kartta kaynak kritiği açık)`;
+      statusEl.dataset.active = String(openCount > 0);
+    }
+  };
+
+  const w = window as Window & { __propagandaLensDelegated?: boolean };
+  if (!w.__propagandaLensDelegated) {
+    w.__propagandaLensDelegated = true;
+    document.addEventListener('click', (ev) => {
+      const target = ev.target instanceof Element ? ev.target : null;
+      if (!target) return;
+
+      const cardBtn = target.closest<HTMLButtonElement>('[data-lens-trigger]');
+      if (cardBtn) {
+        const card = cardBtn.closest<HTMLElement>('[data-lens-card]');
+        if (card) {
+          const next = card.dataset.mode === 'critique' ? 'claim' : 'critique';
+          setCardMode(card, next);
+          syncMasterUi(card.closest('#sahne-propaganda') ?? document);
+        }
+        return;
       }
-    };
 
-    cards.forEach((card) => {
-      const btn = card.querySelector<HTMLButtonElement>('[data-lens-trigger]');
-      btn?.addEventListener('click', () => {
-        const next = card.dataset.mode === 'critique' ? 'claim' : 'critique';
-        setCardMode(card, next);
-      });
-    });
-
-    masterBtn?.addEventListener('click', () => {
-      const isAllOpen = masterBtn.dataset.allOpen === 'true';
-      const targetMode = isAllOpen ? 'claim' : 'critique';
-      cards.forEach((c) => setCardMode(c, targetMode));
-      masterBtn.dataset.allOpen = String(!isAllOpen);
-      if (masterText) {
-        masterText.textContent = !isAllOpen
-          ? 'Tüm Kartları İddia Görünümüne Döndür'
-          : 'Tüm Kartlarda Kaynak Kritiği Perdesini Aç';
+      const masterBtn = target.closest<HTMLButtonElement>('#toggle-all-lenses');
+      if (masterBtn) {
+        const section = masterBtn.closest('#sahne-propaganda') ?? document;
+        const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-lens-card]'));
+        const isAllOpen =
+          cards.length > 0 && cards.every((c) => c.dataset.mode === 'critique');
+        const targetMode = isAllOpen ? 'claim' : 'critique';
+        cards.forEach((c) => setCardMode(c, targetMode));
+        syncMasterUi(section);
       }
     });
   }
 
-  onPageReady(initPropagandaLens);
+  onPageReady(() => syncMasterUi(document));
 </script>
 
 <style>
   .lens-master-bar {
-    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    margin: 0 0 1.4rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: var(--radius-md);
+    background: rgba(16, 20, 29, 0.82);
+    border: 1px solid var(--border-subtle);
   }
 
   .lens-master-btn {
@@ -215,8 +268,29 @@ const {
     transform: translateY(-1px);
   }
 
+  .lens-master-btn[data-all-open='true'] {
+    border-color: rgba(44, 197, 179, 0.6);
+    background: rgba(44, 197, 179, 0.16);
+    color: var(--accent-turquoise);
+  }
+
+  .lens-master-btn[data-all-open='true']:hover {
+    background: rgba(44, 197, 179, 0.26);
+  }
+
+  .lens-master-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .lens-master-status[data-active='true'] {
+    color: var(--accent-turquoise);
+  }
+
   .lens-spotlight {
-    margin: 0 0 2.2rem;
+    margin: 0 0 1.65rem;
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--bg-card);

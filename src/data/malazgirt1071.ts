@@ -744,7 +744,7 @@ export const malazgirtVerifiedFacts = [
     title: '3. Kütahya’da Bozulup Yırtılan Yemin ve Anadolu’nun Kalıcı Dönüşümü',
     sources: 'Attaleiates (§21.8–9), Nikephoros Bryennios, İbnü’l-Esîr & Kartlis Tskhovreba',
     detail:
-      'Konstantinopolis sarayı üç metropolitin yeminini çiğneyip 29 Haziran 1072’de Romanos’un gözlerine mil çekince hem iç meşruiyet hem de Selçuklu ile imzalanan sınır antlaşması çöktü; Doğu’da ilk Türk beylikleri, Batı’da 1075 İznik merkezli Türkiye Selçuklu Devleti ve Kafkasya’da "Didi Turkoba" (Büyük Türk İskânı) dönemi başladı.',
+      'Konstantinopolis sarayı üç metropolitin yeminini çiğneyip 29 Haziran 1072’de Romanos’un gözlerine mil çekince hem iç meşruiyet hem de Selçuklu ile imzalanan sınır antlaşması çöktü; Doğu’da ilk Türk beylikleri, Batı’da 1075 İznik merkezli Türkiye Selçuklu Devleti ve Kafkasya’da "Didi Turkoba" (Büyük Türk İstilası) dönemi başladı.',
   },
 ];
 
@@ -1011,9 +1011,9 @@ export const post1071Fronts = [
   {
     id: 'caucasus-bagrat-diditurkoba',
     tabTitle: '1064–1080 Kafkasya & Didi Turkoba',
-    period: '1064 Ahılkelek–Ani · 1074 Partskhisi · 1080 Büyük Türk İskânı',
+    period: '1064 Ahılkelek–Ani · 1074 Partskhisi · 1080 Büyük Türk İstilası',
     summary:
-      'Alp Arslan’ın 1064 Ahılkelek–Ani fethi ve 1068 seferi sonrasında Gürcistan Kralı IV. Bagrat ile kurduğu diplomatik denge sayesinde Gürcistan 1071 Malazgirt’te Bizans’a asker göndermedi. Kasım 1072’de hem IV. Bagrat hem Alp Arslan peş peşe vefat edince, Sultan Melikşah ve Kral II. Giorgi döneminde denge bozuldu: II. Giorgi (Kaheti Kralı I. Ağsartan’ın desteğiyle) 1074 Partskhisi Muharebesi’nde (ფარცხისის ბრძოლა — Matiane Kartlisa’da «ფარცხისს ქუემოთ», Aşağı Kartli / Algeti Vadisi) Melikşah’ın Gence–Arran valisi Emîr Savtegin’i (Gürcüce kaynakta სარანგი / Sarangi) mağlup ettiyse de, 1080’den itibaren Gürcü kroniklerinin "Didi Turkoba" (დიდი თურქობა — Büyük Türk Dönemi / Göçü) adını verdiği yoğun Kura–Aras yaylak-kışlak iskânı başladı.',
+      'Alp Arslan’ın 1064 Ahılkelek–Ani fethi ve 1068 seferi sonrasında Gürcistan Kralı IV. Bagrat ile kurduğu diplomatik denge sayesinde Gürcistan 1071 Malazgirt’te Bizans’a asker göndermedi. Kasım 1072’de hem IV. Bagrat hem Alp Arslan peş peşe vefat edince, Sultan Melikşah ve Kral II. Giorgi döneminde denge bozuldu: II. Giorgi (Kaheti Kralı I. Ağsartan’ın desteğiyle) 1074 Partskhisi Muharebesi’nde (ფარცხისის ბრძოლა — Matiane Kartlisa’da «ფარცხისს ქუემოთ», Aşağı Kartli / Algeti Vadisi) Melikşah’ın Gence–Arran valisi Emîr Savtegin’i (Gürcüce kaynakta სარანგი / Sarangi) mağlup ettiyse de, 1080’den itibaren Gürcü kroniklerinin "Didi Turkoba" (დიდი თურქობა — Büyük Türk İstilası) adını verdiği yoğun Kura–Aras yaylak-kışlak hareketi başladı.',
     keyFact:
       '1080’de başlayan bu demografik dönüşüm, kırk yıl sonra Kral IV. David’in Kuzey Kafkasya’dan 40.000 Kıpçak ailesini indirerek yanıt vereceği 1121 Didgori (Dosya 05) dengesinin doğrudan temelini oluşturdu.',
   },

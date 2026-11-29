@@ -90,8 +90,8 @@ export const rodosHeroVisuals: {
 
 export const rodosPrologueConfig = {
   badges: [
-    { text: 'DOSYA 06 · AKADEMİK ÖN İNCELEME TASLAĞI', variant: 'gold' as const },
-    { text: 'KANUNİ YOLU PROJESİ (PROF. DR. ADNAN ÇEVİK) & SEFER RÛZNÂMESİ', variant: 'crimson' as const },
+    { text: 'DOSYA 06 · AKADEMİK ÖN İNCELEME TASLAĞI', variant: 'east' as const },
+    { text: 'KANUNİ YOLU PROJESİ (PROF. DR. ADNAN ÇEVİK) & SEFER RÛZNÂMESİ', variant: 'west' as const },
     { text: 'OSMANLI TÜRKÇESİ, XVI. YY. FRANSIZCASI & RÖNESANS LATİNCESİ', variant: 'turquoise' as const },
   ],
   titleMain: 'Menteşe’nin Taş Kaldırımlarından Şövalye Burçlarına:',
@@ -101,24 +101,21 @@ export const rodosPrologueConfig = {
   visual: rodosHeroVisuals.prologue,
   chronometer: [
     {
-      value: '16 Haziran 1522',
-      label: 'Üsküdar’a Geçiş',
-      detail: '4 Haziran’da donanmanın çıkışı; 16 Haziran’da (21 Receb 928) Kanuni’nin Üsküdar yakasına geçişi',
+      year: '16 Haziran 1522',
+      desc: '4 Haziran’da donanmanın çıkışı; 16 Haziran’da (21 Receb 928) Kanuni’nin Üsküdar yakasına geçişi',
     },
     {
-      value: '21–28 Temmuz',
-      label: 'Muğla «Kanuni Yolu»',
-      detail: 'Çine → Gökbel → Bozüyük → Muğla → Sakar (Kargasekmez) → Marmaris İskelesi → Rodos’a geçiş',
+      year: '21–28 Temmuz 1522',
+      desc: 'Çine → Gökbel → Bozüyük → Muğla → Sakar (Kargasekmez) → Marmaris İskelesi → Rodos’a geçiş',
     },
     {
-      value: '145 Gün Kuşatma',
-      label: '50+ Lağım & Humbara',
-      detail: '8 Dil (Langue) burcunda yeraltı lağım savaşları, Martinengo’nun karşı tünelleri ve kışlama kararı',
+      year: '145 Gün Kuşatma',
+      desc: '8 Dil (Langue) burcunda 50+ yeraltı lağım savaşı, Martinengo’nun karşı tünelleri ve kışlama kararı',
+      active: true,
     },
     {
-      value: '20 Ara – 29 Oca',
-      label: 'Emân & 233 Günlük Dönüş',
-      detail: 'Şövalyelerin onurlu tahliyesi, Bodrum ve İstanköy’ün itaati, Ula–Muğla–Aydın–Alaşehir kış dönüşü',
+      year: '20 Ara – 29 Oca',
+      desc: 'Şövalyelerin emânla tahliyesi, Bodrum ve İstanköy’ün itaati, Ula–Muğla–Aydın–Alaşehir kış dönüşü',
     },
   ],
 };
