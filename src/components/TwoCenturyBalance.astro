@@ -7,6 +7,7 @@ import {
 } from '../data/antakya1098';
 
 interface Props {
+  lang?: 'tr' | 'en';
   eyebrow?: string;
   title?: string;
   leadHtml?: string;
@@ -38,6 +39,7 @@ interface Props {
 }
 
 const {
+  lang = 'tr',
   eyebrow = 'SAHNE 06 · 200 YILLIK PANORAMA VE TARİHSEL TERAZİ (1099 – 1291)',
   title = 'Yalnızca Türkler mi Savaştı? Ve Gerçekte Kim Kazandı?',
   leadHtml =
@@ -122,7 +124,7 @@ const {
               <h3>{front.tabTitle}</h3>
               <p class="front-panel__summary">{front.summary}</p>
               <div class="front-panel__fact">
-                <strong>Kritik Tarihsel Kayıt:</strong> {front.keyFact}
+                <strong>{lang === 'en' ? 'Critical Historical Record:' : 'Kritik Tarihsel Kayıt:'}</strong> {front.keyFact}
               </div>
             </div>
           ))
@@ -169,7 +171,7 @@ const {
           rows.map((row) => (
             <div class="balance-row">
               <div class="balance-dim">
-                <span>DEĞERLENDİRME BOYUTU</span>
+                <span>{lang === 'en' ? 'EVALUATION DIMENSION' : 'DEĞERLENDİRME BOYUTU'}</span>
                 <h4>{row.dimension}</h4>
               </div>
 
@@ -196,7 +198,7 @@ const {
     <details class="sources-drawer reveal" id="kaynakca-cekmece">
       <summary>
         <div>
-          <span class="pill pill--witness">ŞEFFAF KAYNAKÇA</span>
+          <span class="pill pill--witness">{lang === 'en' ? 'TRANSPARENT BIBLIOGRAPHY' : 'ŞEFFAF KAYNAKÇA'}</span>
           <strong>{sourcesTitle}</strong>
         </div>
         <span class="sources-drawer__chevron">▾</span>

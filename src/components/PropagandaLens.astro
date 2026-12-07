@@ -7,6 +7,7 @@ import {
 } from '../data/antakya1098';
 
 interface Props {
+  lang?: 'tr' | 'en';
   eyebrow?: string;
   title?: string;
   leadHtml?: string;
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const {
+  lang = 'tr',
   eyebrow = 'SAHNE 02 · KAYNAK KRİTİĞİ VE ÇAPRAZ SORGU',
   title = 'Dehşet Edebiyatı mı, Tarihsel Olgu mu?',
   leadHtml =
@@ -35,9 +37,46 @@ const {
     facts: defaultFacts,
   },
 } = Astro.props;
+
+const isEn = lang === 'en';
+const ui = isEn
+  ? {
+      masterOpen: 'Open Primary Source Critique on All Cards',
+      masterClose: 'Return All Cards to Claim View',
+      statusNone: `View: Claim / Rhetoric Layer (${cases.length} cards)`,
+      statusAll: 'View: Primary Source Critique Open ({open}/{total} cards)',
+      statusMixed: 'View: Mixed Inspection ({open}/{total} cards showing critique)',
+      defaultClaimTag: 'CHRONICLE CLAIM / RHETORICAL LAYER',
+      critiqueTag: 'CROSS-SOURCE PRIMARY AUDIT',
+      btnOpen: 'Lift the Veil: View Primary Source Critique →',
+      btnClose: '← Return to Claim / Rhetoric Text',
+      evidencePrefix: 'Evidence:',
+    }
+  : {
+      masterOpen: 'Tüm Kartlarda Kaynak Kritiği Perdesini Aç',
+      masterClose: 'Tüm Kartları İddia Görünümüne Döndür',
+      statusNone: `Görünüm: İddia / Söylem Katmanı (${cases.length} kart)`,
+      statusAll: 'Görünüm: Birincil Kaynak Kritiği Açık ({open}/{total} kart)',
+      statusMixed: 'Görünüm: Karma İnceleme ({open}/{total} kartta kaynak kritiği açık)',
+      defaultClaimTag: 'BATI METNİNDEKİ İDDİA / KURGU KATMANI',
+      critiqueTag: 'ÇAPRAZ BİRİNCİL KAYNAK DENETİMİ',
+      btnOpen: 'Perdeyi Arala: Birincil Kaynak Kritiğini Gör →',
+      btnClose: '← İddia / Kurgu Metnine Geri Dön',
+      evidencePrefix: 'Kanıt:',
+    };
 ---
 
-<section id="sahne-propaganda" class="section-shell propaganda-section">
+<section
+  id="sahne-propaganda"
+  class="section-shell propaganda-section"
+  data-master-open={ui.masterOpen}
+  data-master-close={ui.masterClose}
+  data-status-none={ui.statusNone}
+  data-status-all={ui.statusAll}
+  data-status-mixed={ui.statusMixed}
+  data-btn-open={ui.btnOpen}
+  data-btn-close={ui.btnClose}
+>
   <div class="container">
     <div class="section-header reveal">
       <span class="eyebrow">{eyebrow}</span>
@@ -86,10 +125,10 @@ const {
         aria-pressed="false"
       >
         <span class="lens-master-icon" aria-hidden="true">⌕</span>
-        <span id="toggle-all-lenses-text">Tüm Kartlarda Kaynak Kritiği Perdesini Aç</span>
+        <span id="toggle-all-lenses-text">{ui.masterOpen}</span>
       </button>
       <span class="lens-master-status" id="lens-master-status" aria-live="polite">
-        Görünüm: İddia / Söylem Katmanı ({cases.length} kart)
+        {ui.statusNone}
       </span>
     </div>
 
@@ -113,20 +152,20 @@ const {
 
             <div class="lens-stage">
               <div class="lens-pane lens-pane--claim">
-                <div class="lens-pane__tag">{item.claimTag || 'BATI METNİNDEKİ İDDİA / KURGU KATMANI'}</div>
+                <div class="lens-pane__tag">{item.claimTag || ui.defaultClaimTag}</div>
                 <div class="lens-pane__source">{item.claimSource}</div>
                 <blockquote class="lens-pane__quote">{item.claimQuote}</blockquote>
               </div>
 
               <div class="lens-pane lens-pane--critique">
-                <div class="lens-pane__tag lens-pane__tag--truth">ÇAPRAZ BİRİNCİL KAYNAK DENETİMİ</div>
+                <div class="lens-pane__tag lens-pane__tag--truth">{ui.critiqueTag}</div>
                 <div class="lens-pane__source">{item.critiqueSource}</div>
                 <p class="lens-pane__analysis">{item.critiqueAnalysis}</p>
               </div>
             </div>
 
             <button type="button" class="lens-switch-btn" data-lens-trigger>
-              <span data-lens-btn-label>Perdeyi Arala: Birincil Kaynak Kritiğini Gör →</span>
+              <span data-lens-btn-label>{ui.btnOpen}</span>
             </button>
           </article>
         ))
@@ -145,7 +184,7 @@ const {
           verifiedBox.facts.map((fact) => (
             <div class="verified-item">
               <h4>{fact.title}</h4>
-              <div class="verified-item__src">Kanıt: {fact.sources}</div>
+              <div class="verified-item__src">{ui.evidencePrefix} {fact.sources}</div>
               <p>{fact.detail}</p>
             </div>
           ))
@@ -158,19 +197,29 @@ const {
 <script>
   import { onPageReady } from '../utils/onPageReady';
 
+  const getSection = (node?: ParentNode | Element | null): HTMLElement | null => {
+    if (node instanceof HTMLElement && node.id === 'sahne-propaganda') return node;
+    if (node instanceof Element) {
+      const closest = node.closest<HTMLElement>('#sahne-propaganda');
+      if (closest) return closest;
+    }
+    return document.getElementById('sahne-propaganda');
+  };
+
   const setCardMode = (card: HTMLElement, mode: 'claim' | 'critique') => {
     card.dataset.mode = mode;
+    const section = getSection(card);
+    const openLabel = section?.dataset.btnOpen || 'Perdeyi Arala: Birincil Kaynak Kritiğini Gör →';
+    const closeLabel = section?.dataset.btnClose || '← İddia / Kurgu Metnine Geri Dön';
     const label = card.querySelector('[data-lens-btn-label]');
     if (label) {
-      label.textContent =
-        mode === 'critique'
-          ? '← İddia / Kurgu Metnine Geri Dön'
-          : 'Perdeyi Arala: Birincil Kaynak Kritiğini Gör →';
+      label.textContent = mode === 'critique' ? closeLabel : openLabel;
     }
   };
 
   const syncMasterUi = (root: ParentNode = document) => {
-    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-lens-card]'));
+    const section = getSection(root);
+    const cards = Array.from((section ?? root).querySelectorAll<HTMLElement>('[data-lens-card]'));
     const masterBtn = document.getElementById('toggle-all-lenses');
     const masterText = document.getElementById('toggle-all-lenses-text');
     const statusEl = document.getElementById('lens-master-status');
@@ -178,23 +227,25 @@ const {
 
     const openCount = cards.filter((c) => c.dataset.mode === 'critique').length;
     const allOpen = openCount === cards.length;
+    const masterOpen = section?.dataset.masterOpen || 'Tüm Kartlarda Kaynak Kritiği Perdesini Aç';
+    const masterClose = section?.dataset.masterClose || 'Tüm Kartları İddia Görünümüne Döndür';
+    const statusNone = section?.dataset.statusNone || `Görünüm: İddia / Söylem Katmanı (${cards.length} kart)`;
+    const statusAllTpl =
+      section?.dataset.statusAll || 'Görünüm: Birincil Kaynak Kritiği Açık ({open}/{total} kart)';
+    const statusMixedTpl =
+      section?.dataset.statusMixed || 'Görünüm: Karma İnceleme ({open}/{total} kartta kaynak kritiği açık)';
 
     if (masterBtn) {
       masterBtn.dataset.allOpen = String(allOpen);
       masterBtn.setAttribute('aria-pressed', String(allOpen));
     }
     if (masterText) {
-      masterText.textContent = allOpen
-        ? 'Tüm Kartları İddia Görünümüne Döndür'
-        : 'Tüm Kartlarda Kaynak Kritiği Perdesini Aç';
+      masterText.textContent = allOpen ? masterClose : masterOpen;
     }
     if (statusEl) {
-      statusEl.textContent =
-        openCount === 0
-          ? `Görünüm: İddia / Söylem Katmanı (${cards.length} kart)`
-          : allOpen
-            ? `Görünüm: Birincil Kaynak Kritiği Açık (${openCount}/${cards.length} kart)`
-            : `Görünüm: Karma İnceleme (${openCount}/${cards.length} kartta kaynak kritiği açık)`;
+      const fmt = (tpl: string) =>
+        tpl.replace('{open}', String(openCount)).replace('{total}', String(cards.length));
+      statusEl.textContent = openCount === 0 ? statusNone : allOpen ? fmt(statusAllTpl) : fmt(statusMixedTpl);
       statusEl.dataset.active = String(openCount > 0);
     }
   };

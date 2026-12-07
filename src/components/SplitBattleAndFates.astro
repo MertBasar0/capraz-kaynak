@@ -3,6 +3,7 @@ import { actorFates as defaultActors, sceneHeroVisuals, type ActorFate } from '.
 import type { ChronicleStage } from '../data/hittin1187';
 
 interface Props {
+  lang?: 'tr' | 'en';
   battleHeader?: {
     eyebrow: string;
     title: string;
@@ -60,6 +61,7 @@ const defaultStage: ChronicleStage = {
 };
 
 const {
+  lang = 'tr',
   battleHeader = {
     eyebrow: 'SAHNE 04 · İKİ CEPHE, TEK SABAH (28 HAZİRAN 1098)',
     title: 'Köprü Kapısı’nda Ne Oldu? Yan Yana İki Kayıt',
@@ -79,6 +81,13 @@ const {
   },
   actors = defaultActors,
 } = Astro.props;
+
+const isEn = lang === 'en';
+const origOpenLabel = isEn
+  ? 'Original Script Lines Visible — Click to Hide'
+  : 'Orijinal Metin Satırları Açık — Gizlemek İçin Tıklayın';
+const inlineToolbarHint = isEn ? 'Comparative Primary Text Columns' : 'Karşılaştırmalı Birincil Metin Sütunları';
+const fateFrontCta = isEn ? 'Click to View Historical Fate ↻' : 'Akıbetini Görmek İçin Tıklayın ↻';
 ---
 
 <!-- SAHNE 04: BÖLÜNMÜŞ VEKÂYİNÂME SAHNESİ -->
@@ -95,6 +104,7 @@ const {
         id="toggle-original-scripts"
         data-toggle-originals="header"
         data-default-label={battleHeader.toggleBtnLabel || 'Arapça ve Latince Orijinal Metin Satırlarını Göster / Gizle'}
+        data-open-label={origOpenLabel}
         aria-pressed="false"
       >
         <span class="orig-toggle-btn__icon" aria-hidden="true">📜</span>
@@ -136,7 +146,7 @@ const {
             )}
 
             <div class="stage-orig-toolbar reveal">
-              <span class="stage-orig-toolbar__hint">Karşılaştırmalı Birincil Metin Sütunları</span>
+              <span class="stage-orig-toolbar__hint">{inlineToolbarHint}</span>
               <button
                 type="button"
                 class="orig-toggle-btn orig-toggle-btn--inline"
@@ -144,6 +154,7 @@ const {
                 data-default-label={
                   battleHeader.toggleBtnLabel || 'Arapça ve Latince Orijinal Metin Satırlarını Göster / Gizle'
                 }
+                data-open-label={origOpenLabel}
                 aria-pressed="false"
               >
                 <span class="orig-toggle-btn__icon" aria-hidden="true">📜</span>
@@ -258,7 +269,8 @@ const {
 <section
   id="sahne-ihanet"
   class="section-shell"
-  data-flip-back-label={fatesHeader.flipBackText || '← 1098’deki Hesabına Dön'}
+  data-flip-back-label={fatesHeader.flipBackText || (isEn ? '← Return to Prior Role' : '← 1098’deki Hesabına Dön')}
+  data-flip-front-label={fateFrontCta}
 >
   <div class="container">
     <div class="section-header reveal">
@@ -279,12 +291,18 @@ const {
             data-flipped="false"
             tabindex="0"
             role="button"
-            aria-label={`${actor.name} kartını çevir`}
+            aria-label={isEn ? `Flip card for ${actor.name}` : `${actor.name} kartını çevir`}
           >
             <div class="fate-card__head">
               <span class:list={['pill', actor.stance === 'loyal' ? 'pill--turquoise' : 'pill--west']}>
                 {actor.badgeText ||
-                  (actor.stance === 'loyal' ? 'SON ANA KADAR DİRENEN' : 'SABOTAJ / ÇEKİLME AKTÖRÜ')}
+                  (isEn
+                    ? actor.stance === 'loyal'
+                      ? 'STOOD FIRM TO THE END'
+                      : 'COALITION / DEFECTION ACTOR'
+                    : actor.stance === 'loyal'
+                      ? 'SON ANA KADAR DİRENEN'
+                      : 'SABOTAJ / ÇEKİLME AKTÖRÜ')}
               </span>
               <span class="fate-card__end">{actor.endDate}</span>
             </div>
@@ -307,7 +325,7 @@ const {
             </div>
 
             <div class="fate-card__footer">
-              <span data-fate-cta>Akıbetini Görmek İçin Tıklayın ↻</span>
+              <span data-fate-cta>{fateFrontCta}</span>
             </div>
           </article>
         ))
@@ -327,6 +345,8 @@ const {
       toggleBtns.forEach((btn) => {
         const defaultLabel =
           btn.dataset.defaultLabel || 'Orijinal Metin Satırlarını Göster / Gizle';
+        const openLabel =
+          btn.dataset.openLabel || 'Orijinal Metin Satırları Açık — Gizlemek İçin Tıklayın';
         btn.classList.toggle('is-active', isOpen);
         btn.setAttribute('aria-pressed', String(isOpen));
         const iconEl = btn.querySelector<HTMLElement>('.orig-toggle-btn__icon');
@@ -335,9 +355,7 @@ const {
         }
         const textEl = btn.querySelector<HTMLElement>('[data-orig-btn-text]');
         if (textEl) {
-          textEl.textContent = isOpen
-            ? 'Orijinal Metin Satırları Açık — Gizlemek İçin Tıklayın'
-            : defaultLabel;
+          textEl.textContent = isOpen ? openLabel : defaultLabel;
         }
       });
     };
@@ -362,6 +380,7 @@ const {
 
     const fatesSec = document.getElementById('sahne-ihanet');
     const flipBackLabel = fatesSec?.dataset.flipBackLabel || '← Önceki Yüze Dön';
+    const flipFrontLabel = fatesSec?.dataset.flipFrontLabel || 'Akıbetini Görmek İçin Tıklayın ↻';
 
     const fateCards = Array.from(document.querySelectorAll<HTMLElement>('[data-fate-card]'));
     const toggleFate = (card: HTMLElement) => {
@@ -369,7 +388,7 @@ const {
       card.dataset.flipped = String(next);
       const cta = card.querySelector('[data-fate-cta]');
       if (cta) {
-        cta.textContent = next ? flipBackLabel : 'Akıbetini Görmek İçin Tıklayın ↻';
+        cta.textContent = next ? flipBackLabel : flipFrontLabel;
       }
     };
 

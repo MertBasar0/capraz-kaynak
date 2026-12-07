@@ -9,6 +9,7 @@ import {
 } from '../data/antakya1098';
 
 interface Props {
+  lang?: 'tr' | 'en';
   steps?: MapStep[];
   cities?: CityMarker[];
   routes?: RouteLine[];
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const {
+  lang = 'tr',
   steps = defaultSteps,
   cities = defaultCities,
   routes = defaultRoutes,
@@ -29,6 +31,10 @@ const {
   ringHighlights = [{ id: 'antioch-siege-ring', coords: [36.16, 36.202], color: '#d99b4e' }],
 } = Astro.props;
 
+const isEn = lang === 'en';
+const basemapLabelOff = isEn ? '3D Satellite Terrain' : '3B Uydu Arazi';
+const basemapLabelOn = isEn ? '3D Satellite On · Return to Relief' : '3B Uydu Açık · Rölyefe Dön';
+
 const mapPayload = JSON.stringify({
   steps,
   cities,
@@ -37,7 +43,11 @@ const mapPayload = JSON.stringify({
 });
 ---
 
-<section id="sahne-harita" class="scrolly-wrapper" aria-label="Etkileşimli Harita ve Sefer Sahneleri">
+<section
+  id="sahne-harita"
+  class="scrolly-wrapper"
+  aria-label={isEn ? 'Interactive Map and Campaign Scenes' : 'Etkileşimli Harita ve Sefer Sahneleri'}
+>
   <!-- Sticky Full-Screen 3D Map Canvas -->
   <div class="scrolly-stage">
     <div id="antakya-map-canvas" class="scrolly-map"></div>
@@ -56,12 +66,14 @@ const mapPayload = JSON.stringify({
           class="hud-basemap-toggle"
           id="toggle-map-basemap"
           aria-pressed="false"
-          title="3B Karanlık Rölyef ve 3B Uydu Arazi Görünümü Arasında Geçiş Yap"
+          data-label-off={basemapLabelOff}
+          data-label-on={basemapLabelOn}
+          title={isEn ? 'Toggle between 3D Dark Relief and 3D Satellite Terrain' : '3B Karanlık Rölyef ve 3B Uydu Arazi Görünümü Arasında Geçiş Yap'}
         >
           <span class="hud-basemap-toggle__dot" aria-hidden="true"></span>
-          <span data-basemap-label>3B Uydu Arazi</span>
+          <span data-basemap-label>{basemapLabelOff}</span>
         </button>
-        <div class="map-hud__steps" role="tablist" aria-label="Harita Adımları">
+        <div class="map-hud__steps" role="tablist" aria-label={isEn ? 'Map Steps' : 'Harita Adımları'}>
           {
             steps.map((s, idx) => (
               <button
@@ -69,7 +81,7 @@ const mapPayload = JSON.stringify({
                 class:list={['hud-step-dot', { 'is-active': idx === 0 }]}
                 data-jump-step={idx}
                 title={s.title}
-                aria-label={`Adım ${idx + 1}: ${s.title}`}
+                aria-label={`${isEn ? 'Step' : 'Adım'} ${idx + 1}: ${s.title}`}
               >
                 {idx + 1}
               </button>
@@ -677,7 +689,9 @@ const mapPayload = JSON.stringify({
         basemapBtn.setAttribute('aria-pressed', String(isSatellite));
         basemapBtn.classList.toggle('is-active', isSatellite);
         if (basemapLabel) {
-          basemapLabel.textContent = isSatellite ? '3B Uydu Açık · Rölyefe Dön' : '3B Uydu Arazi';
+          const onText = basemapBtn.dataset.labelOn || '3B Uydu Açık · Rölyefe Dön';
+          const offText = basemapBtn.dataset.labelOff || '3B Uydu Arazi';
+          basemapLabel.textContent = isSatellite ? onText : offText;
         }
         syncBasemapPaint();
       });

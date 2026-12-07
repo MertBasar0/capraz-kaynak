@@ -6,6 +6,7 @@ export interface SceneItem {
 
 interface Props {
   scenes?: SceneItem[];
+  lang?: 'tr' | 'en';
 }
 
 const defaultScenes: SceneItem[] = [
@@ -18,10 +19,10 @@ const defaultScenes: SceneItem[] = [
   { id: 'sahne-bilanco', shortLabel: '06 · 200 Yıllık Terazi' },
 ];
 
-const { scenes = defaultScenes } = Astro.props;
+const { scenes = defaultScenes, lang = 'tr' } = Astro.props;
 ---
 
-<aside class="scene-compass" aria-label="Sahne Gezinme Pusulası">
+<aside class="scene-compass" aria-label={lang === 'en' ? 'Scene Navigation Compass' : 'Sahne Gezinme Pusulası'}>
   <ul>
     {
       scenes.map((scene) => (

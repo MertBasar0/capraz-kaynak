@@ -30,12 +30,48 @@ import {
   didgoriModernRefsHtml,
 } from '../../data/didgori1121';
 import { withBase } from '../../utils/paths';
+
+const didgoriTrStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: 'Kurucu IV. David, 12 Ağustos 1121 Didgori Zaferi ve 1122 Tiflis',
+  alternativeHeadline: 'Didi Turkoba’dan Mucizevi Zafer’e ve Tiflis Ahitnamesi’ne',
+  inLanguage: 'tr',
+  url: 'https://caprazkaynak.basarlabs.com.tr/dosyalar/didgori-1121/',
+  image: 'https://caprazkaynak.basarlabs.com.tr/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg',
+  author: {
+    '@type': 'Person',
+    name: 'Mert Başar',
+  },
+  contributor: {
+    '@type': 'Person',
+    name: 'Doç. Dr. Ayşe Beyza Ercan',
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Ardahan Üniversitesi',
+    },
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Çapraz Kaynak — Basar Labs',
+    url: 'https://caprazkaynak.basarlabs.com.tr/',
+  },
+  about: [
+    'Battle of Didgori (1121)',
+    'David IV of Georgia',
+    'Tbilisi Charter (1122)',
+    'Kartlis Tskhovreba',
+    'Ibn al-Azraq al-Fariqi',
+  ],
+};
 ---
 
 <BaseLayout
   title="Dosya 05: Kurucu IV. David, 12 Ağustos 1121 Didgori Zaferi ve 1122 Tiflis — Çapraz Kaynak"
   description="1080 Didi Turkoba’dan («Büyük Türk İstilası») 1118 Daryal–Kıpçak iskânına, 12 Ağustos 1121 Didgori Zaferi’nden («Mucizevi Zafer») ertesi yıl (1122) Tiflis’in ele geçirilmesi ve Tiflis Ahitnamesi’ne uzanan Klasik Gürcüce, Arapça, Latince ve Ermenice birincil kaynak okuması."
   ogImage="/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg"
+  alternateUrls={{ tr: '/dosyalar/didgori-1121/', en: '/en/dossiers/didgori-1121/' }}
+  structuredData={didgoriTrStructuredData}
 >
   <SceneCompass scenes={didgoriCompassScenes} />
 

@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SceneCompass from '../../../components/SceneCompass.astro';
+import CinematicPrologue from '../../../components/CinematicPrologue.astro';
+import ScrollyMapEngine from '../../../components/ScrollyMapEngine.astro';
+import PropagandaLens from '../../../components/PropagandaLens.astro';
+import ArmyAndKerbogha from '../../../components/ArmyAndKerbogha.astro';
+import SplitBattleAndFates from '../../../components/SplitBattleAndFates.astro';
+import TwoCenturyBalance from '../../../components/TwoCenturyBalance.astro';
+import {
+  didgoriCompassScenesEn,
+  didgoriPrologueConfigEn,
+  didgoriMapStepsEn,
+  didgoriCitiesEn,
+  didgoriRoutesEn,
+  didgoriLegendItemsEn,
+  didgoriRingHighlightsEn,
+  didgoriHeroVisualsEn,
+  didgoriPropagandaCasesEn,
+  didgoriVerifiedFactsEn,
+  davidCommanderProfileEn,
+  didgoriStrategicReasonsEn,
+  didgoriArmySegmentsEn,
+  didgoriChronicleStagesEn,
+  didgoriActorFatesEn,
+  post1121FrontsEn,
+  didgoriPhilologySpotlightEn,
+  didgoriBalanceRowsEn,
+  didgoriPrimarySourcesEn,
+  didgoriModernRefsHtmlEn,
+} from '../../../data/en/didgori1121';
+import { withBase } from '../../../utils/paths';
+
+const didgoriEnStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: 'King David IV the Builder, the 12 August 1121 Battle of Didgori, and 1122 Tbilisi',
+  alternativeHeadline: 'From Didi Turkoba to the Miraculous Victory and the 1122 Tbilisi Charter',
+  inLanguage: 'en',
+  url: 'https://caprazkaynak.basarlabs.com.tr/en/dossiers/didgori-1121/',
+  image: 'https://caprazkaynak.basarlabs.com.tr/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg',
+  author: {
+    '@type': 'Person',
+    name: 'Mert Başar',
+  },
+  contributor: {
+    '@type': 'Person',
+    name: 'Assoc. Prof. Dr. Ayşe Beyza Ercan',
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Ardahan University',
+    },
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Çapraz Kaynak — Basar Labs',
+    url: 'https://caprazkaynak.basarlabs.com.tr/en/',
+  },
+  about: [
+    'Battle of Didgori (1121)',
+    'King David IV of Georgia',
+    'Tbilisi Charter (1122)',
+    'Kartlis Tskhovreba',
+    'Ibn al-Azraq al-Fariqi',
+    'Ibn al-Athir',
+    'Kipchaks in Georgia',
+  ],
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="Dossier 05: King David IV, the 12 August 1121 Battle of Didgori, and 1122 Tbilisi — Çapraz Kaynak"
+  description="Interactive cross-source historical documentary tracing 1080 Didi Turkoba ('Great Turkish Invasion'), the 1118 Dariali–Kipchak resettlement, the 12 August 1121 Battle of Didgori ('Miraculous Victory'), and the 1122 Tbilisi Charter through Classical Georgian, Arabic, Latin, and Armenian chronicles."
+  ogImage="/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg"
+  alternateUrls={{ tr: '/dosyalar/didgori-1121/', en: '/en/dossiers/didgori-1121/' }}
+  structuredData={didgoriEnStructuredData}
+>
+  <SceneCompass lang="en" scenes={didgoriCompassScenesEn} />
+
+  <CinematicPrologue
+    lang="en"
+    badges={didgoriPrologueConfigEn.badges}
+    titleMain={didgoriPrologueConfigEn.titleMain}
+    titleAccent={didgoriPrologueConfigEn.titleAccent}
+    leadHtml={didgoriPrologueConfigEn.leadHtml}
+    visual={didgoriPrologueConfigEn.visual}
+    chronometer={didgoriPrologueConfigEn.chronometer}
+  />
+
+  <ScrollyMapEngine
+    lang="en"
+    steps={didgoriMapStepsEn}
+    cities={didgoriCitiesEn}
+    routes={didgoriRoutesEn}
+    legendItems={didgoriLegendItemsEn}
+    ringHighlights={didgoriRingHighlightsEn}
+  />
+
+  <PropagandaLens
+    lang="en"
+    eyebrow="SCENE 02 · COALITION NUMBERS, THE ST. GEORGE MIRACLE & THE PRESTER JOHN DEBATE"
+    title="600,000 Troops, a Visible St. George, and the “Presbyter Johannes” Hypothesis"
+    leadHtml='The 12 August 1121 Battle of Didgori (<em>Dzlevay Sakvirveli</em> — “Miraculous Victory”) was framed with staggering troop figures and miracle motifs across both Eastern Christian chronicles and Crusader Europe. Toggle between the <strong>“Chronicle Claim / Rhetorical Layer”</strong> and the <strong>“Cross-Source Primary Audit”</strong> across all four cases below.'
+    cases={didgoriPropagandaCasesEn}
+    spotlightVisual={didgoriHeroVisualsEn.propagandaStGeorge}
+    verifiedBox={{
+      pill: 'PRINCIPLE OF HONEST HISTORIOGRAPHY · THREE HARD VERIFIABLE FACTS',
+      title: 'Three Core Historical Facts Agreed Upon Once Hyperbole Is Stripped Away',
+      leadHtml:
+        'Filtering out numerical exaggeration and hagiographical motifs does not diminish the scale of David IV’s institutional transformation. <strong>Kartlis Tskhovreba</strong>, <strong>Ibn al-Azraq</strong>, <strong>Ibn al-Athir</strong>, <strong>Matthew of Edessa</strong>, <strong>Michael the Syrian</strong>, and <strong>Walter the Chancellor</strong> converge completely on three hard facts:',
+      facts: didgoriVerifiedFactsEn,
+    }}
+  />
+
+  <ArmyAndKerbogha
+    lang="en"
+    eyebrow="SCENE 03 · THE REFORMER KING, KIPCHAK RESETTLEMENT & ANATOMY OF THE DIDGORI ARMY"
+    title="How Did David IV Rebuild Georgia in Thirty Years — and Who Fought at Didgori?"
+    lead="When David IV took the throne at age sixteen in 1089, the Kura–Iori valleys had become Turkmen wintering grounds and the crown paid tribute to the Great Seljuks. Explore the institutional architecture stretching from the Ruisi–Urbnisi church council to the 1118 Dariali–Kipchak resettlement, and the multinational force fielded in the Nichbisi–Didgori gorge on 12 August 1121."
+    campVisual={didgoriHeroVisualsEn.coalitionCamp}
+    commander={davidCommanderProfileEn}
+    reasonsPanel={didgoriStrategicReasonsEn}
+    coalition={{
+      pill: '12 AUGUST 1121 FIELD FORCES (~55,000–60,000 UNIFIED GEORGIAN ARMY VS. ~25,000–30,000 ILGHAZI–DUBAYS COLUMN)',
+      title: 'Core Warriors, the Royal Retinue (Monani), Kipchak Cavalry & Alan–Frankish Contingents',
+      verdictHtml:
+        '<strong>Field Balance & Source Distinction:</strong> According to <em>Kartlis Tskhovreba</em> (p. 320), from the Kipchaks settled in 1118 David IV built <strong>an army of 40,000 elite warriors</strong> alongside a <strong>battle-trained royal retinue (<em>monani</em>) of ~5,000 men</strong>. According to <strong>Matthew of Edessa</strong> (TTK 1987, p. 270), David marched to Didgori with <strong>40,000 elite warriors</strong>, <strong>15,000 elite warriors sent by the Kipchak king</strong>, <strong>5,000 Alans</strong>, and <strong>about 100 Franks</strong> (<strong>Walter the Chancellor</strong> [II.16, p. 114] gives <strong>200 Frankish knights</strong>) — catching the unjoined <strong>~30,000-strong Ilghazi–Dubays column</strong> (<em>Ibn al-Athir</em>, vol. X, p. 398) inside the narrow gorge with both numerical and positional advantage.',
+      barAriaLabel: '12 August 1121 Didgori unified Georgian army composition bar',
+      segments: didgoriArmySegmentsEn,
+    }}
+  />
+
+  <SplitBattleAndFates
+    lang="en"
+    battleHeader={{
+      eyebrow: 'SCENE 04 · TWO DISTINCT HISTORICAL STAGES: 12 AUGUST 1121 DIDGORI & 1122 TBILISI',
+      title: 'Three Hours in the Didgori Gorge (1121) and the Tbilisi Charter (1122): Primary Texts Side by Side',
+      leadHtml:
+        'First read the tactical rupture triggered by 200 Kipchak horsemen on <strong>12 August 1121 at Didgori</strong> across <strong>Ibn al-Athir</strong> and <strong>Kartlis Tskhovreba</strong>; then read the <strong>capture of Tbilisi the following year (1122)</strong> and the <strong>Tbilisi Charter</strong> granted to its Muslim citizens through <strong>Ibn al-Azraq’s 1153 eyewitness record</strong> and the Georgian royal chronicle.',
+      toggleBtnLabel: 'Show / Hide Original Classical Georgian & Classical Arabic Script Lines',
+    }}
+    chronicleStages={didgoriChronicleStagesEn}
+    fatesHeader={{
+      eyebrow: 'SCENE 05 · REFORMERS, COMMANDERS & HISTORICAL FATES',
+      title: 'What Happened Next to Six Key Actors of the 1118–1125 Caucasian Transformation?',
+      leadHtml:
+        'From the king who wished to be buried at the entrance gate of his Gelati Monastery to the Kipchak chieftain called home to the Don steppes by the scent of wormwood and the Artuqid emir carried upright on horseback into Mayyafariqin by night — flip each card to compare roles and ultimate fates.',
+      frontLabel: 'DECISION & ROLE IN 1118–1122',
+      backLabel: 'SUBSEQUENT HISTORICAL FATE',
+      flipBackText: '← Return to 1118–1122 Role',
+    }}
+    actors={didgoriActorFatesEn}
+  />
+
+  <TwoCenturyBalance
+    lang="en"
+    eyebrow="SCENE 06 · THE “GOLDEN AGE” (OKROS KHANA), 12/18 AUGUST PHILOLOGY & HISTORICAL BALANCE"
+    title="How Did Didgori (1121) and Tbilisi (1122) Reshape the Caucasian and Near Eastern Balance?"
+    leadHtml='The 1121 Victory of Didgori and the elevation of Tbilisi as royal capital in 1122 transformed the Kingdom of Georgia from a beleaguered regional monarchy into a century-long <strong>“Golden Age” (<em>Okros Khana</em>)</strong> power stretching between the Black and Caspian seas — while the <strong>Tbilisi Charter</strong> expanded Silk Road commerce without interruption.'
+    explorerVisual={didgoriHeroVisualsEn.post1121Ani}
+    tabsAriaLabel="Four Dimensions of the Post-1121 Caucasian and Golden Age Legacy"
+    fronts={post1121FrontsEn}
+    philologySpotlight={didgoriPhilologySpotlightEn}
+    balanceHeader={{
+      pill: '1121 – 1220 CAUCASIAN & NEAR EASTERN LEGACY BALANCE',
+      title: 'Declared Campaign Aims, Battlefield Reality, and Century-Long Geopolitical Outcomes',
+      leadHtml:
+        'The institutional and multi-confessional foundation laid by David IV underpinned a pan-Caucasian equilibrium lasting eighty-three years, all the way to his great-granddaughter <strong>Queen Tamar’s April 1204 Trebizond intervention (Dossier 04)</strong>.',
+      westSideLabel: 'UNIFIED KINGDOM OF GEORGIA & KIPCHAK ALLIANCE',
+      eastSideLabel: 'SELJUK–ARTUQID COALITION & MUSLIM CITIZENS OF TBILISI',
+    }}
+    rows={didgoriBalanceRowsEn}
+    sourcesTitle="Primary Sources & Modern Scholarship (Click to Inspect)"
+    sources={didgoriPrimarySourcesEn}
+    modernRefsHtml={didgoriModernRefsHtmlEn}
+  />
+
+  <section class="next-dossier-banner">
+    <div class="container next-dossier-banner__inner reveal">
+      <div>
+        <span class="eyebrow">DOSSIER 05 COMPLETE · CHRONOLOGICAL LINKS ACROSS THE ATLAS</span>
+        <h2>From 1071 Manzikert &amp; 1098 Antioch to Queen Tamar’s 1204 Black Sea Intervention</h2>
+        <p>
+          Explore the wider medieval arc across the atlas: switch to the Turkish edition of this dossier, inspect the
+          four principles of our methodology, or browse Dossiers 01–04 covering <strong>1071 Manzikert</strong>,
+          <strong>1098 Antioch</strong>, <strong>1187 Hattin</strong>, and <strong>1204 Constantinople &amp; Queen Tamar</strong>.
+        </p>
+      </div>
+      <div class="next-dossier-banner__actions">
+        <a href={withBase('/en/')} class="next-dossier-primary-btn">
+          All Dossiers · English Catalog →
+        </a>
+        <a href={withBase('/en/methodology/')} class="back-catalog-btn">
+          Source Criticism Methodology →
+        </a>
+        <a href={withBase('/dosyalar/didgori-1121/')} class="back-catalog-btn" hreflang="tr" lang="tr">
+          Bu Dosyanın Türkçe Sürümü (TR)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .next-dossier-banner {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(90deg, rgba(217, 155, 78, 0.08), rgba(44, 197, 179, 0.06));
+  }
+
+  .next-dossier-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .next-dossier-banner h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    margin: 0.6rem 0 0.6rem;
+  }
+
+  .next-dossier-banner p {
+    max-width: 680px;
+    margin: 0;
+  }
+
+  .next-dossier-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .next-dossier-primary-btn {
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e0a354, #c57e2c);
+    color: #090a0e;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    box-shadow: 0 12px 28px rgba(217, 155, 78, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .next-dossier-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(217, 155, 78, 0.36);
+  }
+
+  .back-catalog-btn {
+    padding: 0.85rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .back-catalog-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  @media (max-width: 560px) {
+    .next-dossier-primary-btn,
+    .back-catalog-btn {
+      white-space: normal;
+      text-align: center;
+      width: 100%;
+    }
+  }
+</style>

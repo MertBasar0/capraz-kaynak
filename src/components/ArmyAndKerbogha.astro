@@ -7,6 +7,7 @@ import {
 } from '../data/antakya1098';
 
 interface Props {
+  lang?: 'tr' | 'en';
   eyebrow?: string;
   title?: string;
   lead?: string;
@@ -51,6 +52,7 @@ interface Props {
 }
 
 const {
+  lang = 'tr',
   eyebrow = 'SAHNE 03 · KOMUTAN VE KOALİSYON ANATOMİSİ',
   title = 'Kürboğa Kimdi, Ordunun Yüzde Kaçı Türktü?',
   lead =
@@ -176,7 +178,11 @@ const {
       </div>
 
       <!-- Stacked Animated Bar -->
-      <div class="stacked-bar" role="img" aria-label={coalition.barAriaLabel || 'Ordu bileşim çubuğu'}>
+      <div
+        class="stacked-bar"
+        role="img"
+        aria-label={coalition.barAriaLabel || (lang === 'en' ? 'Army composition bar' : 'Ordu bileşim çubuğu')}
+      >
         {
           coalition.segments.map((seg, idx) => (
             <button
@@ -185,7 +191,9 @@ const {
               style={`--seg-width: ${seg.percent}%; --seg-color: ${seg.color}`}
               data-army-seg={seg.id}
             >
-              <span class="stacked-bar__pct">{seg.barLabel || `~%${seg.percent}`}</span>
+              <span class="stacked-bar__pct">
+                {seg.barLabel || (lang === 'en' ? `~${seg.percent}%` : `~%${seg.percent}`)}
+              </span>
             </button>
           ))
         }
@@ -223,7 +231,9 @@ const {
 
           <div class="mil-comp-table" role="region" aria-label={militaryComparison.title}>
             <div class="mil-comp-row mil-comp-row--header">
-              <div class="mil-comp-cell mil-comp-cell--aspect">ASKERÎ BOYUT</div>
+              <div class="mil-comp-cell mil-comp-cell--aspect">
+                {lang === 'en' ? 'MILITARY DIMENSION' : 'ASKERÎ BOYUT'}
+              </div>
               <div class="mil-comp-cell mil-comp-cell--east">{militaryComparison.eastHeader}</div>
               <div class="mil-comp-cell mil-comp-cell--west">{militaryComparison.westHeader}</div>
             </div>

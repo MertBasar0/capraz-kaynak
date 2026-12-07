@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/paths';
+---
+
+<BaseLayout
+  lang="en"
+  title="Principles of Source Criticism & Methodology — Çapraz Kaynak"
+  description="The four scholarly audit principles powering Çapraz Kaynak: cross-source triangulation, spatial-temporal distance checks, third-party witnesses, and separating declared rhetoric from structural outcomes."
+  ogImage="/images/arsiv/didgori-1121/prologue-gelati-david-fresco.jpg"
+  alternateUrls={{ tr: '/metodoloji/', en: '/en/methodology/' }}
+>
+  <section class="section-shell" style="border-top: none; padding-top: 4.5rem;">
+    <div class="container method-wrap">
+      <span class="eyebrow reveal">EDITORIAL STANDARDS &amp; HISTORICAL METHOD</span>
+      <h1 class="section-title reveal" style="--delay: 70ms">How Is Historical Literacy Built?</h1>
+      <p class="section-lead reveal" style="--delay: 140ms">
+        Popular historical narratives routinely judge the past through present-day emotions, idealizing one side while
+        caricaturing the other. <strong>Çapraz Kaynak</strong> translates four core audit instruments of academic
+        historiography into an open-access visual language anyone can verify firsthand.
+      </p>
+
+      <div class="method-cards">
+        <article class="method-card reveal">
+          <span class="pill pill--east">PRINCIPLE 01</span>
+          <h2>One Source Is Not a Witness</h2>
+          <p>
+            Reading a battle solely from the victor’s — or solely from the vanquished’s — chronicle hides half the
+            record. On 12 August 1121 at Didgori, reading only the A-branch of <em>Kartlis Tskhovreba</em> shows St.
+            George shattering a host “like the sand of the sea”; pairing it with <em>Ibn al-Athir</em> and
+            <em>Ibn al-Azraq</em> reveals unjoined coalition columns and 200 Kipchak horsemen triggering a bottleneck
+            stampede.
+          </p>
+        </article>
+
+        <article class="method-card reveal" style="--delay: 80ms">
+          <span class="pill pill--west">PRINCIPLE 02</span>
+          <h2>Auditing Distance in Space and Time</h2>
+          <p>
+            Whether a passage was written by an eyewitness on the ground (such as <em>Ibn al-Azraq</em> residing in
+            Tbilisi in 1153 or <em>Fulcher of Chartres</em> at Clermont in 1095) or compiled decades later far from the
+            front (such as <em>Guibert of Nogent</em> in northern France) transforms its evidentiary weight. The wider
+            the distance from the event, the thicker the rhetorical and hagiographical crust.
+          </p>
+        </article>
+
+        <article class="method-card reveal" style="--delay: 140ms">
+          <span class="pill pill--witness">PRINCIPLE 03</span>
+          <h2>Third-Party Witnesses &amp; Everyday Archives</h2>
+          <p>
+            The sharpest test of two belligerents’ competing claims lies in communities caught between them. Eastern
+            Christian chronicles (<em>Matthew of Edessa</em>, <em>Michael the Syrian</em>), municipal charters, and
+            everyday merchant correspondence such as the <em>Cairo Geniza</em> expose lived realities beneath official
+            court and church propaganda.
+          </p>
+        </article>
+
+        <article class="method-card reveal" style="--delay: 200ms">
+          <span class="pill pill--turquoise">PRINCIPLE 04</span>
+          <h2>Separating Declared Rhetoric from Structural Outcomes</h2>
+          <p>
+            The slogans used to mobilize medieval armies rarely match the demographic, fiscal, and geopolitical
+            structures left standing once the dust settles. Every dossier closes by weighing declared campaign aims
+            against century-long outcomes in parallel columns, backed by a transparent, page-cited bibliography.
+          </p>
+        </article>
+      </div>
+
+      <div class="method-cta reveal">
+        <a href={withBase('/en/dossiers/didgori-1121/')} class="method-btn">
+          Experience in Dossier 05: 1121 Didgori &amp; 1122 Tbilisi (EN) →
+        </a>
+        <a href={withBase('/en/')} class="method-btn method-btn--ghost">Back to English Catalog</a>
+        <a href={withBase('/')} class="method-btn method-btn--ghost" hreflang="tr" lang="tr">
+          Türkçe Sürüm (5 Dossiers) →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .method-wrap {
+    max-width: 960px;
+  }
+
+  .method-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin: 2.8rem 0;
+  }
+
+  .method-card {
+    padding: 1.8rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .method-card h2 {
+    font-size: 1.55rem;
+    margin: 0.85rem 0 0.65rem;
+  }
+
+  .method-card p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.72;
+  }
+
+  .method-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .method-btn {
+    display: inline-flex;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    background: var(--accent-gold-soft);
+    border: 1px solid var(--border-gold);
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+  }
+
+  .method-btn:hover {
+    background: var(--accent-gold);
+    color: #090a0d;
+  }
+
+  .method-btn--ghost {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .method-btn--ghost:hover {
+    background: rgba(217, 155, 78, 0.14);
+    border-color: var(--border-gold);
+    color: var(--accent-gold);
+  }
+
+  @media (max-width: 780px) {
+    .method-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

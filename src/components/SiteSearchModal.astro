@@ -1,21 +1,37 @@
 ---
 import { withBase } from '../utils/paths';
 
-const indexUrl = withBase('/search-index.json');
-const quickChips = [
-  { label: '1121 Didgori & Kıpçaklar', query: 'Didgori' },
-  { label: 'Tiflis Ahitnamesi', query: 'Tiflis Ahitnamesi' },
-  { label: '1074 Partskhisi', query: 'Partskhisi' },
-  { label: 'Didi Turkoba', query: 'Didi Turkoba' },
-  { label: 'Kürboğa', query: 'Kürboğa' },
-  { label: 'Hıttîn & Su Tuzağı', query: 'Birket Meskene' },
-];
+interface Props {
+  lang?: 'tr' | 'en';
+}
+
+const { lang = 'tr' } = Astro.props;
+const isEn = lang === 'en';
+const indexUrl = withBase(isEn ? '/en/search-index.json' : '/search-index.json');
+const quickChips = isEn
+  ? [
+      { label: '1121 Didgori & Kipchaks', query: 'Didgori' },
+      { label: 'Tbilisi Charter (1122)', query: 'Tbilisi Charter' },
+      { label: 'Didi Turkoba', query: 'Didi Turkoba' },
+      { label: 'Ibn al-Azraq (1153)', query: 'Ibn al-Azraq' },
+      { label: 'Walter the Chancellor', query: 'Walter' },
+      { label: 'Miraculous Victory', query: 'Miraculous Victory' },
+    ]
+  : [
+      { label: '1121 Didgori & Kıpçaklar', query: 'Didgori' },
+      { label: 'Tiflis Ahitnamesi', query: 'Tiflis Ahitnamesi' },
+      { label: '1074 Partskhisi', query: 'Partskhisi' },
+      { label: 'Didi Turkoba', query: 'Didi Turkoba' },
+      { label: 'Kürboğa', query: 'Kürboğa' },
+      { label: 'Hıttîn & Su Tuzağı', query: 'Birket Meskene' },
+    ];
 ---
 
 <div
   class="search-modal"
   id="site-search-modal"
   data-index-url={indexUrl}
+  data-lang={lang}
   hidden
   aria-hidden="true"
   role="dialog"
@@ -35,30 +51,39 @@ const quickChips = [
           type="search"
           id="site-search-input"
           class="search-modal__input"
-          placeholder="Savaş, şahsiyet, yer adı, vekâyinâme veya tarihçi ara… (örn. Partskhisi, Melikşah, el-Kâmil)"
+          placeholder={
+            isEn
+              ? 'Search battles, historical figures, places, chronicles, or scholars… (e.g. Didgori, Tbilisi Charter, Ibn al-Azraq)'
+              : 'Savaş, şahsiyet, yer adı, vekâyinâme veya tarihçi ara… (örn. Partskhisi, Melikşah, el-Kâmil)'
+          }
           autocomplete="off"
           spellcheck="false"
-          aria-label="Tüm dosyalarda ve kaynakçada ara"
+          aria-label={isEn ? 'Search across all dossiers and bibliography' : 'Tüm dosyalarda ve kaynakçada ara'}
         />
         <button
           type="button"
           class="search-modal__clear"
           id="site-search-clear"
           hidden
-          aria-label="Aramayı temizle"
+          aria-label={isEn ? 'Clear search' : 'Aramayı temizle'}
         >
-          Temizle
+          {isEn ? 'Clear' : 'Temizle'}
         </button>
       </div>
 
-      <button type="button" class="search-modal__close" data-close-site-search aria-label="Arama penceresini kapat">
-        <span>Kapat</span>
+      <button
+        type="button"
+        class="search-modal__close"
+        data-close-site-search
+        aria-label={isEn ? 'Close search dialog' : 'Arama penceresini kapat'}
+      >
+        <span>{isEn ? 'Close' : 'Kapat'}</span>
         <kbd>Esc</kbd>
       </button>
     </div>
 
     <div class="search-modal__chips" id="site-search-chips-bar">
-      <span class="search-modal__chips-label" id="site-search-title">Hızlı Keşif:</span>
+      <span class="search-modal__chips-label" id="site-search-title">{isEn ? 'Quick Explore:' : 'Hızlı Keşif:'}</span>
       {
         quickChips.map((chip) => (
           <button type="button" class="search-chip" data-search-chip={chip.query}>
@@ -69,15 +94,24 @@ const quickChips = [
     </div>
 
     <div class="search-modal__meta" id="site-search-status" aria-live="polite">
-      Tüm dosyalar, harita sahneleri, birincil vekâyinâmeler ve kaynakça içinde anında arama yapabilirsiniz.
+      {
+        isEn
+          ? 'Search instantly across dossiers, 3D map scenes, primary chronicles, and scholarly bibliography.'
+          : 'Tüm dosyalar, harita sahneleri, birincil vekâyinâmeler ve kaynakça içinde anında arama yapabilirsiniz.'
+      }
     </div>
 
-    <div class="search-modal__results" id="site-search-results" role="listbox" aria-label="Arama sonuçları"></div>
+    <div
+      class="search-modal__results"
+      id="site-search-results"
+      role="listbox"
+      aria-label={isEn ? 'Search results' : 'Arama sonuçları'}
+    ></div>
 
     <div class="search-modal__foot">
-      <span><kbd>↑</kbd> <kbd>↓</kbd> Gezin</span>
-      <span><kbd>Enter</kbd> İlgili Sahneye Git</span>
-      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> veya <kbd>/</kbd> Hızlı Aç</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> {isEn ? 'Navigate' : 'Gezin'}</span>
+      <span><kbd>Enter</kbd> {isEn ? 'Jump to Scene' : 'İlgili Sahneye Git'}</span>
+      <span><kbd>Ctrl</kbd> + <kbd>K</kbd> {isEn ? 'or' : 'veya'} <kbd>/</kbd> {isEn ? 'Quick Open' : 'Hızlı Aç'}</span>
     </div>
   </div>
 </div>
@@ -114,8 +148,8 @@ const quickChips = [
     normAll: string;
   }
 
-  let cachedEntries: PreparedEntry[] | null = null;
-  let fetchPromise: Promise<PreparedEntry[]> | null = null;
+  const cachedEntriesByUrl = new Map<string, PreparedEntry[]>();
+  const fetchPromisesByUrl = new Map<string, Promise<PreparedEntry[]>>();
   let keydownBound = false;
 
   function normalizeTr(str: string): string {
@@ -194,15 +228,17 @@ const quickChips = [
   }
 
   async function loadIndex(indexUrl: string): Promise<PreparedEntry[]> {
-    if (cachedEntries) return cachedEntries;
-    if (!fetchPromise) {
-      fetchPromise = fetch(indexUrl)
+    const cached = cachedEntriesByUrl.get(indexUrl);
+    if (cached) return cached;
+    let pending = fetchPromisesByUrl.get(indexUrl);
+    if (!pending) {
+      pending = fetch(indexUrl)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json() as Promise<SearchEntry[]>;
         })
         .then((raw) => {
-          cachedEntries = raw.map((entry) => {
+          const prepared = raw.map((entry) => {
             const normTitle = normalizeTr(entry.title);
             const normCategory = normalizeTr(`${entry.dossierBadge} ${entry.dossierTitle} ${entry.category}`);
             const normSnippet = normalizeTr(entry.snippet);
@@ -215,14 +251,16 @@ const quickChips = [
               normAll: `${normTitle} ${normCategory} ${normSnippet} ${normKeywords}`,
             };
           });
-          return cachedEntries;
+          cachedEntriesByUrl.set(indexUrl, prepared);
+          return prepared;
         })
         .catch((err) => {
-          fetchPromise = null;
+          fetchPromisesByUrl.delete(indexUrl);
           throw err;
         });
+      fetchPromisesByUrl.set(indexUrl, pending);
     }
-    return fetchPromise;
+    return pending;
   }
 
   function applyJumpPayload(payload: { targetId?: string; activate?: SearchActivateAction; instant?: boolean }) {
@@ -328,6 +366,7 @@ const quickChips = [
     if (!modal || !input || !resultsEl || !statusEl) return;
 
     const indexUrl = modal.dataset.indexUrl || '/search-index.json';
+    const isEn = modal.dataset.lang === 'en';
     let activeIndex = 0;
     let currentItems: PreparedEntry[] = [];
 
@@ -350,7 +389,9 @@ const quickChips = [
         await loadIndex(indexUrl);
         renderResults(input.value);
       } catch {
-        statusEl.textContent = 'Arama dizini yüklenirken bir bağlantı hatası oluştu.';
+        statusEl.textContent = isEn
+          ? 'A network error occurred while loading the search index.'
+          : 'Arama dizini yüklenirken bir bağlantı hatası oluştu.';
       }
     };
 
@@ -409,6 +450,7 @@ const quickChips = [
     };
 
     const renderResults = (rawQuery: string) => {
+      const cachedEntries = cachedEntriesByUrl.get(indexUrl);
       if (!cachedEntries) return;
       const trimmed = rawQuery.trim();
       if (clearBtn) clearBtn.hidden = trimmed.length === 0;
@@ -418,19 +460,32 @@ const quickChips = [
       const normTokens = normFull ? normFull.split(/\s+/).filter(Boolean) : [];
 
       if (!normTokens.length) {
-        // Varsayılan önerilen kayıtlar: 5 canlı dosya + Metodoloji
-        const featuredIds = [
-          'dossier-didgori-1121',
-          'dossier-konstantinopolis-1204',
-          'dossier-malazgirt-1071',
-          'dossier-hittin-1187',
-          'dossier-antakya-1098',
-          'page-metodoloji',
-        ];
+        const featuredIds = isEn
+          ? [
+              'en-dossier-didgori-1121',
+              'en-page-methodology',
+              'en-didgori-step-1e-didgori-1121',
+              'en-didgori-step-1g-tbilisi-1122',
+              'en-didgori-stage-4a',
+              'en-didgori-stage-4b',
+            ]
+          : [
+              'dossier-didgori-1121',
+              'dossier-konstantinopolis-1204',
+              'dossier-malazgirt-1071',
+              'dossier-hittin-1187',
+              'dossier-antakya-1098',
+              'page-metodoloji',
+            ];
         currentItems = featuredIds
-          .map((fid) => cachedEntries!.find((x) => x.id === fid))
+          .map((fid) => cachedEntries.find((x) => x.id === fid))
           .filter((x): x is PreparedEntry => Boolean(x));
-        statusEl.textContent = `Toplam ${cachedEntries.length} sahne, birincil metin ve kaynakça kaydı dizinlendi — Öne çıkan başlıklar:`;
+        if (!currentItems.length) {
+          currentItems = cachedEntries.slice(0, 6);
+        }
+        statusEl.textContent = isEn
+          ? `${cachedEntries.length} scenes, primary texts, and bibliographic records indexed — Featured entries:`
+          : `Toplam ${cachedEntries.length} sahne, birincil metin ve kaynakça kaydı dizinlendi — Öne çıkan başlıklar:`;
       } else {
         const scored: { item: PreparedEntry; score: number }[] = [];
         for (const item of cachedEntries) {
@@ -456,13 +511,24 @@ const quickChips = [
         currentItems = scored.slice(0, 18).map((s) => s.item);
         statusEl.textContent =
           scored.length > 0
-            ? `"${trimmed}" için ${scored.length} eşleşme bulundu:`
-            : `"${trimmed}" için eşleşme bulunamadı. Farklı bir yazım (ör. Malazgirt, Partskhisi, Hıttîn, Kürboğa, Attaleiates) deneyin.`;
+            ? isEn
+              ? `${scored.length} match${scored.length === 1 ? '' : 'es'} found for "${trimmed}":`
+              : `"${trimmed}" için ${scored.length} eşleşme bulundu:`
+            : isEn
+              ? `No matches found for "${trimmed}". Try a figure, place, or chronicler (e.g. Didgori, Tbilisi Charter, Kipchak, Ibn al-Azraq, Matthew of Edessa).`
+              : `"${trimmed}" için eşleşme bulunamadı. Farklı bir yazım (ör. Malazgirt, Partskhisi, Hıttîn, Kürboğa, Attaleiates) deneyin.`;
       }
 
       activeIndex = 0;
       if (!currentItems.length) {
-        resultsEl.innerHTML = `
+        resultsEl.innerHTML = isEn
+          ? `
+          <div class="search-empty">
+            <p>No records matched your query.</p>
+            <small>Tip: Try rulers and commanders (David IV, Ilghazi, Dubays, Atrak), places (Didgori, Tbilisi, Gelati, Ani), or chroniclers (Kartlis Tskhovreba, Ibn al-Azraq, Ibn al-Athir, Walter the Chancellor).</small>
+          </div>
+        `
+          : `
           <div class="search-empty">
             <p>Aradığınız terimle eşleşen bir kayıt bulunamadı.</p>
             <small>İpucu: Şahsiyet adlarını (Alp Arslan, Romanos, Selahaddin, Kürboğa), yer adlarını (Ani, Ahlat, Partskhisi, Dorylaeum) veya müellifleri (İbnü’l-Esîr, Sıbt, Attaleiates, Fulcherius) deneyebilirsiniz.</small>

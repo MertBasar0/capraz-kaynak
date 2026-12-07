@@ -13,6 +13,7 @@ export interface PrologueChronoNode {
 }
 
 interface Props {
+  lang?: 'tr' | 'en';
   badges?: PrologueBadge[];
   titleMain?: string;
   titleAccent?: string;
@@ -24,6 +25,7 @@ interface Props {
 }
 
 const {
+  lang = 'tr',
   badges = [
     { text: 'DOSYA 01 · ETKİLEŞİMLİ BELGESEL', variant: 'east' },
     { text: '8 BİRİNCİL VEKÂYİNÂME ÇAPRAZ OKUMASI', variant: 'west' },
@@ -41,7 +43,7 @@ const {
     { year: '28 Haziran 1098', desc: 'Antakya Köprü Kapısı: Kader sabahı', active: true },
   ],
   ctaHref = '#sahne-harita',
-  ctaLabel = 'Sahnelere İlerlemek İçin Kaydırın',
+  ctaLabel = lang === 'en' ? 'Scroll to Explore Scenes' : 'Sahnelere İlerlemek İçin Kaydırın',
 } = Astro.props;
 ---
 
@@ -92,7 +94,11 @@ const {
       )
     }
 
-    <div class="prologue__chronometer reveal" style="--delay: 260ms" aria-label="Tarihsel Eşik Çizgisi">
+    <div
+      class="prologue__chronometer reveal"
+      style="--delay: 260ms"
+      aria-label={lang === 'en' ? 'Historical Threshold Timeline' : 'Tarihsel Eşik Çizgisi'}
+    >
       {
         chronometer.map((node) => (
           <div class:list={['chrono-node', { 'chrono-node--active': node.active }]}>

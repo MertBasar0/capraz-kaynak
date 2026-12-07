@@ -9,33 +9,49 @@ interface Props {
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  lang?: 'tr' | 'en';
+  alternateUrls?: {
+    tr: string;
+    en?: string;
+  };
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'Birincil vekâyinâmeler, etkileşimli 3B haritalar ve çapraz kaynak kritiği ile karşılaştırmalı tarih platformu.',
+  lang = 'tr',
+  description = lang === 'en'
+    ? 'Open-access comparative history atlas pairing primary chronicles, interactive 3D campaign maps, and cross-source textual criticism.'
+    : 'Birincil vekâyinâmeler, etkileşimli 3B haritalar ve çapraz kaynak kritiği ile karşılaştırmalı tarih platformu.',
   ogImage = '/images/arsiv/prologue-antioch-bartlett.png',
   noindex = false,
+  alternateUrls,
+  structuredData,
 } = Astro.props;
 
+const isEn = lang === 'en';
+const siteOrigin = Astro.site || 'https://caprazkaynak.basarlabs.com.tr';
 const currentPath = Astro.url.pathname;
-const homeHref = withBase('/');
+const homeHref = withBase(isEn ? '/en/' : '/');
+const trHomeHref = withBase('/');
+const enHomeHref = withBase('/en/');
 const dossier01Href = withBase('/dosyalar/antakya-1098/');
 const dossier02Href = withBase('/dosyalar/hittin-1187/');
 const dossier03Href = withBase('/dosyalar/malazgirt-1071/');
 const dossier04Href = withBase('/dosyalar/konstantinopolis-1204/');
-const dossier05Href = withBase('/dosyalar/didgori-1121/');
-const methodologyHref = withBase('/metodoloji/');
+const dossier05Href = withBase(isEn ? '/en/dossiers/didgori-1121/' : '/dosyalar/didgori-1121/');
+const methodologyHref = withBase(isEn ? '/en/methodology/' : '/metodoloji/');
 const isHome = currentPath === homeHref || currentPath === homeHref.replace(/\/$/, '');
-const canonicalUrl = new URL(currentPath, Astro.site || 'https://caprazkaynak.basarlabs.com.tr').toString();
-const ogImageUrl = new URL(
-  withBase(ogImage),
-  Astro.site || 'https://caprazkaynak.basarlabs.com.tr'
-).toString();
+const canonicalUrl = new URL(currentPath, siteOrigin).toString();
+const ogImageUrl = new URL(withBase(ogImage), siteOrigin).toString();
+const trSwitchHref = withBase(alternateUrls?.tr ?? '/');
+const enSwitchHref = withBase(alternateUrls?.en ?? '/en/');
+const trAlternateUrl = alternateUrls?.tr ? new URL(withBase(alternateUrls.tr), siteOrigin).toString() : null;
+const enAlternateUrl = alternateUrls?.en ? new URL(withBase(alternateUrls.en), siteOrigin).toString() : null;
 ---
 
 <!doctype html>
-<html lang="tr">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,8 +59,14 @@ const ogImageUrl = new URL(
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!noindex && <link rel="sitemap" href={withBase('/sitemap-index.xml')} />}
     <link rel="canonical" href={canonicalUrl} />
+    {!noindex && trAlternateUrl && <link rel="alternate" hreflang="tr" href={trAlternateUrl} />}
+    {!noindex && enAlternateUrl && <link rel="alternate" hreflang="en" href={enAlternateUrl} />}
+    {!noindex && trAlternateUrl && <link rel="alternate" hreflang="x-default" href={trAlternateUrl} />}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale" content={isEn ? 'en_US' : 'tr_TR'} />
+    {!noindex && enAlternateUrl && (
+      <meta property="og:locale:alternate" content={isEn ? 'tr_TR' : 'en_US'} />
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -55,6 +77,9 @@ const ogImageUrl = new URL(
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <title>{title}</title>
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
     <script is:inline>
       (function () {
         try {
@@ -91,40 +116,42 @@ const ogImageUrl = new URL(
   </head>
   <body>
     <header class="site-header">
-      <div class="mourning-ribbon-bar" role="region" aria-label="10 Kasım Atatürk’ü Anma Günü">
-        <div class="container mourning-ribbon-bar__inner">
-          <div class="mourning-ribbon-bar__left">
-            <span class="mourning-ribbon-icon" aria-hidden="true">
-              <svg width="14" height="17" viewBox="0 0 24 28" fill="none">
-                <path
-                  d="M7.5 23.5L12 15.5L16.5 23.5M12 15.5L8.2 9.4C6.8 7.1 8.3 4 11.1 3.7C11.7 3.6 12.3 3.6 12.9 3.7C15.7 4 17.2 7.1 15.8 9.4L12 15.5Z"
-                  stroke="#e2e8f0"
-                  stroke-width="2.1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M8.8 8.7C7.8 6.8 9 4.5 11.3 4.3C11.8 4.2 12.2 4.2 12.7 4.3C15 4.5 16.2 6.8 15.2 8.7L12 14.1L8.8 8.7Z"
-                  fill="#0b0d13"
-                />
-              </svg>
-            </span>
-            <span class="mourning-ribbon-bar__dates">1881 – 1938<span class="mourning-inf"> · 09.05</span></span>
-            <span class="mourning-ribbon-bar__sep" aria-hidden="true">|</span>
-            <span class="mourning-ribbon-bar__text">
-              Cumhuriyetimizin kurucusu <strong>Gazi Mustafa Kemal Atatürk</strong>’ü vefatının{' '}
-              <span data-mourning-years-text>88</span>. yılında saygı, özlem ve minnetle anıyoruz.
-            </span>
+      {!isEn && (
+        <div class="mourning-ribbon-bar" role="region" aria-label="10 Kasım Atatürk’ü Anma Günü">
+          <div class="container mourning-ribbon-bar__inner">
+            <div class="mourning-ribbon-bar__left">
+              <span class="mourning-ribbon-icon" aria-hidden="true">
+                <svg width="14" height="17" viewBox="0 0 24 28" fill="none">
+                  <path
+                    d="M7.5 23.5L12 15.5L16.5 23.5M12 15.5L8.2 9.4C6.8 7.1 8.3 4 11.1 3.7C11.7 3.6 12.3 3.6 12.9 3.7C15.7 4 17.2 7.1 15.8 9.4L12 15.5Z"
+                    stroke="#e2e8f0"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8.8 8.7C7.8 6.8 9 4.5 11.3 4.3C11.8 4.2 12.2 4.2 12.7 4.3C15 4.5 16.2 6.8 15.2 8.7L12 14.1L8.8 8.7Z"
+                    fill="#0b0d13"
+                  />
+                </svg>
+              </span>
+              <span class="mourning-ribbon-bar__dates">1881 – 1938<span class="mourning-inf"> · 09.05</span></span>
+              <span class="mourning-ribbon-bar__sep" aria-hidden="true">|</span>
+              <span class="mourning-ribbon-bar__text">
+                Cumhuriyetimizin kurucusu <strong>Gazi Mustafa Kemal Atatürk</strong>’ü vefatının{' '}
+                <span data-mourning-years-text>88</span>. yılında saygı, özlem ve minnetle anıyoruz.
+              </span>
+            </div>
+            <a href={`${trHomeHref}#ataturk-kosesi`} class="mourning-ribbon-bar__link">
+              <span>10 Kasım Vesikaları</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <a href={`${homeHref}#ataturk-kosesi`} class="mourning-ribbon-bar__link">
-            <span>10 Kasım Vesikaları</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </div>
-      </div>
+      )}
 
       <div class="container site-header__inner">
-        <a href={homeHref} class="brand" aria-label="Çapraz Kaynak Ana Sayfa">
+        <a href={homeHref} class="brand" aria-label={isEn ? 'Çapraz Kaynak Home' : 'Çapraz Kaynak Ana Sayfa'}>
           <span class="brand__mark" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
               <circle cx="32" cy="32" r="26" stroke="#d99b4e" stroke-opacity="0.55" stroke-width="2" />
@@ -134,64 +161,111 @@ const ogImageUrl = new URL(
           </span>
           <span class="brand__text">
             <strong>ÇAPRAZ KAYNAK</strong>
-            <small>Karşılaştırmalı Tarih Atlası</small>
+            <small>{isEn ? 'Comparative History Atlas' : 'Karşılaştırmalı Tarih Atlası'}</small>
           </span>
         </a>
 
-        <nav class="site-nav" aria-label="Ana Gezinme">
-          <a href={homeHref} class:list={['site-nav__link', { active: isHome }]}>
-            Dosyalar
-          </a>
-          <a
-            href={dossier01Href}
-            class:list={['site-nav__link', { active: currentPath.includes('antakya-1098') }]}
-          >
-            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>01<span class="nav-sublabel">: Antakya 1098</span>
-          </a>
-          <a
-            href={dossier02Href}
-            class:list={['site-nav__link', { active: currentPath.includes('hittin-1187') }]}
-          >
-            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>02<span class="nav-sublabel">: Hıttîn 1187</span>
-          </a>
-          <a
-            href={dossier03Href}
-            class:list={['site-nav__link', { active: currentPath.includes('malazgirt-1071') }]}
-          >
-            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>03<span class="nav-sublabel">: Malazgirt 1071</span>
-          </a>
-          <a
-            href={dossier04Href}
-            class:list={['site-nav__link', { active: currentPath.includes('konstantinopolis-1204') }]}
-          >
-            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>04<span class="nav-sublabel">: Konstantinopolis 1204</span>
-          </a>
-          <a
-            href={dossier05Href}
-            class:list={['site-nav__link', { active: currentPath.includes('didgori-1121') }]}
-          >
-            <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>05<span class="nav-sublabel">: Didgori 1121</span>
-          </a>
-          <a
-            href={methodologyHref}
-            class:list={['site-nav__link', { active: currentPath.includes('metodoloji') }]}
-          >
-            Metodoloji
-          </a>
+        <nav class="site-nav" aria-label={isEn ? 'Primary Navigation' : 'Ana Gezinme'}>
+          {isEn ? (
+            <>
+              <a href={enHomeHref} class:list={['site-nav__link', { active: isHome }]}>
+                Dossiers
+              </a>
+              <a
+                href={dossier05Href}
+                class:list={['site-nav__link', { active: currentPath.includes('didgori-1121') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dossier </span>05<span class="nav-sublabel">: Didgori 1121</span>
+              </a>
+              <a
+                href={methodologyHref}
+                class:list={['site-nav__link', { active: currentPath.includes('methodology') }]}
+              >
+                Methodology
+              </a>
+            </>
+          ) : (
+            <>
+              <a href={trHomeHref} class:list={['site-nav__link', { active: isHome }]}>
+                Dosyalar
+              </a>
+              <a
+                href={dossier01Href}
+                class:list={['site-nav__link', { active: currentPath.includes('antakya-1098') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>01<span class="nav-sublabel">: Antakya 1098</span>
+              </a>
+              <a
+                href={dossier02Href}
+                class:list={['site-nav__link', { active: currentPath.includes('hittin-1187') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>02<span class="nav-sublabel">: Hıttîn 1187</span>
+              </a>
+              <a
+                href={dossier03Href}
+                class:list={['site-nav__link', { active: currentPath.includes('malazgirt-1071') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>03<span class="nav-sublabel">: Malazgirt 1071</span>
+              </a>
+              <a
+                href={dossier04Href}
+                class:list={['site-nav__link', { active: currentPath.includes('konstantinopolis-1204') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>04<span class="nav-sublabel">: Konstantinopolis 1204</span>
+              </a>
+              <a
+                href={dossier05Href}
+                class:list={['site-nav__link', { active: currentPath.includes('didgori-1121') }]}
+              >
+                <span class="nav-dosya-short">#</span><span class="nav-dosya-prefix">Dosya </span>05<span class="nav-sublabel">: Didgori 1121</span>
+              </a>
+              <a
+                href={methodologyHref}
+                class:list={['site-nav__link', { active: currentPath.includes('metodoloji') }]}
+              >
+                Metodoloji
+              </a>
+            </>
+          )}
+
           <button
             type="button"
             class="site-search-btn"
             data-open-site-search
-            aria-label="Site içi arama (Ctrl+K)"
-            title="Tüm dosyalarda ve kaynakçada ara (Ctrl+K veya /)"
+            aria-label={isEn ? 'Search dossiers and bibliography (Ctrl+K)' : 'Site içi arama (Ctrl+K)'}
+            title={isEn ? 'Search dossiers and primary sources (Ctrl+K or /)' : 'Tüm dosyalarda ve kaynakçada ara (Ctrl+K veya /)'}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="7.2" stroke="currentColor" stroke-width="2.1" />
               <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
             </svg>
-            <span class="site-search-btn__text">Ara</span>
+            <span class="site-search-btn__text">{isEn ? 'Search' : 'Ara'}</span>
             <kbd class="site-search-btn__kbd">Ctrl K</kbd>
           </button>
+
+          <div class="lang-switch" role="group" aria-label={isEn ? 'Language switcher' : 'Dil seçimi'}>
+            {isEn ? (
+              <>
+                <a href={trSwitchHref} class="lang-switch__item" hreflang="tr" lang="tr" title="Türkçe sürüme geç">
+                  TR
+                </a>
+                <span class="lang-switch__sep" aria-hidden="true">|</span>
+                <span class="lang-switch__item lang-switch__item--active lang-switch__current" aria-current="true">
+                  EN
+                </span>
+              </>
+            ) : (
+              <>
+                <span class="lang-switch__item lang-switch__item--active lang-switch__current" aria-current="true">
+                  TR
+                </span>
+                <span class="lang-switch__sep" aria-hidden="true">|</span>
+                <a href={enSwitchHref} class="lang-switch__item" hreflang="en" lang="en" title="Switch to English edition">
+                  EN
+                </a>
+              </>
+            )}
+          </div>
         </nav>
       </div>
       <div class="reading-progress" id="global-reading-progress" aria-hidden="true"></div>
@@ -206,27 +280,43 @@ const ogImageUrl = new URL(
         <div>
           <div class="brand__footer-title">ÇAPRAZ KAYNAK</div>
           <p class="site-footer__desc">
-            Toplumsal tarih bilinci için açık erişimli, çok cepheli birincil kaynak okumaları. Propaganda ile doğrulanabilir
-            olguyu yan yana koyar; okura ne düşüneceğini değil, nasıl sorgulayacağını gösterir.
+            {isEn
+              ? 'Open-access, multi-front primary-source readings for historical literacy. Placing wartime rhetoric side by side with verifiable archival records — showing readers not what to think, but how to cross-examine sources.'
+              : 'Toplumsal tarih bilinci için açık erişimli, çok cepheli birincil kaynak okumaları. Propaganda ile doğrulanabilir olguyu yan yana koyar; okura ne düşüneceğini değil, nasıl sorgulayacağını gösterir.'}
           </p>
         </div>
         <div class="site-footer__links">
-          <a href={homeHref}>Tüm Dosyalar</a>
-          <a href={dossier01Href}>Dosya 01: Antakya 1098</a>
-          <a href={dossier02Href}>Dosya 02: Hıttîn 1187</a>
-          <a href={dossier03Href}>Dosya 03: Malazgirt 1071</a>
-          <a href={dossier04Href}>Dosya 04: Konstantinopolis 1204</a>
-          <a href={dossier05Href}>Dosya 05: Didgori 1121</a>
-          <a href={`${homeHref}#ataturk-kosesi`}>Atatürk Köşesi</a>
-          <a href={methodologyHref}>Kaynak Kritiği İlkeleri</a>
-          <button type="button" class="footer-search-btn" data-open-site-search>
-            Site İçi Arama (Ctrl+K)
-          </button>
+          {isEn ? (
+            <>
+              <a href={enHomeHref}>All Dossiers (EN)</a>
+              <a href={dossier05Href}>Dossier 05: Didgori 1121</a>
+              <a href={methodologyHref}>Source Criticism Principles</a>
+              <a href={trSwitchHref} hreflang="tr" lang="tr">Türkçe Sürüm (5 Dossiers)</a>
+              <button type="button" class="footer-search-btn" data-open-site-search>
+                Search Atlas (Ctrl+K)
+              </button>
+            </>
+          ) : (
+            <>
+              <a href={trHomeHref}>Tüm Dosyalar</a>
+              <a href={dossier01Href}>Dosya 01: Antakya 1098</a>
+              <a href={dossier02Href}>Dosya 02: Hıttîn 1187</a>
+              <a href={dossier03Href}>Dosya 03: Malazgirt 1071</a>
+              <a href={dossier04Href}>Dosya 04: Konstantinopolis 1204</a>
+              <a href={dossier05Href}>Dosya 05: Didgori 1121</a>
+              <a href={`${trHomeHref}#ataturk-kosesi`}>Atatürk Köşesi</a>
+              <a href={methodologyHref}>Kaynak Kritiği İlkeleri</a>
+              <a href={enSwitchHref} hreflang="en" lang="en">English Edition</a>
+              <button type="button" class="footer-search-btn" data-open-site-search>
+                Site İçi Arama (Ctrl+K)
+              </button>
+            </>
+          )}
         </div>
       </div>
     </footer>
 
-    <SiteSearchModal />
+    <SiteSearchModal lang={lang} />
 
     <script>
       import { onPageReady } from '../utils/onPageReady';
@@ -508,6 +598,45 @@ const ogImageUrl = new URL(
     letter-spacing: 0.02em;
   }
 
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14rem;
+    padding: 0.22rem 0.42rem;
+    margin-left: 0.16rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+  }
+
+  .lang-switch__item {
+    padding: 0.14rem 0.3rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    line-height: 1.1;
+    transition: all 0.2s ease;
+  }
+
+  a.lang-switch__item:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .lang-switch__item--active {
+    color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.14);
+  }
+
+  .lang-switch__sep {
+    font-size: 0.62rem;
+    color: rgba(255, 255, 255, 0.22);
+    user-select: none;
+  }
+
   .nav-dosya-short {
     display: none;
   }
@@ -535,9 +664,17 @@ const ogImageUrl = new URL(
       font-size: 0.72rem;
       margin-left: 0.06rem;
     }
+    .lang-switch {
+      padding: 0.18rem 0.34rem;
+      margin-left: 0.08rem;
+    }
+    .lang-switch__item {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.24rem;
+    }
   }
 
-  @media (max-width: 740px) {
+  @media (max-width: 900px) {
     .nav-dosya-prefix,
     .site-search-btn__text {
       display: none;
@@ -546,11 +683,31 @@ const ogImageUrl = new URL(
       display: inline;
     }
     .site-header__inner {
-      width: min(100% - 0.9rem, var(--max-width));
-      gap: 0.18rem;
+      gap: 0.35rem;
+    }
+    .site-nav {
+      gap: 0.1rem;
+    }
+    .site-nav__link {
+      padding: 0.28rem 0.38rem;
+      font-size: 0.7rem;
+    }
+    .site-search-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      margin-left: 0.06rem;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .site-header__inner {
+      width: min(100% - 0.8rem, var(--max-width));
+      gap: 0.16rem;
     }
     .brand {
-      gap: 0.26rem;
+      gap: 0.24rem;
     }
     .brand__mark {
       width: 22px;
@@ -564,7 +721,7 @@ const ogImageUrl = new URL(
       gap: 0.04rem;
     }
     .site-nav__link {
-      padding: 0.2rem 0.23rem;
+      padding: 0.2rem 0.22rem;
       font-size: 0.58rem;
     }
     .site-search-btn {
@@ -574,6 +731,31 @@ const ogImageUrl = new URL(
       margin-left: 0.03rem;
       justify-content: center;
     }
+    .lang-switch {
+      padding: 0.12rem 0.22rem;
+      margin-left: 0.04rem;
+    }
+    .lang-switch__item {
+      font-size: 0.56rem;
+      padding: 0.1rem 0.18rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .lang-switch__current,
+    .lang-switch__sep {
+      display: none;
+    }
+    .lang-switch {
+      padding: 0.12rem 0.26rem;
+      border-color: rgba(217, 155, 78, 0.34);
+      background: rgba(217, 155, 78, 0.08);
+    }
+    .lang-switch__item {
+      color: var(--accent-gold);
+      font-size: 0.58rem;
+      padding: 0.08rem 0.14rem;
+    }
   }
 
   @media (max-width: 480px) {
@@ -581,15 +763,15 @@ const ogImageUrl = new URL(
       display: none;
     }
     .brand__mark {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
     }
     .site-nav {
-      gap: 0.05rem;
+      gap: 0.03rem;
     }
     .site-nav__link {
-      padding: 0.22rem 0.28rem;
-      font-size: 0.6rem;
+      padding: 0.2rem 0.22rem;
+      font-size: 0.58rem;
     }
   }
 

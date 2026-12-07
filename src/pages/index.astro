@@ -3,9 +3,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AtaturkCorner from '../components/AtaturkCorner.astro';
 import { dossiers } from '../data/catalog';
 import { withBase } from '../utils/paths';
+
+const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Çapraz Kaynak — Karşılaştırmalı Tarih Atlası',
+  alternateName: 'Çapraz Kaynak — Comparative History Atlas',
+  url: 'https://caprazkaynak.basarlabs.com.tr/',
+  inLanguage: ['tr', 'en'],
+  publisher: {
+    '@type': 'Organization',
+    name: 'Basar Labs',
+    url: 'https://caprazkaynak.basarlabs.com.tr/',
+  },
+  description:
+    'Birincil vekâyinâmeler, etkileşimli 3B haritalar ve çapraz kaynak kritiği ile karşılaştırmalı tarih platformu.',
+};
 ---
 
-<BaseLayout title="Çapraz Kaynak — Birincil Kayıtlarla Karşılaştırmalı Tarih Atlası">
+<BaseLayout
+  title="Çapraz Kaynak — Birincil Kayıtlarla Karşılaştırmalı Tarih Atlası"
+  alternateUrls={{ tr: '/', en: '/en/' }}
+  structuredData={siteStructuredData}
+>
   <AtaturkCorner />
 
   <section class="home-hero">

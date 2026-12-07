@@ -7,6 +7,13 @@ export default defineConfig({
   site: process.env.ASTRO_SITE || 'https://caprazkaynak.basarlabs.com.tr',
   base: process.env.ASTRO_BASE || '/',
   output: 'static',
+  i18n: {
+    defaultLocale: 'tr',
+    locales: ['tr', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => !UNLISTED_PATHS.some((unlisted) => page.includes(unlisted)),
