@@ -14,6 +14,7 @@ export const malazgirtCompassScenes = [
   { id: 'sahne-harita', shortLabel: '01 · Ani’den Süphan Platosu’na' },
   { id: 'sahne-propaganda', shortLabel: '02 · Efsane & Kritiği' },
   { id: 'sahne-ordu', shortLabel: '03 · Alp Arslan & Ordu' },
+  { id: 'sahne-canlandirma', shortLabel: '03B · 3B Savaş Canlandırması' },
   { id: 'sahne-kopru-kapisi', shortLabel: '04 · Savaş & Çadır' },
   { id: 'sahne-ihanet', shortLabel: '05 · Altı Aktörün Sonu' },
   { id: 'sahne-bilanco', shortLabel: '06 · Arkeoloji & Terazi' },

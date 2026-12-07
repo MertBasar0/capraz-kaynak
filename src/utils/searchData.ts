@@ -519,6 +519,20 @@ export function buildSearchIndex(): SearchEntry[] {
     modernRefsText: stripHtml(malazgirtModernRefsHtml),
   });
 
+  entries.push({
+    id: 'd03-battle-replay-3d',
+    dossierBadge: 'DOSYA 03',
+    dossierTitle: '1071 Malazgirt',
+    category: 'Sahne 03B · Etkileşimli 3B Taktik Canlandırma',
+    title: '26 Ağustos 1071 Malazgirt 3B Savaş Canlandırması — Süphan Platosu, Sahte Ricat & Hilâl Kapanı',
+    snippet:
+      'Süphan Volkanik Platosu’nun gerçek 3B kabartması üzerinde beş fazda akan etkileşimli taktik simülasyon: Kızköprü, Çırçır–Gezo bazalt kör alanları, Afşin ve Ziyaret Tepe pusuları, Andronikos Dukas’ın çekilişi ve Gülkoru çemberi.',
+    keywords:
+      '3B savaş canlandırması simülasyon taktik harita Süphan Platosu Gülkoru Seyran Tepe Ziyaret Tepe Afşin Kıfrî Gezo Düzü bazalt kör alan görüş gölgesi sahte ricat hilâl kapanı pusu kemîn Andronikos Dukas Romanos Diogenes Alp Arslan Attaleiates Sıbt İbnü’l-Cevzî Blender Unreal Engine',
+    href: `${malazgirtHref}#sahne-canlandirma`,
+    targetId: 'sahne-canlandirma',
+  });
+
   // DOSYA 04: 1204 KONSTANTİNOPOLİS
   indexDossierContent({
     key: 'd04',

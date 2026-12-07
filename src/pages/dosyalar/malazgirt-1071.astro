@@ -5,6 +5,7 @@ import CinematicPrologue from '../../components/CinematicPrologue.astro';
 import ScrollyMapEngine from '../../components/ScrollyMapEngine.astro';
 import PropagandaLens from '../../components/PropagandaLens.astro';
 import ArmyAndKerbogha from '../../components/ArmyAndKerbogha.astro';
+import BattleReplayEngine from '../../components/BattleReplayEngine.astro';
 import SplitBattleAndFates from '../../components/SplitBattleAndFates.astro';
 import TwoCenturyBalance from '../../components/TwoCenturyBalance.astro';
 import {
@@ -29,6 +30,7 @@ import {
   malazgirtPrimarySources,
   malazgirtModernRefsHtml,
 } from '../../data/malazgirt1071';
+import { malazgirt1071Replay } from '../../data/battleReplays/malazgirt1071';
 import { withBase } from '../../utils/paths';
 ---
 
@@ -87,6 +89,8 @@ import { withBase } from '../../utils/paths';
       segments: malazgirtArmySegments,
     }}
   />
+
+  <BattleReplayEngine scenario={malazgirt1071Replay} lang="tr" />
 
   <SplitBattleAndFates
     battleHeader={{
@@ -192,13 +196,14 @@ import { withBase } from '../../utils/paths';
   }
 
   .next-dossier-primary-btn {
-    padding: 0.9rem 1.5rem;
+    padding: 0.9rem 1.45rem;
     border-radius: 999px;
     background: linear-gradient(135deg, #e0a354, #c57e2c);
     color: #090a0e;
     font-weight: 700;
     font-size: 0.88rem;
-    white-space: nowrap;
+    max-width: 100%;
+    text-align: center;
     box-shadow: 0 12px 28px rgba(217, 155, 78, 0.25);
     transition: all 0.2s ease;
   }
@@ -209,14 +214,15 @@ import { withBase } from '../../utils/paths';
   }
 
   .back-catalog-btn {
-    padding: 0.85rem 1.4rem;
+    padding: 0.85rem 1.35rem;
     border-radius: 999px;
     border: 1px solid var(--border-gold);
     background: var(--accent-gold-soft);
     color: var(--accent-gold);
     font-weight: 700;
     font-size: 0.86rem;
-    white-space: nowrap;
+    max-width: 100%;
+    text-align: center;
     transition: all 0.2s ease;
   }
 

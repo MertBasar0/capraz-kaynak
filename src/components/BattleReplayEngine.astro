@@ -1,0 +1,1822 @@
+---
+import type { BattleReplayScenario } from '../data/battleReplays/types';
+
+interface Props {
+  scenario: BattleReplayScenario;
+  lang?: 'tr' | 'en';
+}
+
+const { scenario, lang = 'tr' } = Astro.props;
+const isEn = lang === 'en';
+const payloadJson = JSON.stringify(scenario);
+const firstPhase = scenario.phases[0];
+
+const ui = isEn
+  ? {
+      play: 'Play Replay',
+      pause: 'Pause',
+      restart: 'Restart',
+      speedLabel: 'Speed',
+      camFollowOn: 'Cinematic Cam: ON',
+      camFollowOff: 'Free Camera',
+      basemapSat: '3D Satellite',
+      basemapDark: '3D Dark Relief',
+      blindSpotBtn: 'Basalt Blind Spots',
+      exportBtn: 'Export 3D Keyframes JSON (Blender / UE5)',
+      perspectiveHeading: 'SOURCE PERSPECTIVE FILTER',
+      activeUnitsHeading: 'UNITS IN CURRENT PHASE',
+      controlsHint: 'Drag to orbit · Right-drag or Ctrl+drag to tilt 3D terrain',
+      states: {
+        hidden: 'CONCEALED AMBUSH',
+        march: 'ADVANCING',
+        engage: 'ENGAGED',
+        feint: 'FEIGNED RETREAT',
+        ambush: 'AMBUSH SPRING',
+        encircled: 'ENCIRCLED',
+        retreat: 'WITHDRAWING',
+        routed: 'BROKEN / ROUTED',
+      },
+    }
+  : {
+      play: 'Canlandırmayı Oynat',
+      pause: 'Duraklat',
+      restart: 'Başa Al',
+      speedLabel: 'Hız',
+      camFollowOn: 'Sinematik Kamera: AÇIK',
+      camFollowOff: 'Serbest 3B Kamera',
+      basemapSat: '3B Uydu + Rölyef',
+      basemapDark: '3B Karanlık Taktik',
+      blindSpotBtn: 'Görüş Gölgesi (Kör Alan)',
+      exportBtn: '3B Koreografi JSON İndir (Blender / UE5)',
+      perspectiveHeading: 'KAYNAK BAKIŞ AÇISI FİLTRESİ',
+      activeUnitsHeading: 'BU FAZDAKİ KRİTİK BİRLİKLER',
+      controlsHint: 'Sürükleyerek gezinin · Sağ tık / Ctrl+sürükle ile 3B eğimi değiştirin',
+      states: {
+        hidden: 'GİZLİ PUSU (KÖR ALAN)',
+        march: 'İLERLEYİŞ',
+        engage: 'ÇARPIŞMA',
+        feint: 'SAHTE RİCAT',
+        ambush: 'PUSU HÜCUMU',
+        encircled: 'ÇEMBERDE',
+        retreat: 'GERİ ÇEKİLİŞ',
+        routed: 'DAĞILMA / BOZGUN',
+      },
+    };
+---
+
+<section
+  id="sahne-canlandirma"
+  class="section-shell replay-section"
+  aria-label={isEn ? 'Interactive 3D Tactical Battle Replay' : 'Etkileşimli 3B Taktik Savaş Canlandırması'}
+  data-replay-root
+  data-lang={lang}
+>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">{scenario.eyebrow}</span>
+      <h2 class="section-title">{scenario.title}</h2>
+      <p class="section-lead" set:html={scenario.leadHtml} />
+    </div>
+
+    <div class="replay-workbench reveal">
+      <!-- TOP TOOLBAR: PERSPECTIVE SWITCHER + 3D STAGE CONTROLS -->
+      <div class="replay-topbar">
+        <div class="replay-perspectives" role="tablist" aria-label={ui.perspectiveHeading}>
+          <button type="button" role="tab" aria-selected="true" class="rp-persp-btn is-active" data-rp-perspective="all">
+            {scenario.perspectiveLabels.all}
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="rp-persp-btn rp-persp-btn--east" data-rp-perspective="east">
+            {scenario.perspectiveLabels.east}
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="rp-persp-btn rp-persp-btn--west" data-rp-perspective="west">
+            {scenario.perspectiveLabels.west}
+          </button>
+        </div>
+
+        <div class="replay-stage-toggles">
+          <button type="button" class="rp-chip-btn is-active" data-rp-toggle-cam aria-pressed="true">
+            <span class="rp-dot rp-dot--gold"></span>
+            <span data-rp-cam-label>{ui.camFollowOn}</span>
+          </button>
+          <button type="button" class="rp-chip-btn is-active" data-rp-toggle-blindspots aria-pressed="true">
+            <span class="rp-dot rp-dot--amber"></span>
+            <span>{ui.blindSpotBtn}</span>
+          </button>
+          <button type="button" class="rp-chip-btn is-active" data-rp-toggle-basemap aria-pressed="true">
+            <span class="rp-dot rp-dot--teal"></span>
+            <span data-rp-basemap-label>{ui.basemapSat}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN SPLIT: 3D TERRAIN STAGE + SYNCHRONIZED PRIMARY SOURCE PANEL -->
+      <div class="replay-grid">
+        <div class="replay-stage-col">
+          <div class="replay-canvas-shell">
+            <div class="replay-map-canvas" id="battle-replay-canvas" data-rp-canvas></div>
+            <div class="replay-vignette" aria-hidden="true"></div>
+
+            <!-- FLOATING TOP-LEFT TELEMETRY HUD -->
+            <div class="rp-hud-top">
+              <div class="rp-clock-pill">
+                <span class="rp-clock-pill__phase" data-rp-phase-badge>{firstPhase.indexLabel}</span>
+                <span class="rp-clock-pill__time" data-rp-time-label>{firstPhase.timeLabel}</span>
+              </div>
+              <div class="rp-terrain-pill">{scenario.terrainLabel}</div>
+            </div>
+
+            <!-- FLOATING BOTTOM-LEFT LEGEND -->
+            <div class="rp-legend" aria-hidden="true">
+              <span><i style={`background:${scenario.sideLegend.eastColor}`} /> {scenario.sideLegend.eastLabel}</span>
+              <span><i style={`background:${scenario.sideLegend.westColor}`} /> {scenario.sideLegend.westLabel}</span>
+              {scenario.sideLegend.thirdLabel && (
+                <span>
+                  <i style={`background:${scenario.sideLegend.thirdColor || '#a855f7'}`} />{' '}
+                  {scenario.sideLegend.thirdLabel}
+                </span>
+              )}
+              <span><i style="background:rgba(217,155,78,0.85)" /> {scenario.sideLegend.blindSpotLabel}</span>
+            </div>
+          </div>
+
+          <!-- PLAYBACK TIMELINE DECK -->
+          <div class="rp-deck">
+            <div class="rp-controls-row">
+              <div class="rp-transport">
+                <button type="button" class="rp-play-btn" data-rp-play aria-pressed="false">
+                  <span data-rp-play-icon aria-hidden="true">▶</span>
+                  <span data-rp-play-text>{ui.play}</span>
+                </button>
+                <button type="button" class="rp-icon-btn" data-rp-restart title={ui.restart} aria-label={ui.restart}>
+                  ↺
+                </button>
+                <div class="rp-speed-group" role="group" aria-label={ui.speedLabel}>
+                  <button type="button" class="rp-speed-btn" data-rp-speed="0.6">0.6×</button>
+                  <button type="button" class="rp-speed-btn is-active" data-rp-speed="1">1×</button>
+                  <button type="button" class="rp-speed-btn" data-rp-speed="1.8">1.8×</button>
+                </div>
+              </div>
+              <span class="rp-controls-hint">{ui.controlsHint}</span>
+            </div>
+
+            <!-- SCRUBBER BAR -->
+            <div class="rp-scrubber-wrap">
+              <input
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                class="rp-scrubber"
+                data-rp-scrubber
+                aria-label={isEn ? 'Battle timeline scrubber' : 'Savaş zaman çizelgesi'}
+              />
+            </div>
+
+            <!-- CLICKABLE 5-PHASE STEPPER -->
+            <div class="rp-phases-bar" role="tablist" aria-label={isEn ? 'Battle phases' : 'Muharebe fazları'}>
+              {
+                scenario.phases.map((ph, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    class:list={['rp-phase-btn', { 'is-active': idx === 0 }]}
+                    data-rp-phase-idx={idx}
+                  >
+                    <span class="rp-phase-btn__num">{ph.indexLabel}</span>
+                    <strong class="rp-phase-btn__title">{ph.shortTitle}</strong>
+                    <small class="rp-phase-btn__time">{ph.timeLabel}</small>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: SYNCHRONIZED CHRONICLE COMMENTARY + UNIT TELEMETRY -->
+        <aside class="replay-inspector" aria-live="polite">
+          <div class="rp-note-card">
+            <div class="rp-note-card__top">
+              <span class="pill pill--turquoise" data-rp-note-badge>{firstPhase.perspectives.all.badge}</span>
+              <span class="rp-note-card__date">{scenario.dateLabel}</span>
+            </div>
+            <h3 class="rp-note-card__title" data-rp-note-title>{firstPhase.perspectives.all.title}</h3>
+            <div class="rp-note-card__cite" data-rp-note-cite>{firstPhase.perspectives.all.sourceCite}</div>
+            <p class="rp-note-card__body" data-rp-note-body set:html={firstPhase.perspectives.all.narrativeHtml} />
+          </div>
+
+          <div class="rp-units-panel">
+            <div class="rp-units-panel__head">{ui.activeUnitsHeading}</div>
+            <div class="rp-units-list" data-rp-units-list>
+              {
+                scenario.units.map((u) => (
+                  <div class="rp-unit-row" data-rp-unit-row={u.id}>
+                    <div class="rp-unit-row__top">
+                      <span class="rp-unit-dot" style={`background:${u.color}`} />
+                      <strong class="rp-unit-row__name">{u.shortTag}</strong>
+                      <span class="rp-unit-row__state" data-rp-unit-state={u.id}>
+                        {ui.states[u.keyframes[0].state]}
+                      </span>
+                    </div>
+                    <div class="rp-unit-row__meta">
+                      <span>{u.sizeNote}</span>
+                    </div>
+                    <div class="rp-unit-bar">
+                      <i
+                        data-rp-unit-bar={u.id}
+                        style={`width:${Math.round(u.keyframes[0].strength * 100)}%;background:${u.color}`}
+                      />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="rp-export-bar">
+            <button type="button" class="rp-export-btn" data-rp-export>
+              <span>⬇</span>
+              <span>{ui.exportBtn}</span>
+            </button>
+            <small>{scenario.exportNotes}</small>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="battle-replay-data" set:html={payloadJson} />
+  <script type="application/json" id="battle-replay-ui" set:html={JSON.stringify(ui)} />
+</section>
+
+<script>
+  import 'maplibre-gl/dist/maplibre-gl.css';
+  import { onPageReady } from '../utils/onPageReady';
+  import type { BattleReplayScenario, SourcePerspective, TacticalUnit, UnitKeyframe } from '../data/battleReplays/types';
+
+  let replayCleanup: (() => void) | null = null;
+
+  function clamp(v: number, lo: number, hi: number): number {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function easeInOutQuad(x: number): number {
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  }
+
+  function lerpAngleDeg(a: number, b: number, u: number): number {
+    let diff = ((b - a + 540) % 360) - 180;
+    return (a + diff * u + 360) % 360;
+  }
+
+  function interpolateUnit(unit: TacticalUnit, t: number): UnitKeyframe {
+    const kfs = unit.keyframes;
+    if (t <= kfs[0].t) return kfs[0];
+    if (t >= kfs[kfs.length - 1].t) return kfs[kfs.length - 1];
+    for (let i = 0; i < kfs.length - 1; i++) {
+      const a = kfs[i];
+      const b = kfs[i + 1];
+      if (t >= a.t && t <= b.t) {
+        const span = Math.max(1e-5, b.t - a.t);
+        const rawU = clamp((t - a.t) / span, 0, 1);
+        const u = easeInOutQuad(rawU);
+        return {
+          t,
+          coords: [a.coords[0] + (b.coords[0] - a.coords[0]) * u, a.coords[1] + (b.coords[1] - a.coords[1]) * u],
+          headingDeg: lerpAngleDeg(a.headingDeg, b.headingDeg, u),
+          widthKm: a.widthKm + (b.widthKm - a.widthKm) * u,
+          depthKm: a.depthKm + (b.depthKm - a.depthKm) * u,
+          strength: a.strength + (b.strength - a.strength) * u,
+          state: rawU < 0.5 ? a.state : b.state,
+        };
+      }
+    }
+    return kfs[kfs.length - 1];
+  }
+
+  /** Project local km offset (rightKm, forwardKm) around (lon, lat) rotated by headingDeg */
+  function projectOffset(
+    lon: number,
+    lat: number,
+    headingDeg: number,
+    rightKm: number,
+    forwardKm: number
+  ): [number, number] {
+    const rad = (headingDeg * Math.PI) / 180;
+    const northKm = forwardKm * Math.cos(rad) - rightKm * Math.sin(rad);
+    const eastKm = forwardKm * Math.sin(rad) + rightKm * Math.cos(rad);
+    const dLat = northKm / 111.32;
+    const dLon = eastKm / (111.32 * Math.cos((lat * Math.PI) / 180));
+    return [lon + dLon, lat + dLat];
+  }
+
+  function buildFormationPolygon(unit: TacticalUnit, kf: UnitKeyframe): [number, number][] {
+    const [lon, lat] = kf.coords;
+    const hw = kf.widthKm * 0.5;
+    const hd = kf.depthKm * 0.5;
+
+    if (unit.formationShape === 'diamond') {
+      const pts: [number, number][] = [
+        projectOffset(lon, lat, kf.headingDeg, 0, hd * 1.35),
+        projectOffset(lon, lat, kf.headingDeg, hw * 1.1, 0),
+        projectOffset(lon, lat, kf.headingDeg, 0, -hd * 1.15),
+        projectOffset(lon, lat, kf.headingDeg, -hw * 1.1, 0),
+      ];
+      pts.push(pts[0]);
+      return pts;
+    }
+
+    if (unit.formationShape === 'crescent') {
+      const segs = 7;
+      const front: [number, number][] = [];
+      const back: [number, number][] = [];
+      const curveDepth = Math.min(0.45, kf.widthKm * 0.17);
+      for (let i = 0; i <= segs; i++) {
+        const s = -1 + (2 * i) / segs; // -1..1
+        const rx = s * hw;
+        const arcBend = (s * s - 0.35) * curveDepth;
+        front.push(projectOffset(lon, lat, kf.headingDeg, rx, hd + arcBend));
+        back.unshift(projectOffset(lon, lat, kf.headingDeg, rx * 0.94, -hd + arcBend * 0.8));
+      }
+      const ring = [...front, ...back];
+      ring.push(ring[0]);
+      return ring;
+    }
+
+    // Default rectangular phalanx / tagmata block with slight front chevron
+    const pts: [number, number][] = [
+      projectOffset(lon, lat, kf.headingDeg, -hw, hd),
+      projectOffset(lon, lat, kf.headingDeg, 0, hd * 1.24),
+      projectOffset(lon, lat, kf.headingDeg, hw, hd),
+      projectOffset(lon, lat, kf.headingDeg, hw, -hd),
+      projectOffset(lon, lat, kf.headingDeg, -hw, -hd),
+    ];
+    pts.push(pts[0]);
+    return pts;
+  }
+
+  function buildUnitTrail(unit: TacticalUnit, t: number): [number, number][] {
+    const samples = 18;
+    const coords: [number, number][] = [];
+    for (let i = 0; i <= samples; i++) {
+      const st = (t * i) / samples;
+      coords.push(interpolateUnit(unit, st).coords);
+    }
+    return coords;
+  }
+
+  function buildCurvedArc(
+    from: [number, number],
+    to: [number, number],
+    curve: number,
+    progress: number
+  ): [number, number][] {
+    const dx = to[0] - from[0];
+    const dy = to[1] - from[1];
+    const mx = (from[0] + to[0]) * 0.5 - dy * curve;
+    const my = (from[1] + to[1]) * 0.5 + dx * curve;
+    const steps = 16;
+    const maxStep = Math.max(1, Math.round(steps * clamp(progress, 0.05, 1)));
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= maxStep; i++) {
+      const u = i / steps;
+      const omt = 1 - u;
+      pts.push([
+        omt * omt * from[0] + 2 * omt * u * mx + u * u * to[0],
+        omt * omt * from[1] + 2 * omt * u * my + u * u * to[1],
+      ]);
+    }
+    return pts;
+  }
+
+  async function initBattleReplay() {
+    if (replayCleanup) {
+      replayCleanup();
+      replayCleanup = null;
+    }
+
+    const root = document.querySelector<HTMLElement>('[data-replay-root]');
+    const canvasEl = root?.querySelector<HTMLElement>('[data-rp-canvas]');
+    const dataEl = document.getElementById('battle-replay-data');
+    const uiEl = document.getElementById('battle-replay-ui');
+    if (!root || !canvasEl || !dataEl || !uiEl) return;
+
+    const scenario = JSON.parse(dataEl.textContent || '{}') as BattleReplayScenario;
+    const ui = JSON.parse(uiEl.textContent || '{}');
+    if (!scenario?.phases?.length || !scenario?.units?.length) return;
+
+    const { default: maplibregl } = await import('maplibre-gl');
+
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-rp-play]');
+    const playIcon = root.querySelector<HTMLElement>('[data-rp-play-icon]');
+    const playText = root.querySelector<HTMLElement>('[data-rp-play-text]');
+    const restartBtn = root.querySelector<HTMLButtonElement>('[data-rp-restart]');
+    const scrubber = root.querySelector<HTMLInputElement>('[data-rp-scrubber]');
+    const speedBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rp-speed]'));
+    const phaseBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rp-phase-idx]'));
+    const perspBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rp-perspective]'));
+    const camToggleBtn = root.querySelector<HTMLButtonElement>('[data-rp-toggle-cam]');
+    const camLabelEl = root.querySelector<HTMLElement>('[data-rp-cam-label]');
+    const blindToggleBtn = root.querySelector<HTMLButtonElement>('[data-rp-toggle-blindspots]');
+    const basemapToggleBtn = root.querySelector<HTMLButtonElement>('[data-rp-toggle-basemap]');
+    const basemapLabelEl = root.querySelector<HTMLElement>('[data-rp-basemap-label]');
+    const exportBtn = root.querySelector<HTMLButtonElement>('[data-rp-export]');
+
+    const phaseBadgeEl = root.querySelector<HTMLElement>('[data-rp-phase-badge]');
+    const timeLabelEl = root.querySelector<HTMLElement>('[data-rp-time-label]');
+    const noteBadgeEl = root.querySelector<HTMLElement>('[data-rp-note-badge]');
+    const noteTitleEl = root.querySelector<HTMLElement>('[data-rp-note-title]');
+    const noteCiteEl = root.querySelector<HTMLElement>('[data-rp-note-cite]');
+    const noteBodyEl = root.querySelector<HTMLElement>('[data-rp-note-body]');
+
+    let currentT = 0;
+    let isPlaying = false;
+    let speed = 1;
+    let activePhaseIdx = -1;
+    let lastInspectorKey = '';
+    let lastZonesKey = '';
+    let perspective: SourcePerspective = 'all';
+    let cinematicCam = true;
+    let showBlindSpots = true;
+    let isSatellite = true;
+    let styleReady = false;
+    let rafId = 0;
+    let lastFrameMs = 0;
+    let lastGeoPushMs = 0;
+    let map: InstanceType<typeof maplibregl.Map> | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+
+    const unitMarkers = new Map<string, { marker: InstanceType<typeof maplibregl.Marker>; el: HTMLElement }>();
+    const landmarkMarkers: InstanceType<typeof maplibregl.Marker>[] = [];
+
+    const getPhaseIdxForT = (t: number): number => {
+      for (let i = scenario.phases.length - 1; i >= 0; i--) {
+        if (t >= scenario.phases[i].tStart - 0.0001) return i;
+      }
+      return 0;
+    };
+
+    const syncCamToggleUi = () => {
+      if (camToggleBtn) {
+        camToggleBtn.classList.toggle('is-active', cinematicCam);
+        camToggleBtn.setAttribute('aria-pressed', String(cinematicCam));
+      }
+      if (camLabelEl) {
+        camLabelEl.textContent = cinematicCam ? ui.camFollowOn : ui.camFollowOff;
+      }
+    };
+
+    const getResponsiveZoom = (baseZoom: number) =>
+      canvasEl.clientWidth < 560 ? Math.max(9.5, baseZoom - 0.95) : baseZoom;
+
+    const flyToPhaseCamera = (phaseIdx: number, duration = 1400) => {
+      if (!map || !cinematicCam) return;
+      const cam = scenario.phases[phaseIdx]?.camera;
+      if (!cam) return;
+      map.flyTo({
+        center: cam.center,
+        zoom: getResponsiveZoom(cam.zoom),
+        pitch: cam.pitch,
+        bearing: cam.bearing,
+        duration,
+        essential: true,
+      });
+    };
+
+    const syncInspectorUi = (forceCamera = false) => {
+      const nextPhaseIdx = getPhaseIdxForT(currentT);
+      const phaseChanged = nextPhaseIdx !== activePhaseIdx;
+      const inspectorKey = `${nextPhaseIdx}:${perspective}`;
+      const contentChanged = inspectorKey !== lastInspectorKey;
+      activePhaseIdx = nextPhaseIdx;
+
+      if (contentChanged) {
+        lastInspectorKey = inspectorKey;
+        const phase = scenario.phases[activePhaseIdx];
+        const pNote = phase.perspectives[perspective];
+
+        if (phaseBadgeEl) phaseBadgeEl.textContent = phase.indexLabel;
+        if (timeLabelEl) timeLabelEl.textContent = phase.timeLabel;
+        if (noteBadgeEl) {
+          noteBadgeEl.textContent = pNote.badge;
+          noteBadgeEl.className = `pill ${
+            perspective === 'east' ? 'pill--east' : perspective === 'west' ? 'pill--west' : 'pill--turquoise'
+          }`;
+        }
+        if (noteTitleEl) noteTitleEl.textContent = pNote.title;
+        if (noteCiteEl) noteCiteEl.textContent = pNote.sourceCite;
+        if (noteBodyEl) noteBodyEl.innerHTML = pNote.narrativeHtml;
+
+        phaseBtns.forEach((btn, idx) => {
+          const active = idx === activePhaseIdx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        const focusSet = new Set(pNote.focusUnitIds);
+        scenario.units.forEach((u) => {
+          const row = root.querySelector<HTMLElement>(`[data-rp-unit-row="${u.id}"]`);
+          if (row) {
+            row.classList.toggle('is-focused', focusSet.has(u.id));
+          }
+        });
+      }
+
+      if ((phaseChanged || forceCamera) && cinematicCam) {
+        flyToPhaseCamera(activePhaseIdx, forceCamera ? 1100 : 1550);
+      }
+    };
+
+    const renderFrame = (t: number, forceGeoPush = true) => {
+      currentT = clamp(t, 0, 1);
+      if (scrubber) {
+        scrubber.value = String(Math.round(currentT * 1000));
+      }
+
+      const phase = scenario.phases[getPhaseIdxForT(currentT)];
+      const focusSet = new Set(phase.perspectives[perspective].focusUnitIds);
+
+      const unitPolys: any[] = [];
+      const unitTrails: any[] = [];
+
+      scenario.units.forEach((u) => {
+        const kf = interpolateUnit(u, currentT);
+        const dimmedByPerspective =
+          perspective !== 'all' && u.sourceEmphasis && u.sourceEmphasis !== 'all' && u.sourceEmphasis !== perspective;
+        const isFocused = focusSet.has(u.id);
+        const hiddenFactor = kf.state === 'hidden' ? 0.36 : 1;
+        const opacity = clamp(kf.strength * hiddenFactor * (dimmedByPerspective ? 0.35 : 0.92), 0.14, 0.94);
+
+        unitPolys.push({
+          type: 'Feature',
+          properties: {
+            id: u.id,
+            color: u.color,
+            accentColor: u.accentColor,
+            opacity,
+            outlineOpacity: dimmedByPerspective ? 0.45 : 1,
+            focused: isFocused ? 1 : 0,
+            state: kf.state,
+          },
+          geometry: {
+            type: 'Polygon',
+            coordinates: [buildFormationPolygon(u, kf)],
+          },
+        });
+
+        if (currentT > 0.015) {
+          unitTrails.push({
+            type: 'Feature',
+            properties: {
+              id: u.id,
+              color: u.color,
+              opacity: dimmedByPerspective ? 0.18 : 0.55,
+            },
+            geometry: {
+              type: 'LineString',
+              coordinates: buildUnitTrail(u, currentT),
+            },
+          });
+        }
+
+        // Update floating marker (show status sub-pill only for dramatic tactical states to keep 3D map uncluttered)
+        const entry = unitMarkers.get(u.id);
+        if (entry) {
+          entry.marker.setLngLat(kf.coords);
+          entry.el.classList.toggle('is-dimmed', Boolean(dimmedByPerspective));
+          entry.el.classList.toggle('is-focused', isFocused);
+          entry.el.classList.toggle('is-hidden-state', kf.state === 'hidden');
+          entry.el.classList.toggle('is-encircled', kf.state === 'encircled');
+          entry.el.classList.toggle('is-routed', kf.state === 'routed');
+          const badge = entry.el.querySelector<HTMLElement>('[data-um-state]');
+          if (badge) {
+            const dramatic =
+              kf.state === 'hidden' ||
+              kf.state === 'feint' ||
+              kf.state === 'ambush' ||
+              kf.state === 'encircled' ||
+              kf.state === 'retreat';
+            badge.textContent = dramatic ? ui.states[kf.state] || kf.state : '';
+            badge.style.display = dramatic ? 'block' : 'none';
+          }
+        }
+
+        // Update inspector row
+        const stateEl = root.querySelector<HTMLElement>(`[data-rp-unit-state="${u.id}"]`);
+        if (stateEl) stateEl.textContent = ui.states[kf.state] || kf.state;
+        const barEl = root.querySelector<HTMLElement>(`[data-rp-unit-bar="${u.id}"]`);
+        if (barEl) barEl.style.width = `${Math.round(kf.strength * 100)}%`;
+      });
+
+      // Active tactical events (volleys, ambush springs, betrayal arrow, final charge)
+      const eventLines: any[] = [];
+      const eventTips: any[] = [];
+      scenario.tacticalEvents.forEach((ev) => {
+        if (currentT < ev.tStart || currentT > ev.tEnd + 0.04) return;
+        const progress = clamp((currentT - ev.tStart) / Math.max(0.01, ev.tEnd - ev.tStart), 0.06, 1);
+        const dimmed =
+          perspective !== 'all' && ev.sourceEmphasis && ev.sourceEmphasis !== 'all' && ev.sourceEmphasis !== perspective;
+        const pts = buildCurvedArc(ev.from, ev.to, ev.curve || 0, progress);
+        eventLines.push({
+          type: 'Feature',
+          properties: {
+            id: ev.id,
+            color: ev.color,
+            kind: ev.kind,
+            opacity: dimmed ? 0.28 : 0.96,
+          },
+          geometry: {
+            type: 'LineString',
+            coordinates: pts,
+          },
+        });
+        eventTips.push({
+          type: 'Feature',
+          properties: {
+            id: ev.id,
+            color: ev.color,
+            opacity: dimmed ? 0.35 : 1,
+          },
+          geometry: {
+            type: 'Point',
+            coordinates: pts[pts.length - 1],
+          },
+        });
+      });
+
+      // Active terrain zones (blind spots & encirclement basin)
+      const zoneFeatures: any[] = [];
+      scenario.terrainZones.forEach((z) => {
+        if (z.kind === 'blind-spot' && !showBlindSpots) return;
+        const activeStart = z.tStart ?? 0;
+        const activeEnd = z.tEnd ?? 1;
+        if (currentT < activeStart || currentT > activeEnd) return;
+        zoneFeatures.push({
+          type: 'Feature',
+          properties: {
+            id: z.id,
+            color: z.color,
+            outlineColor: z.outlineColor,
+            kind: z.kind,
+          },
+          geometry: {
+            type: 'Polygon',
+            coordinates: [z.polygon],
+          },
+        });
+      });
+
+      const nowMs = performance.now();
+      if (map && styleReady && (forceGeoPush || nowMs - lastGeoPushMs >= 45)) {
+        lastGeoPushMs = nowMs;
+        (map.getSource('rp-units-src') as any)?.setData({ type: 'FeatureCollection', features: unitPolys });
+        (map.getSource('rp-trails-src') as any)?.setData({ type: 'FeatureCollection', features: unitTrails });
+        (map.getSource('rp-events-src') as any)?.setData({ type: 'FeatureCollection', features: eventLines });
+        (map.getSource('rp-event-tips-src') as any)?.setData({ type: 'FeatureCollection', features: eventTips });
+        const zonesKey = zoneFeatures.map((f) => f.properties.id).join(',');
+        if (zonesKey !== lastZonesKey) {
+          lastZonesKey = zonesKey;
+          (map.getSource('rp-zones-src') as any)?.setData({ type: 'FeatureCollection', features: zoneFeatures });
+        }
+      }
+
+      syncInspectorUi(false);
+    };
+
+    const setPlaying = (next: boolean) => {
+      isPlaying = next;
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', String(isPlaying));
+        playBtn.classList.toggle('is-playing', isPlaying);
+      }
+      if (playIcon) playIcon.textContent = isPlaying ? '⏸' : '▶';
+      if (playText) playText.textContent = isPlaying ? ui.pause : ui.play;
+
+      if (isPlaying) {
+        if (currentT >= 0.998) currentT = 0;
+        lastFrameMs = performance.now();
+        const tick = () => {
+          if (!isPlaying) return;
+          const now = performance.now();
+          const dtSec = Math.max(0, Math.min(0.25, (now - lastFrameMs) / 1000));
+          lastFrameMs = now;
+          const nextT = currentT + (dtSec * speed) / scenario.durationSeconds;
+          if (nextT >= 1) {
+            renderFrame(1, true);
+            setPlaying(false);
+            return;
+          }
+          renderFrame(nextT, false);
+          rafId = window.requestAnimationFrame(tick);
+        };
+        rafId = window.requestAnimationFrame(tick);
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+        renderFrame(currentT, true);
+      }
+    };
+
+    const syncBasemapPaint = () => {
+      if (!map || !styleReady) return;
+      map.setPaintProperty('rp-sat-layer', 'raster-opacity', isSatellite ? 0.9 : 0);
+      map.setPaintProperty('rp-dark-layer', 'raster-opacity', isSatellite ? 0.45 : 0.92);
+      map.setPaintProperty('rp-hillshade-layer', 'hillshade-exaggeration', isSatellite ? 0.34 : 0.54);
+    };
+
+    try {
+      map = new maplibregl.Map({
+        container: canvasEl,
+        maxPitch: 74,
+        style: {
+          version: 8,
+          sources: {
+            'rp-dark': {
+              type: 'raster',
+              tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+              ],
+              tileSize: 256,
+              attribution: '© Esri, OpenStreetMap',
+            },
+            'rp-sat': {
+              type: 'raster',
+              tiles: [
+                'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+              ],
+              tileSize: 256,
+              maxzoom: 17,
+              attribution: '© Esri, Maxar',
+            },
+            'rp-dem': {
+              type: 'raster-dem',
+              tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+              encoding: 'terrarium',
+              tileSize: 256,
+              maxzoom: 13,
+            },
+          },
+          layers: [
+            { id: 'rp-bg', type: 'background', paint: { 'background-color': '#090b10' } },
+            {
+              id: 'rp-dark-layer',
+              type: 'raster',
+              source: 'rp-dark',
+              paint: { 'raster-opacity': 0.45, 'raster-contrast': 0.22, 'raster-brightness-max': 0.8 },
+            },
+            {
+              id: 'rp-sat-layer',
+              type: 'raster',
+              source: 'rp-sat',
+              paint: {
+                'raster-opacity': 0.9,
+                'raster-contrast': 0.14,
+                'raster-saturation': -0.14,
+                'raster-brightness-max': 0.88,
+              },
+            },
+            {
+              id: 'rp-hillshade-layer',
+              type: 'hillshade',
+              source: 'rp-dem',
+              paint: {
+                'hillshade-exaggeration': 0.34,
+                'hillshade-shadow-color': '#05070c',
+                'hillshade-highlight-color': '#d99b4e',
+                'hillshade-accent-color': '#1a2232',
+              },
+            },
+          ],
+        },
+        center: scenario.initialCamera.center,
+        zoom: getResponsiveZoom(scenario.initialCamera.zoom),
+        pitch: scenario.initialCamera.pitch,
+        bearing: scenario.initialCamera.bearing,
+        scrollZoom: false,
+        attributionControl: false,
+      });
+
+      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+
+      resizeObserver = new ResizeObserver(() => {
+        if (map) map.resize();
+      });
+      resizeObserver.observe(canvasEl);
+
+      // If user manually drags/rotates, smoothly yield camera control so we never fight the user
+      map.on('dragstart', () => {
+        if (cinematicCam) {
+          cinematicCam = false;
+          syncCamToggleUi();
+        }
+      });
+
+      map.once('style.load', () => {
+        styleReady = true;
+        try {
+          map!.setTerrain({ source: 'rp-dem', exaggeration: scenario.terrainExaggeration });
+        } catch {
+          // graceful fallback if WebGL terrain unavailable
+        }
+
+        // Terrain tactical zones (blind spots, camp, encirclement basin)
+        map!.addSource('rp-zones-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map!.addLayer({
+          id: 'rp-zones-fill',
+          type: 'fill',
+          source: 'rp-zones-src',
+          paint: { 'fill-color': ['get', 'color'] },
+        });
+        map!.addLayer({
+          id: 'rp-zones-line',
+          type: 'line',
+          source: 'rp-zones-src',
+          paint: {
+            'line-color': ['get', 'outlineColor'],
+            'line-width': 1.8,
+            'line-dasharray': [3, 2],
+            'line-opacity': 0.85,
+          },
+        });
+
+        // Unit movement trails
+        map!.addSource('rp-trails-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map!.addLayer({
+          id: 'rp-trails-line',
+          type: 'line',
+          source: 'rp-trails-src',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': 2.6,
+            'line-dasharray': [2, 2],
+            'line-opacity': ['get', 'opacity'],
+          },
+        });
+
+        // Oriented 3D-draped tactical unit formations
+        map!.addSource('rp-units-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map!.addLayer({
+          id: 'rp-units-fill',
+          type: 'fill',
+          source: 'rp-units-src',
+          paint: {
+            'fill-color': ['get', 'color'],
+            'fill-opacity': ['get', 'opacity'],
+          },
+        });
+        map!.addLayer({
+          id: 'rp-units-outline',
+          type: 'line',
+          source: 'rp-units-src',
+          paint: {
+            'line-color': ['get', 'accentColor'],
+            'line-width': ['case', ['==', ['get', 'focused'], 1], 2.8, 1.8],
+            'line-opacity': ['get', 'outlineOpacity'],
+          },
+        });
+
+        // Animated volley / ambush / betrayal / charge arcs
+        map!.addSource('rp-events-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map!.addLayer({
+          id: 'rp-events-glow',
+          type: 'line',
+          source: 'rp-events-src',
+          layout: { 'line-cap': 'round' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': 8,
+            'line-blur': 6,
+            'line-opacity': ['*', ['get', 'opacity'], 0.4],
+          },
+        });
+        map!.addLayer({
+          id: 'rp-events-core',
+          type: 'line',
+          source: 'rp-events-src',
+          layout: { 'line-cap': 'round' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': 3.2,
+            'line-dasharray': [2.5, 1.5],
+            'line-opacity': ['get', 'opacity'],
+          },
+        });
+
+        map!.addSource('rp-event-tips-src', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map!.addLayer({
+          id: 'rp-event-tips-dot',
+          type: 'circle',
+          source: 'rp-event-tips-src',
+          paint: {
+            'circle-radius': 6,
+            'circle-color': ['get', 'color'],
+            'circle-stroke-color': '#ffffff',
+            'circle-stroke-width': 2,
+            'circle-opacity': ['get', 'opacity'],
+          },
+        });
+
+        // Topographic landmark pins (subtle cartographic typography layered beneath tactical unit markers)
+        scenario.landmarks.forEach((lm) => {
+          const el = document.createElement('div');
+          el.className = `rp-landmark rp-landmark--${lm.kind}`;
+          el.innerHTML = `<span class="rp-landmark__pin"></span><span class="rp-landmark__text"><strong>${lm.name}</strong>${lm.elevation ? `<em>${lm.elevation}</em>` : ''}</span>`;
+          const m = new maplibregl.Marker({
+            element: el,
+            anchor: 'center',
+            offset: lm.labelOffset || [0, 12],
+          })
+            .setLngLat(lm.coords)
+            .addTo(map!);
+          landmarkMarkers.push(m);
+        });
+
+        // Floating dynamic unit markers (compact mapTag + directional offset for zero overlap)
+        scenario.units.forEach((u) => {
+          const el = document.createElement('div');
+          el.className = `rp-unit-marker rp-unit-marker--${u.side}`;
+          el.style.setProperty('--u-color', u.color);
+          el.innerHTML = `<span class="rp-um__head"><i class="rp-um__dot"></i><span class="rp-um__tag">${u.mapTag || u.shortTag}</span></span><span class="rp-um__state" data-um-state></span>`;
+          const marker = new maplibregl.Marker({
+            element: el,
+            anchor: 'center',
+            offset: u.markerOffset || [0, 0],
+          })
+            .setLngLat(u.keyframes[0].coords)
+            .addTo(map!);
+          unitMarkers.set(u.id, { marker, el });
+        });
+
+        syncBasemapPaint();
+        renderFrame(currentT);
+      });
+    } catch {
+      // ignore if WebGL unavailable
+    }
+
+    // Event bindings
+    playBtn?.addEventListener('click', () => setPlaying(!isPlaying));
+    restartBtn?.addEventListener('click', () => {
+      setPlaying(false);
+      renderFrame(0);
+      syncInspectorUi(true);
+    });
+
+    scrubber?.addEventListener('input', () => {
+      if (isPlaying) setPlaying(false);
+      renderFrame(Number(scrubber.value) / 1000);
+    });
+
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        speed = Number(btn.dataset.rpSpeed || 1);
+        speedBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    phaseBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.rpPhaseIdx || 0);
+        const ph = scenario.phases[idx];
+        if (!ph) return;
+        const targetT = idx === scenario.phases.length - 1 ? 0.96 : ph.tStart + (ph.tEnd - ph.tStart) * 0.25;
+        renderFrame(targetT);
+        syncInspectorUi(true);
+      });
+    });
+
+    perspBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        perspective = (btn.dataset.rpPerspective as SourcePerspective) || 'all';
+        perspBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderFrame(currentT);
+      });
+    });
+
+    camToggleBtn?.addEventListener('click', () => {
+      cinematicCam = !cinematicCam;
+      syncCamToggleUi();
+      if (cinematicCam) flyToPhaseCamera(activePhaseIdx, 1000);
+    });
+
+    blindToggleBtn?.addEventListener('click', () => {
+      showBlindSpots = !showBlindSpots;
+      blindToggleBtn.classList.toggle('is-active', showBlindSpots);
+      blindToggleBtn.setAttribute('aria-pressed', String(showBlindSpots));
+      renderFrame(currentT);
+    });
+
+    basemapToggleBtn?.addEventListener('click', () => {
+      isSatellite = !isSatellite;
+      basemapToggleBtn.classList.toggle('is-active', isSatellite);
+      basemapToggleBtn.setAttribute('aria-pressed', String(isSatellite));
+      if (basemapLabelEl) {
+        basemapLabelEl.textContent = isSatellite ? ui.basemapSat : ui.basemapDark;
+      }
+      syncBasemapPaint();
+    });
+
+    exportBtn?.addEventListener('click', () => {
+      const exportPayload = {
+        format: 'capraz-kaynak-3d-battle-keyframes/v1',
+        crs: 'EPSG:4326',
+        compatibleTargets: ['Blender (BlenderGIS)', 'Unreal Engine 5 (Cesium for Unreal)', 'MapLibre GL 3D'],
+        exportedAt: new Date().toISOString(),
+        scenario: {
+          id: scenario.id,
+          title: scenario.title,
+          dateLabel: scenario.dateLabel,
+          terrainLabel: scenario.terrainLabel,
+          terrainExaggeration: scenario.terrainExaggeration,
+          landmarks: scenario.landmarks,
+          terrainZones: scenario.terrainZones,
+          phases: scenario.phases.map((p) => ({
+            id: p.id,
+            timeLabel: p.timeLabel,
+            tStart: p.tStart,
+            tEnd: p.tEnd,
+            camera: p.camera,
+          })),
+          units: scenario.units,
+          tacticalEvents: scenario.tacticalEvents,
+        },
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = scenario.exportFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    replayCleanup = () => {
+      setPlaying(false);
+      resizeObserver?.disconnect();
+      unitMarkers.forEach(({ marker }) => marker.remove());
+      unitMarkers.clear();
+      landmarkMarkers.forEach((m) => m.remove());
+      landmarkMarkers.length = 0;
+      if (map) {
+        map.remove();
+        map = null;
+      }
+    };
+  }
+
+  onPageReady(initBattleReplay);
+  document.addEventListener('astro:before-swap', () => {
+    if (replayCleanup) {
+      replayCleanup();
+      replayCleanup = null;
+    }
+  });
+</script>
+
+<style>
+  .replay-section {
+    background: radial-gradient(circle at 18% 12%, rgba(44, 197, 179, 0.08), transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(217, 155, 78, 0.08), transparent 45%);
+  }
+
+  .replay-workbench {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-gold);
+    background: linear-gradient(180deg, rgba(16, 20, 30, 0.96), rgba(10, 13, 20, 0.98));
+    box-shadow: var(--shadow-deep);
+    overflow: hidden;
+  }
+
+  .replay-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(8, 11, 18, 0.78);
+  }
+
+  .replay-perspectives {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .rp-persp-btn {
+    padding: 0.46rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .rp-persp-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .rp-persp-btn.is-active {
+    background: rgba(44, 197, 179, 0.16);
+    border-color: rgba(44, 197, 179, 0.58);
+    color: #99f6e4;
+  }
+
+  .rp-persp-btn--east.is-active {
+    background: rgba(217, 155, 78, 0.18);
+    border-color: rgba(217, 155, 78, 0.62);
+    color: #fde68a;
+  }
+
+  .rp-persp-btn--west.is-active {
+    background: rgba(217, 72, 95, 0.18);
+    border-color: rgba(217, 72, 95, 0.62);
+    color: #fecdd3;
+  }
+
+  .replay-stage-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .rp-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .rp-chip-btn.is-active {
+    color: var(--text-primary);
+    border-color: rgba(217, 155, 78, 0.42);
+    background: rgba(217, 155, 78, 0.1);
+  }
+
+  .rp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .rp-dot--gold {
+    background: #d99b4e;
+  }
+  .rp-dot--amber {
+    background: #f59e0b;
+  }
+  .rp-dot--teal {
+    background: #2cc5b3;
+  }
+
+  .replay-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.9fr);
+    min-height: 620px;
+  }
+
+  .replay-stage-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .replay-canvas-shell {
+    position: relative;
+    flex: 1;
+    min-height: 460px;
+    background: #080a0f;
+    overflow: hidden;
+  }
+
+  .replay-map-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+  }
+
+  .replay-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(8, 10, 16, 0.36) 0%, transparent 15%, transparent 84%, rgba(8, 10, 16, 0.48) 100%);
+  }
+
+  .rp-hud-top {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .rp-clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.82rem;
+    border-radius: 999px;
+    background: rgba(10, 13, 20, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-gold);
+    font-size: 0.76rem;
+  }
+
+  .rp-clock-pill__phase {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-gold);
+  }
+
+  .rp-clock-pill__time {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .rp-terrain-pill {
+    padding: 0.36rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(10, 13, 20, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+  }
+
+  .rp-legend {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 3.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(9, 12, 19, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.69rem;
+    color: var(--text-secondary);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .rp-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .rp-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+  }
+
+  .rp-deck {
+    padding: 0.9rem 1.05rem 1.05rem;
+    background: rgba(11, 14, 22, 0.96);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rp-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .rp-transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .rp-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.52rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 155, 78, 0.7);
+    background: linear-gradient(135deg, #e0a354, #c57e2c);
+    color: #090a0e;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217, 155, 78, 0.28);
+    transition: all 0.2s ease;
+  }
+
+  .rp-play-btn.is-playing {
+    background: linear-gradient(135deg, #2cc5b3, #149688);
+    border-color: rgba(44, 197, 179, 0.75);
+    color: #061314;
+  }
+
+  .rp-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .rp-icon-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .rp-speed-group {
+    display: inline-flex;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .rp-speed-btn {
+    padding: 0.34rem 0.58rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .rp-speed-btn.is-active {
+    background: rgba(217, 155, 78, 0.18);
+    color: var(--accent-gold);
+  }
+
+  .rp-controls-hint {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+  }
+
+  .rp-scrubber-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .rp-scrubber {
+    width: 100%;
+    accent-color: #d99b4e;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .rp-phases-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .rp-phase-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text-secondary);
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .rp-phase-btn:hover {
+    border-color: rgba(217, 155, 78, 0.45);
+  }
+
+  .rp-phase-btn.is-active {
+    border-color: var(--accent-gold);
+    background: rgba(217, 155, 78, 0.13);
+    color: var(--text-primary);
+  }
+
+  .rp-phase-btn__num {
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-gold);
+  }
+
+  .rp-phase-btn__title {
+    font-size: 0.73rem;
+    line-height: 1.25;
+  }
+
+  .rp-phase-btn__time {
+    font-size: 0.64rem;
+    color: var(--text-muted);
+  }
+
+  .replay-inspector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.05rem;
+    background: rgba(13, 17, 26, 0.96);
+    min-width: 0;
+  }
+
+  .rp-note-card {
+    padding: 1rem 1.05rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .rp-note-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .rp-note-card__date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .rp-note-card__title {
+    font-size: 1.12rem;
+    line-height: 1.32;
+    margin: 0 0 0.4rem;
+  }
+
+  .rp-note-card__cite {
+    font-size: 0.72rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  .rp-note-card__body {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.64;
+    color: var(--text-secondary);
+  }
+
+  .rp-units-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+
+  .rp-units-panel__head {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    color: var(--text-muted);
+  }
+
+  .rp-units-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .rp-unit-row {
+    padding: 0.48rem 0.62rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.2s ease;
+  }
+
+  .rp-unit-row.is-focused {
+    border-color: rgba(217, 155, 78, 0.45);
+    background: rgba(217, 155, 78, 0.07);
+  }
+
+  .rp-unit-row__top {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.74rem;
+  }
+
+  .rp-unit-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .rp-unit-row__name {
+    color: var(--text-primary);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rp-unit-row__state {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--accent-gold);
+    white-space: nowrap;
+  }
+
+  .rp-unit-row__meta {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    margin: 0.14rem 0 0.28rem;
+  }
+
+  .rp-unit-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .rp-unit-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.12s linear;
+  }
+
+  .rp-export-bar {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rp-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.52rem 0.85rem;
+    border-radius: 9px;
+    border: 1px solid rgba(44, 197, 179, 0.38);
+    background: rgba(44, 197, 179, 0.08);
+    color: #99f6e4;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .rp-export-btn:hover {
+    background: rgba(44, 197, 179, 0.18);
+    border-color: rgba(44, 197, 179, 0.68);
+  }
+
+  .rp-export-bar small {
+    font-size: 0.68rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  /* MapLibre Dynamic Unit & Landmark Markers */
+  :global(.rp-unit-marker) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 2.5px 6.5px;
+    border-radius: 6px;
+    background: rgba(9, 12, 19, 0.88);
+    border: 1.5px solid var(--u-color, #d99b4e);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.58);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    z-index: 3;
+  }
+
+  :global(.rp-unit-marker.is-focused) {
+    z-index: 5;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.28), 0 6px 16px rgba(0, 0, 0, 0.72);
+  }
+
+  :global(.rp-unit-marker.is-dimmed) {
+    opacity: 0.32;
+    z-index: 2;
+  }
+
+  :global(.rp-unit-marker.is-routed) {
+    opacity: 0.36;
+    z-index: 2;
+  }
+
+  :global(.rp-unit-marker.is-hidden-state) {
+    border-style: dashed;
+    opacity: 0.78;
+  }
+
+  :global(.rp-unit-marker.is-encircled) {
+    z-index: 6;
+    border-color: #fb7185;
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.7);
+  }
+
+  :global(.rp-um__head) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  :global(.rp-um__dot) {
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--u-color, #d99b4e);
+    flex-shrink: 0;
+  }
+
+  :global(.rp-um__tag) {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.15;
+  }
+
+  :global(.rp-um__state) {
+    font-size: 0.5rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--u-color, #fde68a);
+    line-height: 1.1;
+  }
+
+  :global(.rp-landmark) {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  :global(.rp-landmark__pin) {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fde68a;
+    border: 1.5px solid rgba(9, 12, 19, 0.9);
+    box-shadow: 0 0 6px rgba(217, 155, 78, 0.75);
+    flex-shrink: 0;
+  }
+
+  :global(.rp-landmark__text) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(6, 9, 14, 0.56);
+    font-size: 0.56rem;
+    color: rgba(241, 245, 249, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+  }
+
+  :global(.rp-landmark__text em) {
+    font-style: normal;
+    color: #e6b267;
+    font-weight: 700;
+  }
+
+  @media (max-width: 1080px) {
+    .replay-grid {
+      grid-template-columns: 1fr;
+    }
+    .replay-stage-col {
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .replay-canvas-shell,
+    .replay-map-canvas {
+      min-height: 390px;
+    }
+    .rp-phases-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 580px) {
+    .replay-topbar {
+      padding: 0.75rem;
+    }
+    .rp-persp-btn {
+      font-size: 0.7rem;
+      padding: 0.38rem 0.65rem;
+    }
+    .rp-chip-btn {
+      font-size: 0.68rem;
+      padding: 0.34rem 0.56rem;
+    }
+    .replay-canvas-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .replay-map-canvas {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 320px;
+      height: 320px;
+      overflow: hidden;
+    }
+    .replay-vignette {
+      height: 320px;
+      bottom: auto;
+    }
+    .rp-legend {
+      position: static;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      min-width: 0;
+      border-radius: 0;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(9, 12, 19, 0.96);
+      font-size: 0.64rem;
+      gap: 0.28rem 0.7rem;
+      padding: 0.45rem 0.7rem;
+    }
+    .rp-terrain-pill,
+    .rp-controls-hint {
+      display: none;
+    }
+    .rp-phases-bar {
+      grid-template-columns: 1fr;
+    }
+    :global(.rp-landmark__text) {
+      font-size: 0.55rem;
+    }
+    :global(.rp-um__tag) {
+      font-size: 0.58rem;
+    }
+  }
+</style>
