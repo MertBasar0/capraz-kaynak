@@ -49,6 +49,7 @@ export const hittinCompassScenes = [
   { id: 'sahne-harita', shortLabel: '01 · Su, Ateş & Kudüs' },
   { id: 'sahne-propaganda', shortLabel: '02 · Efsane & Kritiği' },
   { id: 'sahne-ordu', shortLabel: '03 · Selahaddin & Ordu' },
+  { id: 'sahne-canlandirma', shortLabel: '03B · 3B Savaş Canlandırması' },
   { id: 'sahne-kopru-kapisi', shortLabel: '04 · Hıttîn & Kudüs' },
   { id: 'sahne-ihanet', shortLabel: '05 · Altı Aktörün Sonu' },
   { id: 'sahne-bilanco', shortLabel: '06 · III. Haçlı & Terazi' },

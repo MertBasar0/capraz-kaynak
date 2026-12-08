@@ -73,7 +73,7 @@ export interface TacticalEvent {
 export interface TerrainZone {
   id: string;
   label: string;
-  kind: 'blind-spot' | 'encirclement-basin' | 'fortified-camp';
+  kind: 'blind-spot' | 'encirclement-basin' | 'fortified-camp' | 'fire-smoke' | 'barricade' | 'water-zone';
   color: string;
   outlineColor: string;
   /** Optional active timeline window */
@@ -146,6 +146,10 @@ export interface BattleReplayScenario {
     thirdColor?: string;
     ambushLabel: string;
     blindSpotLabel: string;
+    /** Optional custom color for the toggleable terrain overlay swatch (defaults to amber) */
+    blindSpotColor?: string;
+    /** Optional shorter label for the top toolbar terrain-overlay toggle button */
+    terrainToggleLabel?: string;
   };
   initialCamera: {
     center: [number, number];

@@ -191,6 +191,20 @@ export function buildEnSearchIndex(): SearchEntry[] {
     targetId: 'sahne-ordu',
   });
 
+  entries.push({
+    id: 'en-d05-battle-replay-3d',
+    dossierBadge: 'DOSSIER 05',
+    dossierTitle: '1121 Didgori & 1122 Tbilisi',
+    category: 'Scene 03B · Interactive 3D Tactical Replay',
+    title: '12 August 1121 Didgori 3D Battle Replay — Timber Barricade, 200 Kipchak Ruse & Ridge Pincer',
+    snippet:
+      'Five-phase interactive 3D terrain simulation over Mount Didgori (1,647 m) and Nichbisi Gorge: overnight ascent, timber barricade, 200 Kipchak musta’minun ruse, Prince Demetre’s northern ambush, and the three-hour rout toward Manglisi.',
+    keywords:
+      '3D battle replay tactical simulation Mount Didgori Trialeti Nichbisi Gorge Manglisi timber barricade 200 Kipchaks mustaminun ruse King David IV Prince Demetre monani Frankish knights Ilghazi Dubays Ganja Dvin three hours Blender Unreal Engine WGS84',
+    href: `${didgoriHref}#sahne-canlandirma`,
+    targetId: 'sahne-canlandirma',
+  });
+
   // 6. Scene 04: Side-by-Side Primary Chronicles
   didgoriChronicleStagesEn.forEach((st, idx) => {
     const targetDomId = idx === 0 ? 'chronicle-stage' : st.id;

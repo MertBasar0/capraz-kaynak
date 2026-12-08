@@ -520,6 +520,20 @@ export function buildSearchIndex(): SearchEntry[] {
   });
 
   entries.push({
+    id: 'd02-battle-replay-3d',
+    dossierBadge: 'DOSYA 02',
+    dossierTitle: '1187 Hıttîn & Kudüs',
+    category: 'Sahne 03B · Etkileşimli 3B Taktik Canlandırma',
+    title: '3–4 Temmuz 1187 Hıttîn 3B Savaş Canlandırması — Susuzluk, Çalı Yangını & Kırmızı Çadır',
+    snippet:
+      'Aşağı Celile Platosu (+326 m Kurûn Hıttîn ↔ -210 m Taberiye Gölü) gerçek 3B arazi kabartması üzerinde beş fazda akan simülasyon: Saffûriye çıkışı, Meskene susuz gecesi, çalı yangını, Takıyyüddin’in açılan safları ve kırmızı çadırın devrilişi.',
+    keywords:
+      '3B savaş canlandırması simülasyon taktik harita Hıttîn Boynuzları Kurûn Hıttîn Saffûriye Ayn Turan Birket Meskene Kefr Sebt Taberiye Gölü çalı yangını duman susuzluk Takıyyüddin Ömer ferrece lehüm Muzafferüddin Gökböri Selahaddin Eyyûbî Kral Guy III. Raymond Balian kırmızı çadır Gerçek Haç Blender Unreal Engine',
+    href: `${hittinHref}#sahne-canlandirma`,
+    targetId: 'sahne-canlandirma',
+  });
+
+  entries.push({
     id: 'd03-battle-replay-3d',
     dossierBadge: 'DOSYA 03',
     dossierTitle: '1071 Malazgirt',
@@ -613,6 +627,20 @@ export function buildSearchIndex(): SearchEntry[] {
     philology: didgoriPhilologySpotlight,
     primarySources: didgoriPrimarySources,
     modernRefsText: stripHtml(didgoriModernRefsHtml),
+  });
+
+  entries.push({
+    id: 'd05-battle-replay-3d',
+    dossierBadge: 'DOSYA 05',
+    dossierTitle: '1121 Didgori & 1122 Tiflis',
+    category: 'Sahne 03B · Etkileşimli 3B Taktik Canlandırma',
+    title: '12 Ağustos 1121 Didgori 3B Savaş Canlandırması — Ağaç Barikatı, 200 Kıpçak Aldatması & Üç Saatlik Kırılma',
+    snippet:
+      'Trialeti Sıradağları ve 1.647 m Didgori Dağı’nın gerçek 3B kabartması üzerinde beş fazda akan taktik simülasyon: Niçbisi çıkışı, devrilmiş ağaç barikatı, 200 Kıpçak atlısının eman aldatması, Prens Demetre’nin yamaç kıskacı ve Manglisi takibi.',
+    keywords:
+      '3B savaş canlandırması simülasyon taktik harita Didgori Dağı Niçbisi Boğazı Trialeti Manglisi ağaç barikatı 200 Kıpçak müste’minûn eman aldatması IV. David Prens Demetre monani Frank şövalyesi Necmeddin İlgazi Dübeys b. Sadaka Gence Duvin üç saat Blender Unreal Engine',
+    href: `${didgoriHref}#sahne-canlandirma`,
+    targetId: 'sahne-canlandirma',
   });
 
   // Metodoloji & Atatürk Köşesi

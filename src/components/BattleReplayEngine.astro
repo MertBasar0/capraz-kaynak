@@ -99,8 +99,8 @@ const ui = isEn
             <span data-rp-cam-label>{ui.camFollowOn}</span>
           </button>
           <button type="button" class="rp-chip-btn is-active" data-rp-toggle-blindspots aria-pressed="true">
-            <span class="rp-dot rp-dot--amber"></span>
-            <span>{ui.blindSpotBtn}</span>
+            <span class="rp-dot rp-dot--amber" style={scenario.sideLegend.blindSpotColor ? `background:${scenario.sideLegend.blindSpotColor}` : undefined}></span>
+            <span>{scenario.sideLegend.terrainToggleLabel || ui.blindSpotBtn}</span>
           </button>
           <button type="button" class="rp-chip-btn is-active" data-rp-toggle-basemap aria-pressed="true">
             <span class="rp-dot rp-dot--teal"></span>
@@ -135,7 +135,10 @@ const ui = isEn
                   {scenario.sideLegend.thirdLabel}
                 </span>
               )}
-              <span><i style="background:rgba(217,155,78,0.85)" /> {scenario.sideLegend.blindSpotLabel}</span>
+              <span>
+                <i style={`background:${scenario.sideLegend.blindSpotColor || 'rgba(217,155,78,0.85)'}`} />{' '}
+                {scenario.sideLegend.blindSpotLabel}
+              </span>
             </div>
           </div>
 
@@ -645,10 +648,11 @@ const ui = isEn
         });
       });
 
-      // Active terrain zones (blind spots & encirclement basin)
+      // Active terrain zones (blind spots, brushfire smoke, gorge barricades & encirclement basin)
       const zoneFeatures: any[] = [];
       scenario.terrainZones.forEach((z) => {
-        if (z.kind === 'blind-spot' && !showBlindSpots) return;
+        const isToggleableOverlay = z.kind === 'blind-spot' || z.kind === 'fire-smoke' || z.kind === 'barricade';
+        if (isToggleableOverlay && !showBlindSpots) return;
         const activeStart = z.tStart ?? 0;
         const activeEnd = z.tEnd ?? 1;
         if (currentT < activeStart || currentT > activeEnd) return;

@@ -14,6 +14,7 @@ export const didgoriCompassScenesEn = [
   { id: 'sahne-harita', shortLabel: '01 · Kutaisi to Didgori & Tbilisi' },
   { id: 'sahne-propaganda', shortLabel: '02 · Myth & Source Criticism' },
   { id: 'sahne-ordu', shortLabel: '03 · David IV & the Kipchak Gambit' },
+  { id: 'sahne-canlandirma', shortLabel: '03B · 3D Battle Replay' },
   { id: 'sahne-kopru-kapisi', shortLabel: '04 · Didgori (1121) & Tbilisi (1122)' },
   { id: 'sahne-ihanet', shortLabel: '05 · Fates of Six Key Actors' },
   { id: 'sahne-bilanco', shortLabel: '06 · Golden Age, Dating & Balance' },

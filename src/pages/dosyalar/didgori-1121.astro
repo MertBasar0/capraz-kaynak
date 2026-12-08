@@ -5,6 +5,7 @@ import CinematicPrologue from '../../components/CinematicPrologue.astro';
 import ScrollyMapEngine from '../../components/ScrollyMapEngine.astro';
 import PropagandaLens from '../../components/PropagandaLens.astro';
 import ArmyAndKerbogha from '../../components/ArmyAndKerbogha.astro';
+import BattleReplayEngine from '../../components/BattleReplayEngine.astro';
 import SplitBattleAndFates from '../../components/SplitBattleAndFates.astro';
 import TwoCenturyBalance from '../../components/TwoCenturyBalance.astro';
 import {
@@ -29,6 +30,7 @@ import {
   didgoriPrimarySources,
   didgoriModernRefsHtml,
 } from '../../data/didgori1121';
+import { didgori1121ReplayTr } from '../../data/battleReplays/didgori1121';
 import { withBase } from '../../utils/paths';
 
 const didgoriTrStructuredData = {
@@ -123,6 +125,8 @@ const didgoriTrStructuredData = {
       segments: didgoriArmySegments,
     }}
   />
+
+  <BattleReplayEngine scenario={didgori1121ReplayTr} lang="tr" />
 
   <SplitBattleAndFates
     battleHeader={{

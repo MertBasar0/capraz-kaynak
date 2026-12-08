@@ -14,6 +14,7 @@ export const didgoriCompassScenes = [
   { id: 'sahne-harita', shortLabel: '01 · Kutaisi’den Didgori & Tiflis’e' },
   { id: 'sahne-propaganda', shortLabel: '02 · Efsane & Kaynak Kritiği' },
   { id: 'sahne-ordu', shortLabel: '03 · IV. David & Kıpçak Hamlesi' },
+  { id: 'sahne-canlandirma', shortLabel: '03B · 3B Savaş Canlandırması' },
   { id: 'sahne-kopru-kapisi', shortLabel: '04 · Didgori (1121) & Tiflis (1122)' },
   { id: 'sahne-ihanet', shortLabel: '05 · Altı Aktörün Sonu' },
   { id: 'sahne-bilanco', shortLabel: '06 · Altın Çağ, Takvim & Terazi' },
