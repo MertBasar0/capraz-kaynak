@@ -50,9 +50,9 @@ export const visionStats: VisionStat[] = [
     detail: '1.000+ metal savaş objesi (ok/mızrak ucu, balista temreni, topukkıran, kılıç, üzengi) ve ~1.000 sikke/mühür',
   },
   {
-    value: '51 Mezar',
-    label: 'C14 Tarihli Çatışma Arkeolojisi Bulgusu',
-    detail: 'Afşin Mahallesi’nde TÜBİTAK MAM C14 analizleriyle 11.–12. yüzyıla tarihlenen kılıç/balta travmalı şehitlik gömüleri',
+    value: '30 C-14 / M-80',
+    label: 'Afşin Çatışma Arkeolojisi & Radyokarbon Serisi',
+    detail: '2022–2026 kazılarında M-80’e ulaşan gömülerde 30 bireyin 2σ kalibre C-14 sonuçları (MS 1020–1180 kümesi) ve %32 silah travması',
   },
   {
     value: '12+ Kurum',
@@ -95,7 +95,7 @@ export const mediaShowcaseItems: MediaShowcaseItem[] = [
     summary:
       'Çok irtifalı İHA uçuşlarından üretilen sayısal yüzey modelinden modern yerleşim ve bitki örtüsünün dijital olarak soyulmasıyla 26 Ağustos 1071 günü arazi kesitinin ve görüş koridorlarının yeniden inşası.',
     techSpec: 'RTK/PPK GNSS · CORS · CBS Görüş Açısı (Viewshed) Katmanı',
-    previewImg: withBase('/images/arsiv/malazgirt-1071/prologue-van-sipan-lynch.jpg'),
+    previewImg: withBase('/images/arsiv/malazgirt-1071/archaeology-ortofoto-cevik2026.jpg'),
   },
   {
     id: 'media-uav-magnetometry',
@@ -107,7 +107,7 @@ export const mediaShowcaseItems: MediaShowcaseItem[] = [
     summary:
       'Türkiye savaş alanı arkeolojisinde ilk kez uygulanan İHA entegreli manyetik gradiyometre (BULUCU) uçuşları, Afşin ERT özdirenç profilleri ve İç Kale GPR yeraltı radar kesitlerinin etkileşimli sunumu.',
     techSpec: 'İHA Manyetometri · 2B ERT İnversiyon · Jeoradar (GPR)',
-    previewImg: withBase('/images/arsiv/malazgirt-1071/step1e-sipan-patnotz-lynch.jpg'),
+    previewImg: withBase('/images/arsiv/malazgirt-1071/archaeology-karelaj-cevik2026.jpg'),
   },
   {
     id: 'media-diogenes-seals-ballista',
@@ -119,7 +119,7 @@ export const mediaShowcaseItems: MediaShowcaseItem[] = [
     summary:
       'İmparator IV. Romanos Diogenes’e ait kurşun/baskı mühürler ve altın-bronz sikkeler, Temmuz 2026’da Taşbaşı’nda bulunan 11. yüzyıl Bizans kuşatma balista ok uçları, ~380 ok temreni, topukkıranlar ve Selçuklu gümüş sikkeleri için yüksek çözünürlüklü dijital katalog.',
     techSpec: 'XRF Element Analizi · Metrik Tipoloji · 3B Obje İnceleme',
-    previewImg: withBase('/images/arsiv/malazgirt-1071/battle-manzikert-bnf226.jpg'),
+    previewImg: withBase('/images/arsiv/malazgirt-1071/archaeology-romanos-muhur-cevik2026.jpg'),
   },
   {
     id: 'media-afsin-bioarchaeology',
@@ -159,7 +159,7 @@ export const fieldSectorPresets: FieldSectorPreset[] = [
     publicSummary:
       'Halka açık görünüm: Malazgirt Kalesi (1.548 m) ve Murat–Badişan vadilerinden Süphan Dağı (Kırkşehit Tepe, 4.058 m) kuzeybatı eteklerine yükselen 153 km²’lik kırıklı bazalt plato havzası (hassas buluntu koordinatları gizlidir).',
     internalSummary:
-      'Ekip içi CBS katmanı (temsili): RTK/CORS referanslı makro kareleme (grid) parselleri, Çırçır–Şekergün–Gezo Tepe görüş engeli (kör alan) analizi ve Seyran Tepe (1.829 m) – Ziyaret Tepe (1.798 m) gözetleme vektörleri.',
+      'Ekip içi CBS katmanı (temsili): RTK/CORS referanslı makro kareleme (grid) parselleri, Sabun Tepe (1.645 m)–Gezo–Çivi görüş engeli analizi ve Seyrantepe (1.828 m) – Ziyaret Tepe (1.790 m) – Çamur Tepe (1.854 m) gözetleme vektörleri.',
   },
   {
     id: 'citadel-tasbasi',
@@ -183,7 +183,7 @@ export const fieldSectorPresets: FieldSectorPreset[] = [
     pitch: 58,
     bearing: 118,
     publicSummary:
-      'Malazgirt’in 7–9 km güneydoğusunda (1.650–1.680 m, eski adı Kıfrî), Kıfrî/Çivi Deresi su kaynağını tutan ileri otağ ve 51 İslami mezarın (%32 erişkin kılıç/balta ve savunma kırığı travması; TÜBİTAK MAM C14: 11.–12. yy.) kazıldığı sektör.',
+      'Malazgirt’in 7–9 km güneydoğusunda (1.650–1.680 m, eski adı Kufrî), Kufrî/Çivi Deresi su kaynağını tutan ileri eşik ve 2022–2026 arasında M-80’e ulaşan mezar kazıları (30 kalibre C-14 analizi: ağırlıklı MS 1020–1180; bilig 2026: %32 silah travması).',
     internalSummary:
       'Ekip içi CBS katmanı (temsili): Afşin 2B ERT elektrik özdirenç tomografi hatları, kaliş anakaya mezar açmaları, Rızda Tepe (1.700 m) geçit kilidi ve Aytaç–Çivi Düzü merkez hilâl kuşağı.',
   },
@@ -196,7 +196,7 @@ export const fieldSectorPresets: FieldSectorPreset[] = [
     pitch: 60,
     bearing: 136,
     publicSummary:
-      'Gezo Düzü ilerleme koridoru, 26 Ağustos Cuma namazı hafızasını taşıyan Gülkoru (eski Harabereş) Büyükdua düzlüğü —Romanos Diogenes’in akşamüstü sancağını çevirip kuşatılarak esir düştüğü çember— ve Alp Arslan’ın 1.829 m’lik Seyran Tepe komuta sırtı.',
+      'Çivi–Gezo Düzü ilerleme koridoru, 26 Ağustos Cuma namazı hafızasını taşıyan Gülkoru (eski Harabereş) Büyükdua düzlüğü —Romanos Diogenes’in akşamüstü sancağını çevirip kuşatılarak esir düştüğü çember— ve Alp Arslan’ın 1.828 m’lik Seyrantepe komuta sırtı.',
     internalSummary:
       'Ekip içi CBS katmanı (temsili): Gülkoru Düzlüğü BULUCU İHA manyetik gradiyometre şeritleri, Gezo–Sabuntepe metal yoğunluk poligonu ve Seyran Tepe’den Gülkoru çemberine panoramik görüş konisi.',
   },
@@ -209,7 +209,7 @@ export const fieldSectorPresets: FieldSectorPreset[] = [
     pitch: 62,
     bearing: 245,
     publicSummary:
-      'Malazgirt’in 14 km doğusundaki 1.798 m’lik Ziyaret Tepe (Grebido) volkanik konisi (24 Ağustos’ta Nikephoros Basilakes’in pusuya düşürüldüğü doğu gözetleme üssü), Doğansu (Sultanmut) Selçuklu ana ordugâhı ve Badişan Çayı gizli kuşatma koridoru.',
+      'Malazgirt’in doğusundaki 1.790 m’lik Ziyaret Tepe (Örenşar) gözcü konisi, Günbeli Köyü altın sikke sektörü, Bağdişan Çayı gizli kuşatma koridoru ve güneydeki Selekutlu (Kurtulmuşoğlu)–Sarıdavut Selçuklu ana ordugâh hattı.',
     internalSummary:
       'Ekip içi CBS katmanı (temsili): Ziyaret Tepe ERT jeofizik/anıt mezar alanı, Badişan Çayı menderesli sağ kanat gizlenme koridoru ve Günbeli Bizans mühür/sikke dağılım zonu.',
   },

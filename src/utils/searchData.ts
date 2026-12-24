@@ -151,6 +151,35 @@ export function buildSearchIndex(): SearchEntry[] {
     });
   }
 
+  // 2B. Özel Öne Çıkan Tarihsel Olay & Saha Arkeolojisi Kayıtları (1054 Malazgirt Kuşatması & 2020–2026 Saha Arkeolojisi)
+  entries.push({
+    id: 'malazgirt-1054-siege-tugrul',
+    dossierBadge: 'DOSYA 03',
+    dossierTitle: '1071 Malazgirt',
+    category: 'Sahne 01A · 1054 Ön Tarihçe',
+    title: '1054 Tuğrul Bey Malazgirt Kuşatması — Basileios Apokapes ve Bitlis Baban Mancınığı',
+    snippet:
+      '1071’den 17 yıl önce Sultan Tuğrul Bey’in Malazgirt Kalesi’ni 30 gün kuşatması, Basileios Apokapes’in siyah bazalt sur savunması ve Aristakes Lastivertsi ile İoannes Skylitzes’in çağdaş kayıtları.',
+    keywords:
+      '1054 Malazgirt Kuşatması Tuğrul Bey Basileios Apokapes Aristakes Lastivertsi İoannes Skylitzes baban mancınık Bitlis Frank gönüllü bazalt sur',
+    href: `${malazgirtHref}#step-1a-caucasus-ani`,
+    targetId: 'step-1a-caucasus-ani',
+  });
+
+  entries.push({
+    id: 'malazgirt-archaeology-2026',
+    dossierBadge: 'DOSYA 03',
+    dossierTitle: '1071 Malazgirt',
+    category: 'Sahne 05B · Savaş Alanı Arkeolojisi (2020–2026)',
+    title: 'Malazgirt Savaş Alanı Arkeolojisi Arşivi — Prof. Dr. Adnan Çevik (2020–2026)',
+    snippet:
+      'Kabartmalı ortofoto, karelaj haritası, Sahte Ricat ve Kurt Kapanı 2026 haritaları, 26 tip ok temreni, balista okları, Selçuklu süs zihgiri, IV. Romanos kurşun mühürleri ve altın/bronz sikkeleri, 2026 Çivi Düzü Gazneli Mesud sikkeleri ve 30 kalibre C-14 özeti.',
+    keywords:
+      'Adnan Çevik Malazgirt Savaş Alanı Arkeolojisi Kütahya 2026 kabartmalı ortofoto karelaj Sabun Tepe 1645 Ziyaret Tepe 1790 Seyrantepe 1828 Çamur Tepe 1854 Selekutlu Sarıdavut Çivi Düzü Gezo Düzü Günbeli altın sikke kurşun mühür balista ok temreni zihgir Gazneli Mesud C-14 Afşin Faruk Sümer Ali Sevim Genç Nikephoros Bryennios Taranges',
+    href: `${malazgirtHref}#sahne-arkeoloji`,
+    targetId: 'sahne-arkeoloji',
+  });
+
   // 2. Özel Öne Çıkan Tarihsel Savaş & Kavram Kayıtları (Örn. 1074 Partskhisi Muharebesi)
   entries.push({
     id: 'malazgirt-1074-partskhisi-battle',
@@ -538,11 +567,11 @@ export function buildSearchIndex(): SearchEntry[] {
     dossierBadge: 'DOSYA 03',
     dossierTitle: '1071 Malazgirt',
     category: 'Sahne 03B · Etkileşimli 3B Taktik Canlandırma',
-    title: '26 Ağustos 1071 Malazgirt 3B Savaş Canlandırması — Süphan Platosu, Sahte Ricat & Hilâl Kapanı',
+    title: '26 Ağustos 1071 Malazgirt 3B Savaş Canlandırması — Süphan Platosu, Sahte Ricat & Kurt Kapanı',
     snippet:
-      'Süphan Volkanik Platosu’nun gerçek 3B kabartması üzerinde beş fazda akan etkileşimli taktik simülasyon: Kızköprü, Çırçır–Gezo bazalt kör alanları, Afşin ve Ziyaret Tepe pusuları, Andronikos Dukas’ın çekilişi ve Gülkoru çemberi.',
+      'Süphan Volkanik Platosu’nun gerçek 3B kabartması üzerinde beş fazda akan etkileşimli taktik simülasyon: Kızköprü, Selekutlu–Sarıdavut Selçuklu ordugâhı, Sabun–Ziyaret–Seyrantepe–Çamur Tepe gözcü sırtları, Andronikos Dukas’ın çekilişi ve Gülkoru çemberi.',
     keywords:
-      '3B savaş canlandırması simülasyon taktik harita Süphan Platosu Gülkoru Seyran Tepe Ziyaret Tepe Afşin Kıfrî Gezo Düzü bazalt kör alan görüş gölgesi sahte ricat hilâl kapanı pusu kemîn Andronikos Dukas Romanos Diogenes Alp Arslan Attaleiates Sıbt İbnü’l-Cevzî Blender Unreal Engine',
+      '3B savaş canlandırması simülasyon taktik harita Süphan Platosu Gülkoru Seyrantepe 1828 Ziyaret Tepe 1790 Sabun Tepe 1645 Çamur Tepe 1854 Selekutlu Sarıdavut Afşin Kufrî Çivi Düzü Gezo Düzü bazalt kör alan görüş gölgesi sahte ricat kurt kapanı pusu kemîn Taranges Andronikos Dukas Romanos Diogenes Alp Arslan Attaleiates Genç Nikephoros Bryennios Adnan Çevik Blender Unreal Engine',
     href: `${malazgirtHref}#sahne-canlandirma`,
     targetId: 'sahne-canlandirma',
   });
