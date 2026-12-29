@@ -1,56 +1,122 @@
 ---
 import MalazgirtDemoLayout from '../../layouts/MalazgirtDemoLayout.astro';
+import { withBase } from '../../utils/paths';
 import {
   malazgirtProjectIdentity,
   prototypeThemes,
   projectInstitutions,
+  projectLogos,
+  ministryComplianceNotice,
 } from '../../data/malazgirtPrototypes';
+
+const filmVideoSrc = withBase('/videos/malazgirt-web-sunum.mp4');
+const filmPosterSrc = withBase('/videos/malazgirt-web-sunum-poster.jpg');
+const filmSrtSrc = withBase('/videos/malazgirt-web-sunum-tr.srt');
 ---
 
 <MalazgirtDemoLayout
-  title="malazgirtprojesi.com — 4 Farklı Tasarım Taslağı Karşılaştırma Vitrini"
+  title="malazgirtprojesi.com — 8 Özgün Tasarım Taslağı Seçim Vitrini"
   activePage="index"
   bodyClass="hub-body"
 >
   <header class="hub-hero">
     <div class="hub-container">
-      <div class="hub-kicker">MALAZGİRT SAVAŞ ALANI ARKEOLOJİSİ PROJESİ · WEB SİTESİ SEÇİM VİTRİNİ</div>
-      <h1>
-        <span>malazgirtprojesi.com</span> İçin Dört Farklı Tasarım Yaklaşımı
-      </h1>
+      <div class="hub-hero__top">
+        <img
+          src={projectLogos.badge}
+          alt={projectLogos.alt}
+          class="hub-logo-badge"
+          width="84"
+          height="84"
+        />
+        <div>
+          <div class="hub-kicker">MALAZGİRT SAVAŞ ALANI ARKEOLOJİSİ PROJESİ · WEB SİTESİ SEÇİM VİTRİNİ</div>
+          <h1>
+            <span>malazgirtprojesi.com</span> İçin 8 Özgün Tasarım Alternatifi
+          </h1>
+        </div>
+      </div>
+
       <p class="hub-lead">
-        Sayın Prof. Dr. Adnan Çevik ve proje ekibi için gerçek 2026 saha verileri, haritalar, buluntular ve yayın
-        kataloğuyla hazırlanmış <strong>4 ayrı tam işlevli taslak site</strong>. Dördü de abonelik maliyeti olmayan,
-        mobil uyumlu, hızlı ve teknik bilgisi olmayan ekip üyelerinin dahi birkaç saniyede haber/duyuru ekleyebileceği
-        şekilde kurgulanmıştır.
+        Sayın Prof. Dr. Adnan Çevik ve proje heyeti için gerçek 2020–2026 saha verileri, resmî proje logosu, genel
+        topografya haritaları ve 2021–2026 akademik yayın listesiyle hazırlanmış <strong>8 eksiksiz web sitesi taslağı</strong>.
+        Sekiz alternatifin tamamı aynı dokuz kurumsal bölümü ve aynı kolay Türkçe haber ekleme deneyimini taşır;
+        birbirlerinden yalnızca <strong>görsel kimlik, tipografi ve tasarım atmosferiyle</strong> ayrılır.
       </p>
 
       <div class="hub-promises">
         <div class="hub-promise">
-          <strong>Seç + Rötuşla İlerleyelim</strong>
-          <span>Aşağıdaki 4 taslaktan projenin ruhuna en yakın olanı seçebilir veya ikisinin güçlü yanlarını birleştirebilirsiniz.</span>
+          <strong>Bakanlık Hassasiyetine Tam Uyum</strong>
+          <span>
+            Kültür Varlıkları ve Müzeler Genel Müdürlüğü ilkeleri doğrultusunda yalnızca kamuoyuna açık saha, ekip,
+            konferans ve genel topografya görselleri kullanılmıştır.
+          </span>
         </div>
         <div class="hub-promise">
-          <strong>Kolay Türkçe Haber Girişi</strong>
-          <span>Her taslağın üst çubuğundaki <em>«+ Kolay Haber Ekleme Önizlemesi»</em> düğmesiyle yeni duyuru ekleme kolaylığını canlı deneyebilirsiniz.</span>
+          <strong>Tek Eksiksiz Altyapı · 8 Görsel Dil</strong>
+          <span>
+            Her taslak tek başına yayına alınabilecek tam kapsamlı kurumsal sitedir; dilediğiniz birini seçebilir veya
+            iki tasarımın güçlü yönlerini birleştirebiliriz.
+          </span>
         </div>
         <div class="hub-promise">
-          <strong>0 TL Abonelik · Kapanma Riski Yok</strong>
-          <span>Wix/WordPress şablon ve abonelik bağımlılığı olmadan, yalnızca alan adıyla ömür boyu kesintisiz çalışan hafif mimari.</span>
+          <strong>Kolay Türkçe Yönetim · 0 TL Abonelik</strong>
+          <span>
+            Her sayfanın üstündeki <em>«+ Haber Ekle (Önizle)»</em> düğmesiyle yeni duyuru ekleme kolaylığını canlı
+            deneyebilir; abonelik ve kapanma riski olmadan ömür boyu yayında kalabilirsiniz.
+          </span>
         </div>
+      </div>
+
+      <div class="hub-filter-bar" role="tablist" aria-label="Tasarım Çizgisi Filtresi">
+        <button type="button" class="hub-filter-btn is-active" data-style-filter="all">Tümü (8 Tasarım)</button>
+        <button type="button" class="hub-filter-btn" data-style-filter="aydinlik">Aydınlık &amp; Kurumsal (4)</button>
+        <button type="button" class="hub-filter-btn" data-style-filter="teknik">Teknik &amp; Topografya (2)</button>
+        <button type="button" class="hub-filter-btn" data-style-filter="konsept">Koyu &amp; Konsept (2)</button>
       </div>
     </div>
   </header>
 
   <main class="hub-main">
     <div class="hub-container">
+      <!-- 84 Saniyelik Hızlı Tanıtım Filmi -->
+      <section class="hub-film" aria-label="Tasarım Sunum Filmi">
+        <div class="hub-film__head">
+          <div>
+            <span class="hub-film__eyebrow">84 SANİYELİK HIZLI ÖZET · FULL HD SUNUM FİLMİ</span>
+            <h2>Sekiz Tasarım Alternatifini, 1071 Harita Katmanlarını ve Kolay Haber Girişini İzleyin</h2>
+            <p>
+              Tek tek sayfalara geçmeden önce tüm 8 tasarımın karakterini, 4 katmanlı 1071 topografya haritasını,
+              saniyeler içinde Türkçe haber ekleme akışını ve mobil uyumu bir buçuk dakikada görebilirsiniz.
+            </p>
+          </div>
+          <a href={filmVideoSrc} download="malazgirt-web-sunum.mp4" class="hub-film__dl">
+            Sunum Filmini İndir (MP4 · 15 MB) ↓
+          </a>
+        </div>
+
+        <div class="hub-film__frame">
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            poster={filmPosterSrc}
+          >
+            <source src={filmVideoSrc} type="video/mp4" />
+            <track kind="subtitles" srclang="tr" label="Türkçe" src={filmSrtSrc} />
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+        </div>
+      </section>
+
       <div class="hub-grid">
         {
           prototypeThemes.map((theme) => (
-            <article class="theme-card">
+            <article class="theme-card" data-style-group={theme.group}>
               <a href={theme.href} class="theme-card__media">
                 <img src={theme.previewImage} alt={theme.title} loading="lazy" />
-                <span class="theme-card__num">{theme.number}</span>
+                <span class="theme-card__num">TEMA {theme.number}</span>
+                <span class="theme-card__group">{theme.groupLabel}</span>
                 <span class="theme-card__tag">{theme.toneTag}</span>
               </a>
 
@@ -66,7 +132,7 @@ import {
                 <p class="theme-card__summary">{theme.summary}</p>
 
                 <div class="theme-card__best">
-                  <strong>Kime / Hangi Hedefe En Uygun?</strong>
+                  <strong>Hangi Hedefe En Uygun?</strong>
                   <p>{theme.bestFor}</p>
                 </div>
 
@@ -78,7 +144,7 @@ import {
 
                 <div class="theme-card__foot">
                   <a href={theme.href} class="theme-open-btn">
-                    {theme.number} Taslağını Tam Ekran İncele →
+                    Tema {theme.number} · {theme.shortName} Taslağını Tam Ekran İncele →
                   </a>
                 </div>
               </div>
@@ -89,13 +155,9 @@ import {
 
       <section class="hub-note-box">
         <div class="hub-note-box__left">
-          <span class="hub-note-box__label">BİR SONRAKİ ADIM</span>
-          <h3>Beğendiğiniz Taslağı Seçin, Birlikte İnce Ayarını Yapıp Yayına Alalım</h3>
-          <p>
-            Bu ön izlemedeki tüm görseller <strong>Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi</strong>’nden ve
-            gerçek yayın listenizden derlenmiştir. Seçilen tema üzerinde kurum logoları, İngilizce dil seçeneği, basın
-            kiti ve ekip fotoğrafları eklenerek <code>malazgirtprojesi.com</code> alan adına doğrudan bağlanabilir.
-          </p>
+          <span class="hub-note-box__label">{ministryComplianceNotice.title.toUpperCase()}</span>
+          <h3>Beğendiğiniz Tasarımı Seçin, Birlikte İnce Ayarını Yapıp Yayına Alalım</h3>
+          <p>{ministryComplianceNotice.body}</p>
         </div>
         <div class="hub-note-box__orgs">
           {projectInstitutions.map((org) => <span>{org}</span>)}
@@ -106,46 +168,75 @@ import {
 
   <footer class="hub-footer">
     <div class="hub-container hub-footer__inner">
-      <span>{malazgirtProjectIdentity.officialName} · Taslak Önizleme Paketi</span>
+      <span>{malazgirtProjectIdentity.officialName} · Tasarım Seçim Vitrini</span>
       <span>Hazırlayan: Mert Başar</span>
     </div>
   </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-style-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-style-group]');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.styleFilter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cards.forEach((c) => {
+          c.style.display = key === 'all' || c.dataset.styleGroup === key ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </MalazgirtDemoLayout>
 
 <style>
   :global(body.hub-body) {
-    background: #0f131b;
+    background: #0d1118;
     color: #eef1f5;
   }
 
   .hub-container {
-    max-width: 1220px;
+    max-width: 1260px;
     margin: 0 auto;
     padding: 0 1.35rem;
   }
 
   .hub-hero {
-    padding: 3.6rem 0 2.6rem;
+    padding: 3rem 0 2.2rem;
     background:
-      radial-gradient(ellipse at 20% 0%, rgba(44, 197, 179, 0.14), transparent 55%),
-      radial-gradient(ellipse at 85% 15%, rgba(212, 162, 89, 0.14), transparent 55%),
-      #0f131b;
+      radial-gradient(ellipse at 18% 0%, rgba(17, 63, 123, 0.34), transparent 56%),
+      radial-gradient(ellipse at 86% 12%, rgba(212, 162, 89, 0.14), transparent 50%),
+      #0d1118;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hub-hero__top {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .hub-logo-badge {
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
 
   .hub-kicker {
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #2cc5b3;
-    margin-bottom: 0.8rem;
+    color: #5eead4;
+    margin-bottom: 0.45rem;
   }
 
   .hub-hero h1 {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(2.15rem, 4.3vw, 3.4rem);
-    line-height: 1.1;
-    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    margin: 0;
     font-weight: 700;
   }
 
@@ -154,21 +245,22 @@ import {
   }
 
   .hub-lead {
-    max-width: 820px;
-    font-size: 1.02rem;
+    max-width: 900px;
+    font-size: 0.98rem;
     line-height: 1.72;
     color: #c2cad6;
-    margin: 0 0 2rem;
+    margin: 0 0 1.6rem;
   }
 
   .hub-promises {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
+    margin-bottom: 1.65rem;
   }
 
   .hub-promise {
-    padding: 1.05rem 1.2rem;
+    padding: 1rem 1.15rem;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -176,30 +268,136 @@ import {
 
   .hub-promise strong {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #f3d08b;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.32rem;
   }
 
   .hub-promise span {
     display: block;
-    font-size: 0.82rem;
-    line-height: 1.55;
+    font-size: 0.8rem;
+    line-height: 1.56;
     color: #b7c0ce;
   }
 
+  .hub-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hub-filter-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: #d6dde8;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .hub-filter-btn:hover {
+    border-color: rgba(212, 162, 89, 0.65);
+    color: #fff;
+  }
+
+  .hub-filter-btn.is-active {
+    background: #113f7b;
+    border-color: #60a5fa;
+    color: #fff;
+  }
+
   .hub-main {
-    padding: 2.8rem 0 3.6rem;
+    padding: 2.5rem 0 3.6rem;
+  }
+
+  .hub-film {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem 1.65rem 1.65rem;
+    border-radius: 18px;
+    background: linear-gradient(150deg, #131b28 0%, #0f1520 100%);
+    border: 1px solid rgba(212, 162, 89, 0.34);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .hub-film__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hub-film__eyebrow {
+    display: inline-block;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    color: #5eead4;
+    margin-bottom: 0.38rem;
+  }
+
+  .hub-film__head h2 {
+    margin: 0 0 0.4rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    line-height: 1.24;
+    color: #f6f2ea;
+  }
+
+  .hub-film__head p {
+    margin: 0;
+    max-width: 740px;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: #b7c2d2;
+  }
+
+  .hub-film__dl {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.58rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 162, 89, 0.55);
+    background: rgba(212, 162, 89, 0.12);
+    color: #f3d08b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+
+  .hub-film__dl:hover {
+    background: #d4a259;
+    color: #0b0e14;
+  }
+
+  .hub-film__frame {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #06080d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .hub-film__frame video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #06080d;
   }
 
   .hub-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.65rem;
+    gap: 1.5rem;
   }
 
   .theme-card {
-    background: #161c27;
+    background: #141a25;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     overflow: hidden;
@@ -210,7 +408,7 @@ import {
 
   .theme-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(212, 162, 89, 0.6);
+    border-color: rgba(212, 162, 89, 0.58);
   }
 
   .theme-card__media {
@@ -225,7 +423,7 @@ import {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center bottom;
+    object-position: center 30%;
     transition: transform 0.4s ease;
   }
 
@@ -235,32 +433,45 @@ import {
 
   .theme-card__num {
     position: absolute;
-    top: 0.85rem;
-    left: 0.85rem;
-    padding: 0.28rem 0.7rem;
+    top: 0.8rem;
+    left: 0.8rem;
+    padding: 0.24rem 0.65rem;
     border-radius: 999px;
     background: #d4a259;
-    color: #0b0e14;
+    color: #090d14;
     font-size: 0.72rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+  }
+
+  .theme-card__group {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    background: rgba(17, 63, 123, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e6f0fc;
+    font-size: 0.69rem;
+    font-weight: 700;
   }
 
   .theme-card__tag {
     position: absolute;
-    bottom: 0.8rem;
-    left: 0.85rem;
-    padding: 0.28rem 0.7rem;
+    bottom: 0.75rem;
+    left: 0.8rem;
+    padding: 0.25rem 0.68rem;
     border-radius: 999px;
     background: rgba(10, 13, 18, 0.86);
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: #f4f1ea;
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 600;
   }
 
   .theme-card__body {
-    padding: 1.45rem 1.55rem 1.55rem;
+    padding: 1.35rem 1.45rem 1.45rem;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -269,20 +480,20 @@ import {
   .theme-card__palette {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
+    gap: 0.38rem;
+    margin-bottom: 0.65rem;
   }
 
   .swatch {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
   .palette-label {
-    margin-left: 0.35rem;
-    font-size: 0.76rem;
+    margin-left: 0.3rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #2cc5b3;
     text-transform: uppercase;
@@ -290,52 +501,52 @@ import {
   }
 
   .theme-card__body h2 {
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.5rem;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.45rem;
+    font-size: 1.38rem;
     line-height: 1.25;
   }
 
   .theme-card__summary {
-    margin: 0 0 1rem;
-    font-size: 0.89rem;
-    line-height: 1.62;
+    margin: 0 0 0.9rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
     color: #c2cad6;
   }
 
   .theme-card__best {
-    padding: 0.8rem 0.95rem;
+    padding: 0.72rem 0.9rem;
     border-radius: 10px;
     background: rgba(44, 197, 179, 0.08);
     border-left: 3px solid #2cc5b3;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   .theme-card__best strong {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.73rem;
     color: #7ee9dc;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.18rem;
   }
 
   .theme-card__best p {
     margin: 0;
-    font-size: 0.83rem;
+    font-size: 0.8rem;
     line-height: 1.5;
-    color: #dde3ec;
+    color: #d6e0ec;
   }
 
   .theme-card__list {
-    margin: 0 0 1.3rem;
-    padding-left: 1.1rem;
-    font-size: 0.83rem;
-    line-height: 1.6;
-    color: #b5bfce;
+    margin: 0 0 1.2rem;
+    padding-left: 1.05rem;
+    font-size: 0.8rem;
+    line-height: 1.58;
+    color: #b0bac9;
     flex: 1;
   }
 
   .theme-card__list li {
-    margin-bottom: 0.28rem;
+    margin-bottom: 0.22rem;
   }
 
   .theme-open-btn {
@@ -343,13 +554,13 @@ import {
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 0.85rem 1.25rem;
+    padding: 0.8rem 1.15rem;
     border-radius: 10px;
     background: linear-gradient(135deg, #e0ad5c, #c0832e);
     color: #0b0e14;
     font-weight: 800;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
+    font-size: 0.86rem;
+    transition: filter 0.2s ease;
   }
 
   .theme-open-btn:hover {
@@ -357,34 +568,34 @@ import {
   }
 
   .hub-note-box {
-    margin-top: 2.4rem;
-    padding: 1.75rem 1.9rem;
+    margin-top: 2.2rem;
+    padding: 1.65rem 1.8rem;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(212, 162, 89, 0.1), rgba(44, 197, 179, 0.08));
-    border: 1px solid rgba(212, 162, 89, 0.35);
+    background: linear-gradient(135deg, rgba(17, 63, 123, 0.24), rgba(44, 197, 179, 0.08));
+    border: 1px solid rgba(96, 165, 250, 0.3);
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 1.5rem;
+    gap: 1.4rem;
     align-items: center;
   }
 
   .hub-note-box__label {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     color: #e4b668;
   }
 
   .hub-note-box h3 {
-    margin: 0.35rem 0 0.55rem;
+    margin: 0.35rem 0 0.5rem;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .hub-note-box p {
     margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.65;
+    font-size: 0.86rem;
+    line-height: 1.64;
     color: #c8d0dc;
   }
 
@@ -395,17 +606,17 @@ import {
   }
 
   .hub-note-box__orgs span {
-    padding: 0.4rem 0.72rem;
+    padding: 0.38rem 0.7rem;
     border-radius: 8px;
-    background: rgba(12, 15, 22, 0.7);
+    background: rgba(12, 15, 22, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: #dbe2ec;
   }
 
   .hub-footer {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1.4rem 0 2.2rem;
+    padding: 1.35rem 0 2.2rem;
     color: #8b95a5;
     font-size: 0.8rem;
   }
@@ -422,6 +633,10 @@ import {
     .hub-grid,
     .hub-note-box {
       grid-template-columns: 1fr;
+    }
+    .hub-hero__top {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

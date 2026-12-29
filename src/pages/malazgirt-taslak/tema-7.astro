@@ -1,0 +1,1520 @@
+---
+import MalazgirtDemoLayout from '../../layouts/MalazgirtDemoLayout.astro';
+import {
+  malazgirtProjectIdentity as identity,
+  projectLogos,
+  projectLinks,
+  ministryComplianceNotice,
+  projectNewsItems,
+  projectGallery,
+  projectResearchPillars,
+  projectPublications,
+  projectTeamMembers,
+  projectInstitutions,
+  atlasLayers,
+  atlasSectors,
+} from '../../data/malazgirtPrototypes';
+
+const navLeft = [
+  { href: '#proje', label: 'Proje' },
+  { href: '#haberler', label: 'Haberler' },
+  { href: '#topografya', label: 'Topografya' },
+];
+const navRight = [
+  { href: '#galeri', label: 'Galeri' },
+  { href: '#yayinlar', label: 'Yayınlar' },
+  { href: '#ekip', label: 'Ekip' },
+];
+const newsCategories = ['Tümü', 'Kazı Günlüğü', 'Konferans & Duyuru', 'Saha & Jeofizik', 'Yayın & Basın'];
+const pubTypes = ['Tümü', 'Makale', 'Kitap / Bölüm', 'Sempozyum'];
+const footerLinks = [
+  { href: projectLinks.instagram, label: 'Instagram', handle: projectLinks.instagramHandle },
+  { href: projectLinks.instagramCity, label: 'Kent Kazıları', handle: projectLinks.instagramCityHandle },
+  { href: projectLinks.twitter, label: 'X', handle: projectLinks.twitterHandle },
+  { href: projectLinks.academia, label: 'Academia.edu', handle: 'Yayın arşivi' },
+  { href: projectLinks.youtube, label: 'YouTube', handle: 'Proje videosu' },
+];
+
+const [headMain, headSub] = identity.heroHeadline.split(': ');
+
+// Taçkapı düzeni: içerik eksenin iki yanına eşit dağılır
+const statSides = [identity.stats.slice(0, 2), identity.stats.slice(2, 4)];
+const sectors = atlasSectors.map((sec, i) => ({ ...sec, no: i + 1 }));
+const sectorSides = [sectors.slice(0, 3), sectors.slice(3, 6)];
+
+const leadMember = projectTeamMembers.find((m) => m.lead) ?? projectTeamMembers[0];
+const otherMembers = projectTeamMembers.filter((m) => m !== leadMember);
+---
+
+<MalazgirtDemoLayout title="Tema 07 · Firuze Taçkapı — malazgirtprojesi.com" activePage="tema-7" bodyClass="t7-body">
+  <div class="o3" id="ust">
+    <svg class="o3-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <clipPath id="o3-arch" clipPathUnits="objectBoundingBox">
+          <path d="M0 1 V0.3 C0 0.15 0.24 0.11 0.5 0 C0.76 0.11 1 0.15 1 0.3 V1 Z"></path>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <!-- 1. Üst menü -->
+    <header class="o3-header">
+      <div class="o3-topline">
+        <span>{identity.brandSubtitle}</span>
+        <div>
+          <span class="o3-lang"><strong>TR</strong> / EN</span>
+          <button type="button" class="o3-add" data-open-cms-demo>+ Haber Ekle</button>
+        </div>
+      </div>
+      <div class="o3-axis">
+        <nav aria-label="Ana menü">
+          {navLeft.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        <a href="#ust" class="o3-brand">
+          <img src={projectLogos.light} alt={projectLogos.alt} width="132" height="120" />
+          <strong>{identity.brandTitle}</strong>
+        </a>
+        <nav aria-label="Ana menü, devamı">
+          {navRight.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Açılış -->
+      <section class="o3-hero" aria-labelledby="o3-title">
+        <div class="o3-hero__copy">
+          <p class="o3-kicker">{identity.heroKicker}</p>
+          <h1 id="o3-title">
+            <span>{headMain}</span>{' '}
+            <span class="o3-h1-sub">{headSub}</span>
+          </h1>
+          <div class="o3-actions">
+            <a href="#topografya" class="o3-btn o3-btn--fill">Haritaları keşfet</a>
+            <a href="#haberler" class="o3-btn">Haberleri oku</a>
+          </div>
+        </div>
+
+        <div class="o3-portal">
+          <dl class="o3-stats">
+            {
+              statSides[0].map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd class="o3-stats__value">{s.value}</dd>
+                  <dd class="o3-stats__sub">{s.sub}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="o3-arch">
+            <div class="o3-arch__inner">
+              <img src={identity.heroImage} alt={identity.heroImageAlt} width="1920" height="1275" loading="eager" />
+            </div>
+          </div>
+          <dl class="o3-stats">
+            {
+              statSides[1].map((s) => (
+                <div>
+                  <dt>{s.label}</dt>
+                  <dd class="o3-stats__value">{s.value}</dd>
+                  <dd class="o3-stats__sub">{s.sub}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <p class="o3-caption">{identity.heroImageCaption}</p>
+        <p class="o3-lead">{identity.heroLead}</p>
+      </section>
+
+      <!-- 3. Proje -->
+      <section id="proje" class="o3-section">
+        <div class="o3-wrap">
+          <div class="o3-head">
+            <h2>Kazma, harita, laboratuvar ve kronik</h2>
+            <p>
+              {identity.officialName}; tarihçileri, arkeologları, coğrafyacıları, jeofizikçileri ve antropologları dört
+              araştırma ekseninde buluşturur.
+            </p>
+          </div>
+          <div class="o3-pillars">
+            {
+              projectResearchPillars.map((p) => (
+                <article>
+                  <span class="o3-star">{p.num}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <span class="o3-pillars__metric">{p.metric}</span>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Haberler -->
+      <section id="haberler" class="o3-section o3-section--plum">
+        <div class="o3-wrap">
+          <div class="o3-head">
+            <h2>Haberler ve duyurular</h2>
+          </div>
+          <div class="o3-filters" role="group" aria-label="Haber kategorisi">
+            {
+              newsCategories.map((cat, i) => (
+                <button type="button" data-news-filter={cat} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {cat}
+                </button>
+              ))
+            }
+          </div>
+          <div class="o3-news" data-news-feed data-news-card-class="o3-card">
+            {
+              projectNewsItems.map((item, i) => (
+                <article class="o3-card" data-news-category={item.category} data-lead={i === 0 ? '' : undefined}>
+                  <div class="o3-card__media news-card__media">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                  </div>
+                  <div class="o3-card__body news-card__body">
+                    <span class="o3-card__cat news-card__cat">{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+                    <div class="o3-card__meta news-card__meta">
+                      {item.date} · {item.location}
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <div class="o3-center">
+            <button type="button" class="o3-btn" data-open-cms-demo>+ Yeni haber ekle</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Topografya -->
+      <section id="topografya" class="o3-section o3-section--tile">
+        <div class="o3-wrap">
+          <div class="o3-head">
+            <h2>Savaş alanının topografyası</h2>
+            <p>Harita katmanını yukarıdan, çalışma sektörünü haritanın iki yanından seçin.</p>
+          </div>
+          <div class="o3-layers" role="group" aria-label="Harita katmanı">
+            {
+              atlasLayers.map((layer, i) => (
+                <button
+                  type="button"
+                  data-layer={layer.id}
+                  data-img={layer.image}
+                  data-label={layer.label}
+                  data-badge={layer.badge}
+                  data-caption={layer.caption}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  {layer.label}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="o3-atlas">
+            {
+              sectorSides.map((side, sideIndex) => (
+                <div
+                  class:list={['o3-sectors', sideIndex === 0 ? 'o3-sectors--left' : 'o3-sectors--right']}
+                  role="group"
+                  aria-label={sideIndex === 0 ? 'Çalışma sektörleri 1–3' : 'Çalışma sektörleri 4–6'}
+                >
+                  {side.map((sec) => (
+                    <button type="button" data-sector={sec.id} aria-pressed={sec.no === 1 ? 'true' : 'false'}>
+                      <span class="o3-sectors__no">{sec.no}</span>
+                      <strong>{sec.name}</strong>
+                      <small>{sec.elevation}</small>
+                    </button>
+                  ))}
+                </div>
+              ))
+            }
+            <figure class="o3-stage" data-atlas-stage>
+              <div class="o3-map">
+                <img src={atlasLayers[0].image} alt={atlasLayers[0].label} data-layer-img loading="lazy" />
+                {
+                  sectors.map((sec) => (
+                    <button
+                      type="button"
+                      class="o3-pin"
+                      style={`left:${sec.xPercent}%;top:${sec.yPercent}%`}
+                      data-sector={sec.id}
+                      aria-pressed={sec.no === 1 ? 'true' : 'false'}
+                      aria-label={`${sec.no}. sektör: ${sec.name}`}
+                    >
+                      <span>{sec.no}</span>
+                    </button>
+                  ))
+                }
+              </div>
+              <figcaption>
+                <strong data-layer-badge>{atlasLayers[0].badge}</strong>
+                <span data-layer-caption>{atlasLayers[0].caption}</span>
+                <em class="o3-pinnote">Sektör numaraları yalnızca karelaj haritasında gösterilir.</em>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="o3-detail" aria-live="polite">
+            {
+              sectors.map((sec) => (
+                <div data-sector-panel={sec.id} hidden={sec.no !== 1}>
+                  <h3>{sec.name}</h3>
+                  <p class="o3-detail__role">
+                    {sec.elevation} · {sec.role}
+                  </p>
+                  <p>{sec.focus}</p>
+                  <p class="o3-detail__note">{sec.securityNote}</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <aside class="o3-notice" aria-label={ministryComplianceNotice.title}>
+            <h3>{ministryComplianceNotice.title}</h3>
+            <p>{ministryComplianceNotice.body}</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. Galeri -->
+      <section id="galeri" class="o3-section">
+        <div class="o3-wrap">
+          <div class="o3-head">
+            <h2>Sahadan sekiz pencere</h2>
+            <p>Projenin resmî hesapları ve arşivinden, kamuoyuna açık fotoğraflar.</p>
+          </div>
+          <div class="o3-arcade">
+            {
+              projectGallery.map((g) => (
+                <figure>
+                  <div class="o3-arcade__frame">
+                    <img
+                      src={g.image}
+                      alt={g.title}
+                      style={`object-position:${g.objectPosition ?? 'center'}`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <span class="o3-arcade__tag">{g.tag}</span>
+                    <h3>{g.title}</h3>
+                    <p>{g.caption}</p>
+                    <small>
+                      {g.date} · {g.location}
+                      <br />
+                      {g.credit}
+                    </small>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Yayınlar -->
+      <section id="yayinlar" class="o3-section o3-section--ivory">
+        <div class="o3-wrap">
+          <div class="o3-head">
+            <h2>Yayınlar</h2>
+            <p>2021–2026 arasında yayımlanan makaleler, kitap bölümleri ve sempozyum bildirileri.</p>
+          </div>
+          <div class="o3-filters" role="group" aria-label="Yayın türü">
+            {
+              pubTypes.map((t, i) => (
+                <button type="button" data-pub-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {t}
+                </button>
+              ))
+            }
+          </div>
+          <div class="o3-pubs">
+            {
+              projectPublications.map((pub) => (
+                <article data-pub-type={pub.type}>
+                  <span class="o3-pubs__year">{pub.year}</span>
+                  <div>
+                    <span class="o3-pubs__type">{pub.type}</span>
+                    <h3>{pub.title}</h3>
+                    <p>{pub.authors}</p>
+                    <p class="o3-pubs__venue">{pub.venue}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <div class="o3-center">
+            <a href={projectLinks.academia} target="_blank" rel="noopener" class="o3-btn">Academia.edu arşivine git</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Ekip -->
+      <section id="ekip" class="o3-section">
+        <div class="o3-wrap">
+          <div class="o3-chair">
+            <h2>Bilim heyeti</h2>
+            <h3>{leadMember.name}</h3>
+            <p>{leadMember.role}</p>
+            <small>{leadMember.org}</small>
+          </div>
+          <div class="o3-members">
+            {
+              otherMembers.map((m) => (
+                <article>
+                  <h3>{m.name}</h3>
+                  <p>{m.role}</p>
+                  <small>{m.org}</small>
+                </article>
+              ))
+            }
+          </div>
+          <ul class="o3-orgs" aria-label="Destekleyen ve iş birliği yapan kurumlar">
+            {projectInstitutions.map((org) => <li>{org}</li>)}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. Altbilgi -->
+    <footer class="o3-footer">
+      <img src={projectLogos.light} alt={projectLogos.alt} width="220" height="200" loading="lazy" />
+      <strong>{identity.officialName}</strong>
+      <p>{identity.brandSubtitle}</p>
+      <ul>
+        {
+          footerLinks.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener">
+                <strong>{l.label}</strong>
+                <span>{l.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="o3-footer__end">
+        <span>© 2020–2026 malazgirtprojesi.com</span>
+        <span>Tema 07 · Firuze Taçkapı</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const all = (sel: string) => Array.from(document.querySelectorAll<HTMLElement>(sel));
+    const press = (btns: HTMLElement[], isOn: (b: HTMLElement) => boolean) =>
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(isOn(b))));
+
+    // Haber filtresi: ilk görünen haber geniş kart olur
+    const feed = document.querySelector<HTMLElement>('[data-news-feed]');
+    const newsBtns = all('[data-news-filter]');
+    const filterNews = (cat: string) => {
+      press(newsBtns, (b) => b.dataset.newsFilter === cat);
+      let hasLead = false;
+      all('[data-news-feed] article').forEach((card) => {
+        const show = cat === 'Tümü' || card.dataset.newsCategory === cat;
+        card.hidden = !show;
+        card.toggleAttribute('data-lead', show && !hasLead);
+        if (show) hasLead = true;
+      });
+    };
+    newsBtns.forEach((b) => b.addEventListener('click', () => filterNews(b.dataset.newsFilter ?? 'Tümü')));
+    // Ortak pencereden haber eklendiğinde listeyi tümüne döndür
+    if (feed) new MutationObserver(() => filterNews('Tümü')).observe(feed, { childList: true });
+
+    // Harita katmanları
+    const stage = document.querySelector<HTMLElement>('[data-atlas-stage]');
+    const layerImg = document.querySelector<HTMLImageElement>('[data-layer-img]');
+    const layerBadge = document.querySelector<HTMLElement>('[data-layer-badge]');
+    const layerCaption = document.querySelector<HTMLElement>('[data-layer-caption]');
+    const layerBtns = all('[data-layer]');
+    layerBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        press(layerBtns, (b) => b === btn);
+        if (layerImg) {
+          layerImg.src = btn.dataset.img ?? layerImg.src;
+          layerImg.alt = btn.dataset.label ?? '';
+        }
+        if (layerBadge) layerBadge.textContent = btn.dataset.badge ?? '';
+        if (layerCaption) layerCaption.textContent = btn.dataset.caption ?? '';
+        stage?.toggleAttribute('data-pins-off', btn.dataset.layer !== 'karelaj');
+      }),
+    );
+
+    // Sektör seçimi (harita yıldızları ve yan listeler birlikte)
+    const sectorBtns = all('[data-sector]');
+    sectorBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.sector;
+        press(sectorBtns, (b) => b.dataset.sector === id);
+        all('[data-sector-panel]').forEach((p) => {
+          p.hidden = p.dataset.sectorPanel !== id;
+        });
+      }),
+    );
+
+    // Yayın filtresi
+    const pubBtns = all('[data-pub-filter]');
+    pubBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.pubFilter;
+        press(pubBtns, (b) => b === btn);
+        all('[data-pub-type]').forEach((row) => {
+          row.hidden = type !== 'Tümü' && row.dataset.pubType !== type;
+        });
+      }),
+    );
+  </script>
+</MalazgirtDemoLayout>
+
+<style>
+  :global(body.t7-body) {
+    background: #23112b;
+    color: #f4f0e8;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .o3 {
+    --plum: #23112b;
+    --plum-2: #32193c;
+    --tile: #0b6967;
+    --tile-deep: #084f50;
+    --firuze: #6fd3c8;
+    --ivory: #f4f0e8;
+    --soft: #cbbccf;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    /* Selçuklu sekiz kollu yıldız: iki karenin kesişimi */
+    --star: polygon(
+      50% 0%,
+      64.6% 14.6%,
+      85.4% 14.6%,
+      85.4% 35.4%,
+      100% 50%,
+      85.4% 64.6%,
+      85.4% 85.4%,
+      64.6% 85.4%,
+      50% 100%,
+      35.4% 85.4%,
+      14.6% 85.4%,
+      14.6% 64.6%,
+      0% 50%,
+      14.6% 35.4%,
+      14.6% 14.6%,
+      35.4% 14.6%
+    );
+    line-height: 1.6;
+  }
+
+  .o3-defs {
+    position: absolute;
+  }
+
+  .o3 [hidden] {
+    display: none !important;
+  }
+
+  /* Etiket seçicileri bilerek yalın: sınıf kuralları bunları her zaman geçer */
+  h1,
+  h2,
+  h3,
+  p,
+  figure,
+  dl,
+  dd,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .o3 a:focus-visible,
+  .o3 button:focus-visible {
+    outline: 3px solid var(--firuze);
+    outline-offset: 3px;
+  }
+
+  .o3 .o3-section--ivory a:focus-visible,
+  .o3 .o3-section--ivory button:focus-visible {
+    outline-color: var(--tile);
+  }
+
+  .o3-wrap {
+    width: min(100% - 2.5rem, 1320px);
+    margin-inline: auto;
+  }
+
+  .o3 h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .o3 h3 {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.12;
+  }
+
+  .o3 small {
+    font-size: 0.82rem;
+  }
+
+  /* Üst menü: logo eksende */
+  .o3-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.6rem clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--tile-deep);
+    font-size: 0.8rem;
+  }
+
+  .o3-topline > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .o3-add {
+    padding: 0.45rem 0.95rem;
+    border: 0;
+    background: var(--firuze);
+    color: var(--plum) !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .o3-add:hover {
+    background: var(--ivory);
+  }
+
+  .o3-axis {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+    padding: 1.2rem 0 0.8rem;
+  }
+
+  .o3-axis nav {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1.2rem;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .o3-axis nav a:hover {
+    color: var(--firuze);
+  }
+
+  .o3-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .o3-brand img {
+    height: 116px;
+    width: auto;
+  }
+
+  .o3-brand strong {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+
+  /* Açılış: taçkapı */
+  .o3-hero {
+    padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    text-align: center;
+  }
+
+  .o3-hero__copy {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+    padding: 1.2rem 0 2.4rem;
+  }
+
+  .o3-kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--firuze);
+  }
+
+  .o3-hero h1 {
+    margin-top: 0.7rem;
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 6.6vw, 6.1rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+  }
+
+  .o3-hero h1 span {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .o3-hero h1 .o3-h1-sub {
+    margin-top: 1rem;
+    font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .o3-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+  }
+
+  .o3-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .o3-btn--fill {
+    border-color: var(--firuze);
+    background: var(--firuze);
+    color: var(--plum);
+  }
+
+  .o3-btn:hover {
+    background: var(--ivory);
+    color: var(--plum) !important;
+  }
+
+  .o3-section--ivory .o3-btn:hover {
+    background: var(--plum);
+    color: var(--ivory) !important;
+  }
+
+  .o3-portal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr) minmax(0, 1fr);
+    align-items: stretch;
+    width: min(100% - 2.5rem, 1360px);
+    margin-inline: auto;
+  }
+
+  .o3-arch {
+    padding: 20px 12px 0;
+    background: linear-gradient(var(--firuze), #16908b 70%);
+    clip-path: url(#o3-arch);
+  }
+
+  .o3-arch__inner {
+    clip-path: url(#o3-arch);
+  }
+
+  .o3-arch img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 1275;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .o3-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .o3-stats > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 34%;
+    padding: 1.2rem 1rem;
+    border-top: 1px solid #16908b;
+  }
+
+  .o3-stats > div:last-child {
+    border-bottom: 1px solid #16908b;
+  }
+
+  .o3-stats dt {
+    order: 2;
+    margin-top: 0.5rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .o3-stats__value {
+    order: 1;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 3.7vw, 3.4rem);
+    font-weight: 600;
+    line-height: 0.9;
+    color: var(--firuze);
+  }
+
+  .o3-stats__sub {
+    order: 3;
+    font-size: 0.82rem;
+    color: var(--soft);
+  }
+
+  .o3 .o3-caption {
+    width: min(100% - 2.5rem, 46rem);
+    margin: 1rem auto 0;
+    font-size: 0.82rem;
+    color: var(--soft);
+  }
+
+  .o3 .o3-lead {
+    width: min(100% - 2.5rem, 52rem);
+    margin: 3rem auto 0;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.36;
+  }
+
+  /* Bölümler */
+  .o3-section {
+    padding: clamp(4rem, 8vw, 7rem) 0;
+  }
+
+  .o3-section--plum {
+    background: var(--plum-2);
+  }
+
+  .o3-section--tile {
+    background-color: var(--tile);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.4'%3E%3Crect x='22' y='22' width='44' height='44'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Cpath d='M0 44h12.9M75.1 44H88M44 0v12.9M44 75.1V88'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .o3-section--ivory {
+    background: var(--ivory);
+    color: var(--plum);
+  }
+
+  .o3-head {
+    max-width: 52rem;
+    margin: 0 auto 2.8rem;
+    text-align: center;
+  }
+
+  .o3-head p {
+    max-width: 42rem;
+    margin: 1.1rem auto 0;
+    font-size: 1.02rem;
+  }
+
+  .o3-center {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .o3-star {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto;
+    background: var(--firuze);
+    clip-path: var(--star);
+    color: var(--plum);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .o3-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .o3-pillars article {
+    display: flex;
+    flex-direction: column;
+    padding: 2.6rem 1.6rem 1.8rem;
+    border-radius: 50% 50% 0 0 / 130px 130px 0 0;
+    background: var(--plum-2);
+    text-align: center;
+  }
+
+  .o3-pillars h3 {
+    margin: 1.3rem 0 0.8rem;
+  }
+
+  .o3-pillars p {
+    margin-bottom: 1.4rem;
+    font-size: 0.92rem;
+    color: #e2d8e4;
+  }
+
+  .o3-pillars__metric {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #16908b;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--firuze);
+  }
+
+  .o3-filters,
+  .o3-layers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0.5rem;
+    margin-bottom: 2.6rem;
+  }
+
+  .o3-filters button,
+  .o3-layers button {
+    padding: 0.6rem 1.05rem;
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .o3-filters button:hover,
+  .o3-layers button:hover {
+    border-color: currentColor;
+  }
+
+  .o3-filters button[aria-pressed='true'] {
+    background: var(--firuze);
+    color: var(--plum);
+    font-weight: 600;
+  }
+
+  .o3-section--ivory .o3-filters button[aria-pressed='true'] {
+    background: var(--tile);
+    color: #fff;
+  }
+
+  .o3-layers button[aria-pressed='true'] {
+    background: var(--ivory);
+    color: var(--tile-deep);
+    font-weight: 600;
+  }
+
+  /* Haberler */
+  .o3-news {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem 1.4rem;
+  }
+
+  .o3-card {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .o3-card__media {
+    height: 250px;
+    overflow: hidden;
+    background: var(--plum);
+  }
+
+  .o3-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+  }
+
+  .o3-card__body {
+    padding-top: 1.1rem;
+  }
+
+  .o3-card__cat {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--firuze);
+  }
+
+  .o3-card h3 {
+    margin: 0.3rem 0 0.6rem;
+  }
+
+  .o3-card p {
+    font-size: 0.92rem;
+    color: #e2d8e4;
+  }
+
+  .o3-card__meta {
+    margin-top: 0.7rem;
+    font-size: 0.84rem;
+    color: var(--soft);
+  }
+
+  .o3-card[data-lead] {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .o3-card[data-lead] .o3-card__media {
+    height: auto;
+    min-height: 420px;
+    position: relative;
+  }
+
+  .o3-card[data-lead] .o3-card__media img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .o3-card[data-lead] .o3-card__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.4rem;
+    background: var(--plum);
+  }
+
+  .o3-card[data-lead] h3 {
+    font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+    line-height: 1.04;
+  }
+
+  /* Topografya */
+  .o3-atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr) minmax(0, 1fr);
+    grid-template-areas: 'left stage right';
+    gap: 1.4rem;
+  }
+
+  .o3-stage {
+    grid-area: stage;
+  }
+
+  .o3-sectors--left {
+    grid-area: left;
+  }
+
+  .o3-sectors--right {
+    grid-area: right;
+  }
+
+  .o3-map {
+    position: relative;
+    aspect-ratio: 1800 / 1273;
+    background: var(--plum);
+    box-shadow: 0 0 0 8px var(--tile-deep);
+  }
+
+  .o3-map img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .o3-pin {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .o3-pin span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--tile-deep);
+    clip-path: var(--star);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .o3-pin[aria-pressed='true'] {
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+  }
+
+  .o3-pin[aria-pressed='true'] span {
+    background: var(--plum);
+    color: var(--firuze);
+  }
+
+  .o3-stage[data-pins-off] .o3-pin {
+    display: none;
+  }
+
+  .o3-stage figcaption {
+    margin-top: 1.4rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .o3-stage figcaption strong {
+    display: block;
+    font-size: 0.8rem;
+    color: #b6f0e8;
+  }
+
+  .o3-pinnote {
+    display: none;
+    font-style: normal;
+  }
+
+  .o3-stage[data-pins-off] .o3-pinnote {
+    display: block;
+  }
+
+  .o3-sectors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .o3-sectors button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: var(--tile-deep);
+    text-align: center;
+  }
+
+  .o3-sectors button:hover {
+    border-color: #fff;
+  }
+
+  .o3-sectors button[aria-pressed='true'] {
+    border-color: var(--ivory);
+    background: var(--ivory);
+    color: var(--plum);
+  }
+
+  .o3-sectors__no {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .o3-sectors strong {
+    margin: 0.3rem 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+
+  .o3-detail {
+    max-width: 50rem;
+    margin: 2.4rem auto 0;
+    text-align: center;
+  }
+
+  .o3-detail h3 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+  }
+
+  .o3 .o3-detail__role {
+    margin: 0.5rem 0 0.9rem;
+    font-weight: 600;
+  }
+
+  .o3 .o3-detail__note {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    color: #cdeeea;
+  }
+
+  .o3-notice {
+    max-width: 62rem;
+    margin: 3rem auto 0;
+    padding: 2rem 2.4rem;
+    background: var(--ivory);
+    color: var(--plum);
+    text-align: center;
+  }
+
+  .o3-notice p {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+  }
+
+  /* Galeri: revak */
+  .o3-arcade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3rem 1.4rem;
+  }
+
+  .o3-arcade__frame {
+    aspect-ratio: 4 / 5;
+    background: var(--plum-2);
+    clip-path: url(#o3-arch);
+  }
+
+  .o3-arcade__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .o3-arcade figcaption {
+    padding-top: 1rem;
+    border-top: 3px solid #16908b;
+    text-align: center;
+  }
+
+  .o3-arcade__tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--firuze);
+  }
+
+  .o3-arcade h3 {
+    margin: 0.2rem 0 0.5rem;
+  }
+
+  .o3-arcade p {
+    font-size: 0.88rem;
+    color: #e2d8e4;
+  }
+
+  .o3-arcade small {
+    display: block;
+    margin-top: 0.6rem;
+    color: var(--soft);
+    overflow-wrap: anywhere;
+  }
+
+  /* Yayınlar */
+  .o3-pubs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3.5rem;
+  }
+
+  .o3-pubs article {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid #c9bdc9;
+  }
+
+  .o3-pubs__year {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 0.95;
+    color: var(--tile);
+  }
+
+  .o3-pubs__type {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--tile);
+  }
+
+  .o3-pubs h3 {
+    margin: 0.1rem 0 0.5rem;
+    font-size: 1.45rem;
+  }
+
+  .o3-pubs p {
+    font-size: 0.88rem;
+  }
+
+  .o3-pubs .o3-pubs__venue {
+    margin-top: 0.25rem;
+    color: #65526b;
+  }
+
+  /* Ekip */
+  .o3-chair {
+    max-width: 46rem;
+    margin: 0 auto 3.5rem;
+    padding: 5rem 2rem 2.6rem;
+    border-radius: 50% 50% 0 0 / 150px 150px 0 0;
+    background: var(--tile);
+    text-align: center;
+  }
+
+  .o3-chair h3 {
+    margin-top: 1.8rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  }
+
+  .o3-chair p {
+    margin: 0.4rem 0 0.2rem;
+    font-weight: 600;
+  }
+
+  .o3-members {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.4rem 1.5rem;
+  }
+
+  .o3-members article {
+    flex: 0 1 calc(25% - 1.2rem);
+    min-width: 240px;
+    text-align: center;
+  }
+
+  .o3-members p {
+    margin: 0.4rem 0 0.2rem;
+    font-size: 0.9rem;
+    color: var(--firuze);
+  }
+
+  .o3-members small {
+    color: var(--soft);
+  }
+
+  .o3-orgs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 2.4rem;
+    max-width: 66rem;
+    margin: 4rem auto 0 !important;
+    padding-top: 2.4rem !important;
+    border-top: 1px solid #16908b;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Altbilgi */
+  .o3-footer {
+    padding: 4rem 1.25rem 2rem;
+    background: var(--tile-deep);
+    text-align: center;
+  }
+
+  .o3-footer > img {
+    height: 190px;
+    width: auto;
+    margin: 0 auto 1.6rem;
+  }
+
+  .o3-footer > strong {
+    display: block;
+    max-width: 44rem;
+    margin-inline: auto;
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.12;
+  }
+
+  .o3-footer > p {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    color: #cdeeea;
+  }
+
+  .o3-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem 2.4rem;
+    margin: 2.4rem auto;
+  }
+
+  .o3-footer li {
+    min-width: 0;
+  }
+
+  .o3-footer li a {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .o3-footer li strong {
+    display: block;
+  }
+
+  .o3-footer li span {
+    color: #cdeeea;
+  }
+
+  .o3-footer li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .o3-footer__end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 2rem;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 1080px) {
+    .o3-portal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .o3-arch {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .o3-atlas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        'stage stage'
+        'left right';
+    }
+
+    .o3-pillars,
+    .o3-arcade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o3-pubs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .o3-axis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+    }
+
+    .o3-brand {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+
+    .o3-axis nav {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+    }
+
+    .o3-card[data-lead] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o3-card[data-lead] .o3-card__media {
+      min-height: 280px;
+    }
+
+    .o3-card[data-lead] .o3-card__body {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .o3-arch {
+      padding: 12px 7px 0;
+    }
+
+    .o3-arch img {
+      aspect-ratio: 1;
+    }
+
+    .o3-pillars,
+    .o3-arcade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o3-card {
+      flex-basis: 100%;
+    }
+
+    .o3-stats > div {
+      padding-inline: 0.3rem;
+    }
+
+    .o3-sectors button {
+      padding-inline: 0.5rem;
+    }
+
+    .o3-sectors strong {
+      font-size: 1.1rem;
+    }
+
+    .o3-pin {
+      width: 30px;
+      height: 30px;
+    }
+
+    .o3-pin[aria-pressed='true'] {
+      width: 38px;
+      height: 38px;
+    }
+
+    .o3-pin span {
+      font-size: 0.72rem;
+    }
+
+    .o3-pubs article {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+
+    .o3-notice {
+      padding: 1.6rem 1.3rem;
+    }
+
+    .o3-chair {
+      padding: 4rem 1.3rem 2rem;
+    }
+  }
+</style>
