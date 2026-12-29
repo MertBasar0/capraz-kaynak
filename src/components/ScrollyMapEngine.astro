@@ -892,13 +892,20 @@ const mapPayload = JSON.stringify({
     z-index: 4;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
+    justify-content: flex-end;
+    gap: 0.55rem 0.9rem;
     padding: 0.55rem 0.95rem;
     border-radius: 10px;
-    background: rgba(10, 12, 18, 0.82);
+    background: rgba(10, 12, 18, 0.84);
     border: 1px solid var(--border-subtle);
     font-size: 0.73rem;
     color: var(--text-secondary);
+  }
+
+  @media (min-width: 1120px) {
+    .map-legend {
+      max-width: calc(100vw - max(1rem, (100vw - var(--max-width)) / 2) - 552px);
+    }
   }
 
   .map-legend span {

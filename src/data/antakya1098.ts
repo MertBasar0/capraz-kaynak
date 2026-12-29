@@ -8,6 +8,7 @@ export interface VisualAsset {
   isEngraving?: boolean;
   objectPosition?: string;
   objectFit?: 'cover' | 'contain';
+  preserveFullFrame?: boolean;
 }
 
 export interface MapStep {

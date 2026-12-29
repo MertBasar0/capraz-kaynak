@@ -34,11 +34,12 @@ export const malazgirtHeroVisuals: {
     src: withBase('/images/arsiv/malazgirt-1071/prologue-kizkopru-suphan-cevik2026.jpg'),
     badge: 'SAHA ARKEOLOJİSİ ARŞİVİ · KIZ KÖPRÜSÜ (BİZANS ORDUGÂHI)',
     caption:
-      'Kız Köprüsü’nden (Bizans Ordugâhı) 26 Ağustos 1071 Malazgirt Muharebesi’nin Gerçekleştiği Kırıklı Volkanik Plato ve Arka Planda Süphan Dağı (4.058 m)',
+      'Ön Planda Tarihi Kız Köprüsü (Bizans Ordugâhı), Ortada 26 Ağustos 1071 Muharebesi’nin Gerçekleştiği Kırıklı Volkanik Plato ve Arka Planda Süphan Dağı (4.058 m)',
     credit:
-      'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya Müze 2026 Sunumu)',
+      'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     isEngraving: false,
-    objectPosition: 'center 42%',
+    objectPosition: 'center bottom',
+    preserveFullFrame: true,
   },
   propagandaBoccaccio: {
     src: withBase('/images/arsiv/malazgirt-1071/propaganda-boccaccio-bnf232.jpg'),
@@ -104,8 +105,8 @@ export const malazgirtPrologueConfig = {
       desc: 'Alp Arslan’ın Ahılkelek ve «fethedilemez» Ani’yi alışı; Gürcü Kralı IV. Bagrat ile diplomatik denge',
     },
     {
-      year: 'Nisan – Temmuz 1071',
-      desc: 'Halep’ten dönen Alp Arslan’ın Fırat–Musul üzerinden Hoy toplanma üssüne sürat yürüyüşü',
+      year: 'Ağustos 1070 – Temmuz 1071',
+      desc: 'Alp Arslan’ın Hemedan’dan Erciş–Malazgirt–Silvan–Urfa üzerinden Halep’e yürüyüşü ve Fırat–Musul–Hoy sürat dönüşü',
     },
     {
       year: '26 Ağustos 1071 Cuma',
@@ -145,9 +146,16 @@ export const malazgirtCities: CityMarker[] = [
     faction: 'seljuk',
   },
   {
+    id: 'hemedan',
+    name: 'Hemedan',
+    historicalName: 'Ağustos 1070 Suriye Seferi Çıkış Üssü · Mayıs 1071 Nizâmülmülk İhtiyat Merkezi',
+    coords: [48.515, 34.799],
+    faction: 'seljuk',
+  },
+  {
     id: 'hoy',
     name: 'Hoy (Khoy) & Selmas',
-    historicalName: 'Temmuz 1071 Selçuklu İmparatorluk Toplanma & Yedek At Üssü',
+    historicalName: 'Temmuz 1071 Selçuklu Toplanma Üssü · 15.000 Seçkin Türk Atlısı + 10.000 Bölge Gönüllüsü',
     coords: [44.9512, 38.5479],
     faction: 'seljuk',
   },
@@ -315,6 +323,27 @@ export const malazgirtRoutes: RouteLine[] = [
     ],
   },
   {
+    id: 'alparslan-outbound-1070',
+    label: 'Ağustos 1070 – Ocak 1071 Alp Arslan Gidiş Seferi (Hemedan–Erciş–Malazgirt–Silvan–Urfa–Halep)',
+    color: '#f59e0b',
+    dashed: true,
+    coordinates: [
+      [48.515, 34.799],
+      [47.55, 36.12],
+      [46.291, 38.08],
+      [44.9512, 38.5479],
+      [43.3591, 39.029],
+      [42.5452, 39.147],
+      [42.4833, 38.7547],
+      [42.108, 38.401],
+      [41.0056, 38.1412],
+      [40.236, 37.914],
+      [38.7846, 37.1477],
+      [37.98, 37.0315],
+      [37.1637, 36.1992],
+    ],
+  },
+  {
     id: 'alparslan-return-1071',
     label: 'Nisan–Ağustos 1071 Alp Arslan Sürat Yürüyüşü (Halep–Musul–Hoy–Erciş–Selekutlu)',
     color: '#2cc5b3',
@@ -440,7 +469,8 @@ export const malazgirtRoutes: RouteLine[] = [
 ];
 
 export const malazgirtLegendItems = [
-  { color: '#2cc5b3', label: 'Alp Arslan & Selçuklu Kolları' },
+  { color: '#f59e0b', label: 'Ağustos 1070 Alp Arslan Gidişi (Hemedan–Halep)' },
+  { color: '#2cc5b3', label: '1071 Alp Arslan Dönüşü & Selçuklu Kolları' },
   { color: '#d9485f', label: 'IV. Romanos Diogenes Seferi' },
   { color: '#a78bfa', label: 'Ahlat Ayrılışı & Malatya Çekilişi' },
   { color: '#d99b4e', label: '1072 Kütahya & 1075 İznik Hattı' },
@@ -489,28 +519,28 @@ export const malazgirtMapSteps: MapStep[] = [
   },
   {
     id: 'step-1b-aleppo-euphrates',
-    stepLabel: 'SAHNE 1B · FIRAT’TAN MUSUL VE HOY’A SÜRAT YÜRÜYÜŞÜ',
-    dateBadge: '26 Nisan – Temmuz 1071',
-    locationBadge: 'Halep · Birecik Fırat Geçidi · Urfa · Musul · Hoy · Erciş',
-    title: 'Mısır Yolundan Dönüş: Neden Musul ve Hoy Üzerinden Van Gölü Kuzeyine Çıkıldı?',
+    stepLabel: 'SAHNE 1B · 1070 HEMEDAN–HALEP GİDİŞİ VE 1071 HOY DÖNÜŞÜ',
+    dateBadge: 'Ağustos 1070 – Temmuz 1071',
+    locationBadge: 'Hemedan · Erciş · Malazgirt · Silvan · Urfa · Halep · Musul · Hoy',
+    title: 'Hemedan’dan Halep’e Büyük Yay, Mısır Yolundan Dönüş ve Hoy’da Kurulan 15.000 Seçkin Süvari',
     narrative: [
-      '1070 sonbaharında Erciş–Ahlat–Meyyâfârikîn (Silvan)–Urfa üzerinden Suriye’ye inen Sultan Alp Arslan’ın asıl hedefi Abbâsî Halifeliği adına Mısır’daki Şiî Fâtımî Devleti’ydi. Ancak <strong>Halep</strong> önünde Mirdâsî Emîri Mahmûd itaat arz ettiği sırada, Bizans İmparatoru <strong>IV. Romanos Diogenes</strong>’in büyük bir orduyla Doğu Anadolu’ya yürüdüğü haberi ulaştı.',
-      'Alp Arslan Mısır seferini derhal durdurarak <strong>26 Nisan 1071</strong>’de Halep’ten ayrıldı; <strong>Birecik</strong> civarından bahar taşkınlarıyla kabarmış <strong>Fırat Nehri</strong>’ni süratle geçip Urfa ve Cezîre üzerinden <strong>Mayıs ortasında Musul’a</strong> indi. Burada yorgun Suriye sefer kıtalarını terhis edip Vezir <strong>Nizâmülmülk</strong>’ü ana ihtiyat ordusunu toplamak üzere <strong>Hemedan/Tebriz</strong> yönüne gönderdi ve çekirdek <strong>4.000 saray gulâmıyla</strong> Selmas hattından <strong>Temmuz başında Hoy’a</strong> çıktı. Selçuklu batı seferlerinin geleneksel <strong>yedek at (cenîbe) çayır üssü</strong> olan Hoy’da Azerbaycan–Arrân ve Doğu Anadolu uçlarından katılan Oğuz/Türkmen süvarileriyle <strong>yaklaşık 15.000 kişilik tamamı süvari</strong> çevik bir sahra ordusu kuran Sultan, Kotur Vadisi–Bargiri üzerinden <strong>Erciş</strong>’e indi.',
+      '<strong>Ağustos 1070’te Hemedan’dan</strong> hareket eden Sultan Alp Arslan’ın asıl hedefi Abbâsî Halifeliği adına Mısır’daki Şiî Fâtımî Devleti’ydi. Tebriz üzerinden Van Gölü kuzeyine inerek <strong>Erciş ve Malazgirt’i</strong> teslim alan Sultan, Ahlat–<strong>Meyyâfârikîn (Silvan)–Âmid–Urfa</strong> hattından Fırat’ı geçip <strong>Halep</strong> önüne ulaştı. Mirdâsî Emîri Mahmûd itaat arz ettiği sırada, Bizans İmparatoru <strong>IV. Romanos Diogenes</strong>’in Malazgirt ve Ahlat’ı geri almak üzere büyük bir orduyla Doğu Anadolu’ya yürüdüğü haberi geldi.',
+      'Alp Arslan Mısır seferini derhal durdurarak <strong>26 Nisan 1071</strong>’de Halep’ten ayrıldı; <strong>Birecik</strong>’ten kabarmış Fırat’ı geçip <strong>Mayıs ortasında Musul’a</strong> indi, yorgun kıtaları terhis edip Vezir <strong>Nizâmülmülk</strong>’ü ihtiyat toplamak üzere <strong>Hemedan</strong>’a yolladı ve <strong>4.000 saray gulâmıyla Temmuz başında Hoy’a</strong> çıktı. Selçuklu seferlerinin geleneksel <strong>yedek at (cenîbe) üssü</strong> olan Hoy’da Sultan’ın etrafında savaş sahnesinin en güvenilir kaynaklarından <strong>İmâdüddin el-İsfahânî</strong>’nin (el-Bündârî, <em>Zübdetü’n-Nusra</em>; Sümer &amp; Sevim 1971) <em>«ölmek ve öldürmekte mahir 15.000 Türk atlısı»</em> diye nitelediği tecrübeli süvari ordusu toplandı; buna ilaveten bölgeden <strong>Kürt, Arap ve Deylemlilerden oluşan 10.000 kadar gönüllü</strong> katılsa da, İmâdüddin’in ısrarla vurguladığı üzere asıl muharebe bu düzensiz gönüllülerle değil tecrübeli 15.000 Türk süvarisiyle yapıldı.',
     ],
     highlightNote: {
       source:
-        'Doğrudan Alıntı (Çeviri · 3. Kuşak Aktarım) · İbnü’l-Adîm, Zübdetü’l-Haleb (c. II, s. 20–23) & Buğyetü’t-Taleb (Faruk Sümer & Ali Sevim, İslâm Kaynaklarına Göre Malazgirt Savaşı, TTK 1971, Metinler s. 39, Tercümeler s. 45)',
-      text: '«Fakih Ebû Ca‘fer [el-Buhârî] Sultan’a şöyle dedi: "Efendimiz! Bu nimetten ötürü Yüce Allah’a hamd yükseltiniz; o da şudur ki bu nehri [Fırat’ı] şimdiye dek memlûk [köle] olmayan hiçbir Türk geçmemişti, siz ise onu bir hükümdar [melik] olarak geçtiniz!"»',
+        'Kaynak Sentezi · İmâdüddin el-İsfahânî / el-Bündârî (Zübdetü’n-Nusra · 15.000 Seçkin Türk Atlısı) & İbnü’l-Adîm (Zübdetü’l-Haleb, c. II, s. 20–23 · Fırat Geçişi; Faruk Sümer & Ali Sevim, TTK 1971, Tercümeler s. 15–19, 45)',
+      text: '«Fakih Ebû Ca‘fer [el-Buhârî] Sultan’a şöyle dedi: "Efendimiz! Bu nehri [Fırat’ı] şimdiye dek memlûk olmayan hiçbir Türk geçmemişti, siz ise onu bir hükümdar olarak geçtiniz!"» — Hemedan’dan Halep’e inen bu büyük sefer yayı, 1071 baharındaki sürat dönüşüyle Hoy’da «ölmek ve öldürmekte mahir 15.000 Türk atlısı» çekirdeğine dönüştü.',
       tone: 'east',
     },
     camera: {
-      center: [41.55, 37.55],
-      zoom: 5.75,
-      pitch: 46,
-      bearing: 14,
+      center: [42.85, 37.35],
+      zoom: 5.15,
+      pitch: 44,
+      bearing: 10,
     },
-    activeRouteIds: ['alparslan-return-1071', 'alparslan-patnos-branch'],
-    focusCityIds: ['halep', 'urfa', 'musul', 'silvan', 'hoy', 'ercis'],
+    activeRouteIds: ['alparslan-outbound-1070', 'alparslan-return-1071', 'alparslan-patnos-branch'],
+    focusCityIds: ['hemedan', 'hoy', 'ercis', 'malazgirt', 'silvan', 'urfa', 'halep', 'musul'],
     visual: {
       src: withBase('/images/arsiv/malazgirt-1071/step1b-aleppo-citadel-1754.jpg'),
       badge: 'TARİHÎ BAKIR GRAVÜR · 1754',
@@ -580,7 +610,7 @@ export const malazgirtMapSteps: MapStep[] = [
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-balista-cevik2026.jpg'),
       badge: 'SAHA ARKEOLOJİSİ BULUNTUSU · 2020–2026',
       caption: 'Malazgirt Savaş Alanında Ele Geçen 11. Yüzyıl Ağır Kurmalı Yay (Balista) Ok Uçları ve Rekonstrüksiyonu',
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       objectPosition: 'center center',
       objectFit: 'contain',
     },
@@ -695,9 +725,9 @@ export const malazgirtPropagandaCases: PropagandaCase[] = [
     claimQuote:
       'Geç dönem derlemelerindeki mübalağalı sayı kalıpları: 13. yüzyıl müellifleri Bizans ordusunu 200.000 ila 600.000 kişi olarak aktarır; popüler tarihte ise Sıbt İbnü’l-Cevzî ile 14. yüzyıl müellifi İbnü’d-Devâdârî’de muğlak biçimde geçen «10.000 Kürt / yerel gönüllü» cümlesi, Selçuklu safında 10.000 kişilik düzenli bir Kürt süvari ordusu varmış gibi sunulur.',
     critiqueSource:
-      'Kaynak Hiyerarşisi & Saha Lojistiği (Faruk Sümer & Ali Sevim 1971 · Prof. Dr. Adnan Çevik 2024/2026 · Attaleiates & Bryennios · John Haldon)',
+      'İmâdüddin el-İsfahânî / el-Bündârî · Faruk Sümer & Ali Sevim (TTK 1971) · Prof. Dr. Adnan Çevik (2024/2026) · Attaleiates & Genç Bryennios',
     critiqueAnalysis:
-      '11. yüzyıl Doğu Anadolu yol ve su kapasitesinin 200.000 askeri beslemesi fiziksel olarak imkânsızdır; Bizans’ın toplam sefer gücü ~45.000–50.000 civarındaydı ve Ahlat’ta Tarkhaniotes–Roussel kolunun ayrılmasıyla sahada ~25.000–30.000 (süvari ve piyade) Bizans askeri kaldı. Karşı cephede Alp Arslan’ın kuvveti ~15.000 kişilik tamamı süvari bir orduydu (4.000 saray gulâmı + ~10.000 Oğuz/Türkmen süvarisi). «10.000 düzenli Kürt birliği» anlatısı ise birincil Bizans ve Ermeni tanıklarında (Attaleiates, Bryennios, Aristakes) ve bizzat Mervânî/Diyarbakır tarihçisi İbnü’l-Ezrak’ta yer almaz; yalnızca 150–250 yıl sonraki iki geç aktarımda dağınık/gönüllü kalabalık olarak muğlak biçimde anılır ve çağdaş tarihçilikte abartılı kabul edilir.',
+      '11. yüzyıl Doğu Anadolu yol ve su kapasitesinin 200.000 askeri beslemesi fiziksel olarak imkânsızdır; Bizans’ın toplam sefer gücü ~45.000–50.000 civarındaydı ve Ahlat’ta Tarkhaniotes–Roussel kolunun ayrılmasıyla sahada ~25.000–30.000 (süvari ve piyade) Bizans askeri kaldı. Karşı cephede savaş sahnesinin en güvenilir İslam kaynaklarından İmâdüddin el-İsfahânî (el-Bündârî, Zübdetü’n-Nusra) Alp Arslan’ın ana vurucu gücünü «ölmek ve öldürmekte mahir 15.000 Türk atlısı» olarak kaydeder ve başka bir düzenli birlikten söz etmez. Geç kaynaklarda geçen «10.000» rakamı ise düzenli bir Kürt ordusu değil, bölge aşiretlerinden Kürt, Arap ve Deylemlilerin de dahil olduğu düzensiz gönüllü kalabalığına işaret eder — ana muharebe bu gönüllülerle değil, tecrübeli 15.000 Türk süvarisiyle kazanılmıştır.',
   },
   {
     id: 'uz-pecheneg-mass-defection',
@@ -790,8 +820,8 @@ export const malazgirtStrategicReasons = {
     },
     {
       num: '02',
-      title: 'Neden Hoy Toplanma Üssü? Yedek At Çayırları ve Stratejik İhtiyat',
-      text: '26 Nisan’da Halep’ten dönen Sultan, Mayıs ortasında Musul’da yorgun birlikleri terhis edip Vezir Nizâmülmülk’ü Hemedan/Tebriz yönüne ihtiyat ordusu toplamaya gönderdi; kendisi ise 1054 ve 1064 seferlerinde olduğu gibi binlerce yedek atı (cenîbe) besleyebilen Hoy–Selmas yaylalarına çıkarak ~15.000 kişilik tamamı süvari ordusunu kurdu.',
+      title: 'Neden Hoy Toplanma Üssü? 15.000 Seçkin Türk Atlısı ve Yedek At Çayırları',
+      text: 'Ağustos 1070’te Hemedan’dan Halep’e yürüyen Sultan, 26 Nisan 1071’de geri dönüp Musul’da yorgun birlikleri terhis etti ve Nizâmülmülk’ü Hemedan’a yolladı; kendisi ise binlerce yedek atı (cenîbe) besleyebilen Hoy–Selmas yaylalarına çıkarak İmâdüddin el-İsfahânî’nin «ölmek ve öldürmekte mahir 15.000 Türk atlısı» diye kaydettiği çevik süvari ordusunu kurdu.',
     },
     {
       num: '03',
@@ -819,23 +849,23 @@ export const malazgirtArmySegments = [
   },
   {
     id: 'turkmen-cavalry',
-    label: 'Oğuz / Türkmen Süvarileri ve Uç Beyleri (Atlı Okçu & Pusu Kanatları)',
-    shareText: '~%65 – %68 (~10.000 Atlı Okçu & Pusu)',
+    label: 'Oğuz / Türkmen Süvarileri ve Uç Beyleri («Ölmek ve Öldürmekte Mahir» Atlı Okçular)',
+    shareText: '~%65 – %68 (~11.000 · Hassa ile 15.000 Türk Atlısı)',
     percent: 66,
     color: '#2cc5b3',
-    commandNote: 'Sunduk et-Türkî, Afşin Bey, Artuk Bey ve Azerbaycan–Arrân–Doğu Anadolu uç beyleri',
+    commandNote: 'İmâdüddin el-İsfahânî’nin vurguladığı tecrübeli Türk süvari çekirdeği (Sunduk, Afşin, Artuk Beyler)',
     detail:
-      'Hoy, Azerbaycan ve Doğu Anadolu uçlarından katılan yüksek manevra kabiliyetli bileşik yaylı atlı okçulardır. 24 Ağustos’ta Basilakes’i esir alan ve 26 Ağustos’ta Bryennios’un (Hyle Historias I.15–16) tasvir ettiği sahte ricat ile kurt kapanını (kemîn) kapatan ana vurucu güçtür.',
+      'Hoy, Azerbaycan ve Doğu Anadolu uçlarından katılan yüksek manevra kabiliyetli bileşik yaylı atlı okçulardır. Savaş sahnesinin en güvenilir İslam kaynaklarından İmâdüddin el-İsfahânî (el-Bündârî, Zübdetü’n-Nusra; Sümer & Sevim 1971), 4.000 saray gulâmıyla birlikte bu toplam 15.000 seçkin Türk atlısının ana muharebeyi bizzat gerçekleştiren vurucu güç olduğunu ısrarla vurgular.',
   },
   {
     id: 'local-volunteers',
-    label: 'Sınırlı Yerel Gönüllüler (Kaynaklarda Muğlak / Düzensiz Katılım)',
-    shareText: '~%5 – %7 (~1.000 · Kesin Sayı Bilinmiyor)',
+    label: 'Bölge Gönüllüleri (Kürt, Arap ve Deylemlilerden Oluşan Düzensiz Gönüllü Katılımı)',
+    shareText: 'İlave Gönüllü (~10.000 Rivayeti · Ana Muharebe Dışı)',
     percent: 7,
     color: '#a78bfa',
-    commandNote: '1. kuşak tanıklarda ve İbnü’l-Ezrak’ta düzenli Kürt birliği kaydı yoktur; geç rivayetler muğlaktır',
+    commandNote: 'Düzenli ordu unsuru değil «gönüllü» vurgusu kritiktir; İmâdüddin ana çarpışmada yalnızca 15.000 Türk atlısını anar',
     detail:
-      'Ahlat ve çevre serhad yerleşimlerinden düzensiz biçimde katılan sınırlı sayıda yerel gönüllü ve rehberdir. Popüler anlatılarda sıkça tekrarlanan «10.000 düzenli Kürt askeri» ifadesi çağdaş Bizans/Ermeni kaynakları (Attaleiates, Bryennios, Aristakes) ile Mervânî tarihçisi İbnü’l-Ezrak’ta bulunmaz; yalnızca olaydan 150–250 yıl sonra yazan Sıbt İbnü’l-Cevzî ve İbnü’d-Devâdârî’de muğlak biçimde anılır (krş. Sümer & Sevim 1971; Çevik 2024).',
+      'İslam kaynaklarında (Sıbt, İbnü’d-Devâdârî; Sümer & Sevim 1971) 15.000 tecrübeli Türk atlısına ilaveten bölgedeki Kürt aşiretleri de dahil olmak üzere Kürt, Arap ve Deylemlilerden oluşan 10.000 kadar gönüllünün katıldığı zikredilir. Bu «gönüllü» vurgusu tarihsel olarak belirleyicidir: Düzenli bir birlik değillerdir ve ana muharebe bu gönüllülerle değil, tecrübeli Türk süvari birlikleriyle yapılmıştır; nitekim savaş sahnesinin en güvenilir kaynağı İmâdüddin el-İsfahânî bunu sıklıkla vurgular ve muharebede başka hiçbir düzenli unsurdan bahsetmez.',
   },
 ];
 
@@ -1066,7 +1096,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Muharebe alanının düz bir ova değil, Süphan volkanizmasının oluşturduğu kırıklı bazalt eşikleri, vadiler ve doğal görüş gölgeleriyle kaplı 1.550–1.854 m rakımlı bir plato olduğunu kanıtlayan yüksek çözünürlüklü kabartmalı ortofoto.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-ortofoto-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
     {
       id: 'arch-karelaj',
@@ -1077,7 +1107,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Yüzey araştırması yürütülen sarı sektörlerle birlikte saha kotlarının tam lokasyonu: Sabun Tepe (1.645 m), Ziyaret Tepe (1.790 m), Seyrantepe (1.828 m) ve Çamur Tepe (1.854 m).',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-karelaj-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
     {
       id: 'arch-sahte-ricat',
@@ -1088,7 +1118,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         '30.000 kişilik Bizans ordusunun (süvari ve piyade) Malazgirt önündeki kamptan güneydoğuya ilerleyişi; 15.000 kişilik tamamı süvari Selçuklu merkezinin ok yağmuru ve kontrollü sahte ricatla düşmanı kampından koparışı.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-sahte-ricat-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
     {
       id: 'arch-kurt-kapani',
@@ -1099,7 +1129,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Bizans artçı hattının (Andronikos Dukas) kampa doğru çekilişiyle açılan boşluğa dört gözcü tepesi gerisinden dalan Selçuklu süvari kanatlarının kurt kapanını (hilâl kuşatmasını) kapatması.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-kurt-kapani-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
     // === BULUNTULAR & NÜMİSMATİK ===
     {
@@ -1111,7 +1141,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Zırh delici dört köşeli (piramidal), geniş yaprak biçimli, üç kanatlı ve at sinirlerini kesmeye yönelik çatal (Y) uçlu temrenlerin oluşturduğu 11. yüzyıl Selçuklu–Bizans okçuluk repertuvarı.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-temren-tipoloji-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
     {
       id: 'arch-balista',
@@ -1122,7 +1152,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Standart el yayı temrenlerinden belirgin biçimde büyük, ağır masif demir gövdeli kurmalı yay (balista / tzakrabolistra) ok uçlarının in-situ buluntu ve ölçekli belgeleme levhası.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-balista-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       aspect: 'tall',
     },
     {
@@ -1134,7 +1164,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Bileşik Türk yayının kirişini çekmek ve seçkin atlı okçu statüsünü göstermek üzere telkâri ve taş kakmalarla işlenmiş nadir Selçuklu süs zihgirinin çok açılı stüdyo belgeleme levhası.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-zihgir-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       aspect: 'tall',
     },
     {
@@ -1146,7 +1176,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Doğrudan IV. Romanos Diogenes (1068–1071) ve imparatorluk ailesini tasvir eden iki ayrı kurşun mühür; Bizans imparatorluk karargâhı ve yazışma/emir trafiğinin bizzat bu sahada aktığını mühürleyen ünik buluntular.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-romanos-muhur-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       aspect: 'tall',
     },
     {
@@ -1158,7 +1188,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'İmparator IV. Romanos Diogenes dönemine (1068–1071) tarihlenen altın histamenon sikkeleri; Bizans ordusunun yüksek rütbeli subay maaş ve sefer hazinesi akışının sahadaki izleri.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-romanos-altin-gunbeli-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       aspect: 'tall',
     },
     {
@@ -1170,7 +1200,7 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Ön yüzünde Hz. İsa büstü, arka yüzünde haç ve C–R / P–Δ (Kyrion Romanon Despoten) monogramlarını taşıyan, bizzat savaş alanı toprağında belgelenmiş 1068–1071 tarihli Bizans bronz follisi.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-romanos-follis-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
       aspect: 'tall',
     },
     {
@@ -1182,13 +1212,13 @@ export const malazgirtArchaeologyShowcase: {
       description:
         'Horasan’dan Batı’ya yürüyen Büyük Selçuklu ordusunun ekonomik ve askeri dolaşım ağını belgeleyen, 2026 sezonunda Çivi Düzü’nde tespit edilen 11. yüzyıl Gazneli Mesud dönemi gümüş sikkeleri.',
       src: withBase('/images/arsiv/malazgirt-1071/archaeology-gazneli-mesud-2026-cevik2026.jpg'),
-      credit: 'Prof. Dr. Adnan Çevik / Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Kütahya 2026)',
+      credit: 'Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi (Görsel paylaşım ve kullanım izni için Prof. Dr. Adnan Çevik’e teşekkürlerimizle)',
     },
   ],
   c14NoteHtml:
     '<strong>Afşin (Kufrî) Tarihi Müslüman Mezarlığı &amp; Radyokarbon (C-14) Özeti (2022–2026):</strong> 2022’de başlayan ve 2026 sezonunda <strong>M-80</strong> numaralı mezara ulaşan kazılarda toplam <strong>30 bireyde 2σ kalibre C-14 tarihlemesi</strong> yapılmış (2022: 5, 2023: 10, 2024: 5, 2026: 10 örnek), sonuçların büyük çoğunluğu <strong>MS 1020–1180 (%95,4)</strong> zaman aralığında kümelenmiştir. Antropolojik ön değerlendirmede (<em>bilig</em>, Sayı 118, Yaz 2026) bireylerde saptanan <strong>%32 kesici-delici travma oranı</strong>, muharebe hattının Afşin/Kufrî eşiğindeki yakın temas şiddetini bilimsel olarak desteklemektedir.',
   attributionHtml:
-    '<strong>Görsel ve Bilimsel Arşiv Künyesi:</strong> Bu bölümdeki tüm harita, kabartmalı ortofoto ve buluntu görselleri <strong>Prof. Dr. Adnan Çevik</strong> (<em>Muğla Sıtkı Koçman Üniversitesi · Malazgirt Savaş Alanı Arkeolojisi Projesi Başkanı</em>) tarafından paylaşılan <em>Kütahya Müze 2026</em> sunum arşivinden akademik izin ve kaynak gösterimiyle derlenmiştir.',
+    '<strong>Görsel ve Bilimsel Arşiv Künyesi:</strong> Bu bölümdeki ve açılıştaki tüm saha fotoğrafları, kabartmalı ortofoto, taktik haritalar ve buluntu görselleri <strong>Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi</strong>’ne aittir. Bu kıymetli arşiv materyallerini paylaşım ve kullanım izniyle platformumuza açan proje başkanı <strong>Prof. Dr. Adnan Çevik</strong>’e (<em>Muğla Sıtkı Koçman Üniversitesi</em>) içten teşekkürlerimizi sunarız.',
 };
 
 export const post1071Fronts = [
@@ -1321,9 +1351,9 @@ export const malazgirtPrimarySources = [
     desc: '1048’de Liparit Bagvaşi’nin esareti, 1064 Alp Arslan’ın Ahılkelek–Ani seferi, Kral IV. Bagrat ile kurulan diplomatik denge (Gürcistan’ın 1071’deki tarafsızlığı), 1074 Partskhisi Muharebesi ve 1080 sonrası "Didi Turkoba" süreci için temel Kafkasya kaynağıdır.',
   },
   {
-    name: 'İbnü’l-Kalânisî, İbnü’l-Ezrak el-Fârikî & el-Bündârî',
-    side: '2. KUŞAK · 12. YÜZYIL BÖLGESEL / YARI-ÇAĞDAŞ KAYNAKLAR (SÜMER & SEVİM 1971)',
-    desc: 'İbnü’l-Kalânisî (Zeylü Târîhi Dımaşk, ö. 1160) en erken korunan Arapça 27 Zilkade 463 kaydını verir; Meyyâfârikîn/Mervânî tarihçisi İbnü’l-Ezrak (1116–1176) «İsfahan–Hemedan» elçilik diyaloğunu aktarır ve metninde «10.000 düzenli Kürt askeri» diye bir kayıt bulunmaz; el-Bündârî ise Vezir Anûşirvan b. Hâlid’in (ö. 1138) hatıratına dayanır.',
+    name: 'İmâdüddin el-İsfahânî (el-Bündârî, Zübdetü’n-Nusra), İbnü’l-Kalânisî & İbnü’l-Ezrak',
+    side: '2. KUŞAK · SAVAŞ SAHNESİNİN EN GÜVENİLİR İSLAM KAYNAKLARI (SÜMER & SEVİM 1971)',
+    desc: 'Vezir Anûşirvan b. Hâlid’in (ö. 1138) saray hatıratına dayanan İmâdüddin el-İsfahânî (el-Bündârî özeti, Zübdetü’n-Nusra) savaş sahnesinin en güvenilir İslam kaynaklarındandır; Alp Arslan’ın «ölmek ve öldürmekte mahir 15.000 Türk atlısı» ile savaştığını özellikle vurgular ve muharebede başka düzenli unsur zikretmez. İbnü’l-Kalânisî (ö. 1160) en erken Arapça 27 Zilkade 463 kaydını, İbnü’l-Ezrak (1116–1176) ise «İsfahan–Hemedan» elçilik diyaloğunu aktarır.',
   },
   {
     name: 'Urfalı Mateos Vekâyinâmesi (520 Erm. / 1071)',

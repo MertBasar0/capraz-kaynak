@@ -175,7 +175,7 @@ export function buildSearchIndex(): SearchEntry[] {
     snippet:
       'Kabartmalı ortofoto, karelaj haritası, Sahte Ricat ve Kurt Kapanı 2026 haritaları, 26 tip ok temreni, balista okları, Selçuklu süs zihgiri, IV. Romanos kurşun mühürleri ve altın/bronz sikkeleri, 2026 Çivi Düzü Gazneli Mesud sikkeleri ve 30 kalibre C-14 özeti.',
     keywords:
-      'Adnan Çevik Malazgirt Savaş Alanı Arkeolojisi Kütahya 2026 kabartmalı ortofoto karelaj Sabun Tepe 1645 Ziyaret Tepe 1790 Seyrantepe 1828 Çamur Tepe 1854 Selekutlu Sarıdavut Çivi Düzü Gezo Düzü Günbeli altın sikke kurşun mühür balista ok temreni zihgir Gazneli Mesud C-14 Afşin Faruk Sümer Ali Sevim Genç Nikephoros Bryennios Taranges',
+      'Adnan Çevik Malazgirt Savaş Alanı Arkeolojisi Kütahya 2026 kabartmalı ortofoto karelaj Sabun Tepe 1645 Ziyaret Tepe 1790 Seyrantepe 1828 Çamur Tepe 1854 Selekutlu Sarıdavut Çivi Düzü Gezo Düzü Günbeli altın sikke kurşun mühür balista ok temreni zihgir Gazneli Mesud C-14 Afşin Faruk Sümer Ali Sevim Genç Nikephoros Bryennios Taranges Hemedan 1070 İmâdüddin el-İsfahânî el-Bündârî 15.000 Türk atlısı Kürt Arap Deylem gönüllü Kız Köprüsü',
     href: `${malazgirtHref}#sahne-arkeoloji`,
     targetId: 'sahne-arkeoloji',
   });

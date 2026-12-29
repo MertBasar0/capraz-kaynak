@@ -76,7 +76,7 @@ const {
     {
       visual && (
         <figure class="prologue__showcase reveal" style="--delay: 220ms">
-          <div class="prologue__showcase-frame">
+          <div class:list={['prologue__showcase-frame', { 'prologue__showcase-frame--full': visual.preserveFullFrame }]}>
             <img
               src={visual.src}
               alt={visual.caption}
@@ -238,6 +238,10 @@ const {
     height: clamp(230px, 34vw, 370px);
     overflow: hidden;
     background: #090b10;
+  }
+
+  .prologue__showcase-frame--full {
+    height: clamp(250px, 50vw, 495px);
   }
 
   .prologue__showcase-img {
