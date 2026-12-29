@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const UNLISTED_PATHS = ['/dosyalar/rodos-1522/', '/malazgirt-proje-vizyon/'];
+const UNLISTED_PATHS = ['/dosyalar/rodos-1522/', '/malazgirt-proje-vizyon/', '/malazgirt-taslak/'];
 
 export default defineConfig({
   site: process.env.ASTRO_SITE || 'https://caprazkaynak.basarlabs.com.tr',

@@ -1,0 +1,485 @@
+---
+import { prototypeThemes, editorialPhotoChoices } from '../data/malazgirtPrototypes';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title: string;
+  activePage: 'index' | 'tema-1' | 'tema-2' | 'tema-3' | 'tema-4';
+  bodyClass?: string;
+}
+
+const { title, activePage, bodyClass = '' } = Astro.props;
+const indexHref = withBase('/malazgirt-taslak/');
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class={bodyClass}>
+    <!-- Üst Taslak Seçici Çubuğu (Yalnızca ön izleme için, canlı yayında yer almaz) -->
+    <div class="proto-switcher" role="navigation" aria-label="Malazgirt Web Sitesi Taslak Seçici">
+      <div class="proto-switcher__inner">
+        <div class="proto-switcher__brand">
+          <span class="proto-switcher__dot"></span>
+          <strong>malazgirtprojesi.com</strong>
+          <span class="proto-switcher__note">4 Taslak Önizleme</span>
+        </div>
+
+        <div class="proto-switcher__links">
+          <a href={indexHref} class:list={['proto-pill', { 'is-active': activePage === 'index' }]}>
+            Karşılaştırma
+          </a>
+          {
+            prototypeThemes.map((t) => (
+              <a href={t.href} class:list={['proto-pill', { 'is-active': activePage === t.id }]}>
+                {t.number.replace('TEMA ', 'T')} · {t.shortName}
+              </a>
+            ))
+          }
+        </div>
+
+        {
+          activePage !== 'index' && (
+            <button type="button" class="proto-editor-btn" id="open-news-editor-btn">
+              + Haber Ekle (Önizle)
+            </button>
+          )
+        }
+      </div>
+    </div>
+
+    <slot />
+
+    <!-- Kolay Türkçe Haber / Duyuru Ekleme Önizleme Çekmecesi -->
+    {
+      activePage !== 'index' && (
+        <div class="cms-modal" id="cms-demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="cms-modal__backdrop" data-cms-close></div>
+          <div class="cms-modal__panel">
+            <div class="cms-modal__head">
+              <div>
+                <span class="cms-modal__eyebrow">KOLAY İÇERİK YÖNETİMİ ÖNİZLEMESİ</span>
+                <h3>Yeni Haber / Kazı Gelişmesi Paylaş</h3>
+              </div>
+              <button type="button" class="cms-modal__close" data-cms-close aria-label="Kapat">✕</button>
+            </div>
+
+            <p class="cms-modal__desc">
+              Kod bilgisi olmadan ekibinizden herhangi bir üye bu sade Türkçe ekrandan yeni haber, duyuru veya buluntu
+              notunu saniyeler içinde ekleyebilir. Aşağıdan deneyip sayfadaki <strong>Haberler</strong> bölümüne anında
+              eklendiğini görebilirsiniz.
+            </p>
+
+            <form id="cms-demo-form" class="cms-form">
+              <div class="cms-form__row">
+                <label>
+                  <span>Kategori</span>
+                  <select name="category">
+                    <option value="Kazı Günlüğü">Kazı Günlüğü</option>
+                    <option value="Konferans & Duyuru">Konferans &amp; Duyuru</option>
+                    <option value="Buluntu">Buluntu</option>
+                    <option value="Yayın & Basın">Yayın &amp; Basın</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Tarih</span>
+                  <input type="text" name="date" value="Ocak 2027" required />
+                </label>
+              </div>
+
+              <label>
+                <span>Haber Başlığı</span>
+                <input
+                  type="text"
+                  name="title"
+                  value="2027 Sezonu Malazgirt Yüzey Araştırması ve Kazı Hazırlık Toplantısı Yapıldı"
+                  required
+                />
+              </label>
+
+              <label>
+                <span>Kısa Özet</span>
+                <textarea name="excerpt" rows="3" required>Yeni sezonda Çivi Düzü, Afşin ve İç Kale sektörlerinde yürütülecek arkeolojik tarama, jeofizik ve 3B belgeleme takvimi bilim kurulu tarafından onaylandı.</textarea>
+              </label>
+
+              <div class="cms-form__row">
+                <label>
+                  <span>Konum / Etkinlik Yeri</span>
+                  <input type="text" name="location" value="Muğla · Malazgirt" required />
+                </label>
+                <label>
+                  <span>Kapak Fotoğrafı</span>
+                  <select name="image">
+                    {editorialPhotoChoices.map((p) => <option value={p.src}>{p.label}</option>)}
+                  </select>
+                </label>
+              </div>
+
+              <div class="cms-form__actions">
+                <button type="submit" class="cms-submit-btn">Sayfada Canlı Önizle →</button>
+                <span class="cms-form__hint">
+                  Gerçek yayında yalnızca yetkili ekip şifresiyle giriş yapılır ve değişiklik doğrudan sitede yayımlanır.
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      )
+    }
+
+    <script>
+      const modal = document.getElementById('cms-demo-modal');
+      const openBtn = document.getElementById('open-news-editor-btn');
+      const form = document.getElementById('cms-demo-form') as HTMLFormElement | null;
+
+      if (modal && openBtn && form) {
+        const open = () => {
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+        };
+        const close = () => {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        };
+
+        openBtn.addEventListener('click', open);
+        document.querySelectorAll('[data-open-cms-demo]').forEach((el) => el.addEventListener('click', open));
+        modal.querySelectorAll('[data-cms-close]').forEach((el) => el.addEventListener('click', close));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const item = {
+            category: String(fd.get('category') || 'Kazı Günlüğü'),
+            date: String(fd.get('date') || 'Yeni'),
+            title: String(fd.get('title') || ''),
+            excerpt: String(fd.get('excerpt') || ''),
+            location: String(fd.get('location') || 'Malazgirt'),
+            image: String(fd.get('image') || ''),
+          };
+
+          const feed = document.querySelector<HTMLElement>('[data-news-feed]');
+          if (feed) {
+            const existing = feed.querySelector<HTMLElement>('article');
+            const card = existing ? (existing.cloneNode(true) as HTMLElement) : document.createElement('article');
+            if (!existing) {
+              card.className = feed.dataset.newsCardClass || 'news-card';
+              card.innerHTML = `
+                <div class="news-card__media">
+                  <img src="" alt="" loading="lazy" />
+                  <span class="news-card__cat"></span>
+                </div>
+                <div class="news-card__body">
+                  <div class="news-card__meta"></div>
+                  <h3></h3>
+                  <p></p>
+                </div>
+              `;
+            }
+            card.style.display = '';
+            card.dataset.newsCategory = item.category;
+            const img = card.querySelector<HTMLImageElement>('img');
+            const catEl = card.querySelector<HTMLElement>('.news-card__cat');
+            const metaEl = card.querySelector<HTMLElement>('.news-card__meta');
+            const h3 = card.querySelector<HTMLElement>('h3');
+            const p = card.querySelector<HTMLElement>('p');
+            if (img) {
+              img.src = item.image;
+              img.alt = item.title;
+            }
+            if (catEl) catEl.textContent = `${item.category} · YENİ`;
+            if (metaEl) metaEl.textContent = `${item.date} · ${item.location}`;
+            if (h3) h3.textContent = item.title;
+            if (p) p.textContent = item.excerpt;
+            feed.prepend(card);
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          close();
+        });
+      }
+    </script>
+
+    <style is:global>
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      section[id],
+      header[id],
+      aside[id],
+      div[id] {
+        scroll-margin-top: 64px;
+      }
+
+      .proto-switcher {
+        position: sticky;
+        top: 0;
+        z-index: 900;
+        background: rgba(11, 14, 20, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        color: #f4f1ea;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .proto-switcher__inner {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 0.52rem 1.15rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 0.75rem;
+      }
+
+      .proto-switcher__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+      }
+
+      .proto-switcher__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2cc5b3;
+        box-shadow: 0 0 8px rgba(44, 197, 179, 0.7);
+      }
+
+      .proto-switcher__note {
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(212, 162, 89, 0.18);
+        border: 1px solid rgba(212, 162, 89, 0.42);
+        color: #f0ca86;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .proto-switcher__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+
+      .proto-pill {
+        padding: 0.32rem 0.64rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: #cfd5df;
+        white-space: nowrap;
+        transition: all 0.18s ease;
+      }
+
+      .proto-pill:hover {
+        border-color: rgba(212, 162, 89, 0.65);
+        color: #fff;
+      }
+
+      .proto-pill.is-active {
+        background: #d4a259;
+        border-color: #d4a259;
+        color: #0b0e14;
+        font-weight: 700;
+      }
+
+      .proto-editor-btn {
+        padding: 0.38rem 0.82rem;
+        border-radius: 999px;
+        border: 1px solid rgba(44, 197, 179, 0.55);
+        background: rgba(44, 197, 179, 0.14);
+        color: #8bf0e4;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .proto-editor-btn:hover {
+        background: #2cc5b3;
+        color: #071014;
+      }
+
+      /* CMS Demo Modal */
+      .cms-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+      }
+
+      .cms-modal.is-open {
+        display: flex;
+      }
+
+      .cms-modal__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(7, 10, 16, 0.78);
+        backdrop-filter: blur(6px);
+      }
+
+      .cms-modal__panel {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 620px);
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 16px;
+        background: #ffffff;
+        color: #161b22;
+        padding: 1.5rem 1.65rem;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      }
+
+      .cms-modal__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .cms-modal__eyebrow {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: #0e5a5c;
+      }
+
+      .cms-modal__head h3 {
+        margin: 0.2rem 0 0;
+        font-size: 1.25rem;
+      }
+
+      .cms-modal__close {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid #d5dbe3;
+        background: #f6f7f9;
+        cursor: pointer;
+        font-size: 0.95rem;
+      }
+
+      .cms-modal__desc {
+        margin: 0 0 1.1rem;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        color: #4b5563;
+      }
+
+      .cms-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .cms-form__row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      .cms-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #24292f;
+      }
+
+      .cms-form input,
+      .cms-form select,
+      .cms-form textarea {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.88rem;
+        padding: 0.58rem 0.72rem;
+        border-radius: 8px;
+        border: 1px solid #cfd6df;
+        background: #fafbfc;
+        color: #161b22;
+      }
+
+      .cms-form__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        margin-top: 0.25rem;
+      }
+
+      .cms-submit-btn {
+        padding: 0.72rem 1.35rem;
+        border-radius: 999px;
+        border: 0;
+        background: #0e5a5c;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
+      }
+
+      .cms-submit-btn:hover {
+        background: #0a4648;
+      }
+
+      .cms-form__hint {
+        font-size: 0.75rem;
+        color: #6b7280;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      @media (max-width: 640px) {
+        .cms-form__row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>

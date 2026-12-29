@@ -1,0 +1,854 @@
+---
+import MalazgirtDemoLayout from '../../layouts/MalazgirtDemoLayout.astro';
+import {
+  malazgirtProjectIdentity,
+  projectNewsItems,
+  projectArtifacts,
+  projectPublications,
+  projectTeamMembers,
+  projectInstitutions,
+} from '../../data/malazgirtPrototypes';
+
+const leadStory = projectNewsItems[0];
+const sideStories = projectNewsItems.slice(1, 4);
+const upcomingEvents = [
+  { date: 'Ocak 2027', title: '2026 Sezonu Değerlendirme & Dijital Arşiv Toplantısı', place: 'Muğla Sıtkı Koçman Üniversitesi' },
+  { date: 'Mayıs 2027', title: 'Uluslararası Kazı, Araştırma ve Arkeometri Sempozyumu Bildirisi', place: 'T.C. Kültür ve Turizm Bakanlığı' },
+  { date: 'Temmuz – Ağustos 2027', title: '2027 Malazgirt Yüzey Araştırması & İç Kale Kazı Sezonu', place: 'Malazgirt · Muş' },
+];
+---
+
+<MalazgirtDemoLayout
+  title="Tema 4 · Yaşayan Kazı Portalı: Haberler, Konferans & Medya — Malazgirt Projesi"
+  activePage="tema-4"
+  bodyClass="t4-body"
+>
+  <!-- Dergi / Portal Başlığı -->
+  <header class="t4-masthead">
+    <div class="t4-wrap t4-masthead__top">
+      <div class="t4-masthead__inst">{malazgirtProjectIdentity.brandSubtitle}</div>
+      <button type="button" class="t4-post-cta" data-open-cms-demo>
+        ✎ Ekip İçin: Yeni Haber / Duyuru Yayınla (Önizle)
+      </button>
+    </div>
+    <div class="t4-wrap t4-masthead__main">
+      <div>
+        <span class="t4-edition">MALAZGİRT SAVAŞ ALANI ARKEOLOJİSİ · GÜNCEL PORTAL</span>
+        <h1>Malazgirt 1071</h1>
+      </div>
+      <nav class="t4-nav">
+        <a href="#manset">Gündem</a>
+        <a href="#akis">Haber Akışı</a>
+        <a href="#takvim">Konferans &amp; Takvim</a>
+        <a href="#galeri">Buluntu Galerisi</a>
+        <a href="#yayinlar">Yayınlar</a>
+        <a href="#kurumsal">Proje Ekibi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Manşet + 3 Yan Gelişme (Dergi / Haber Portalı Açılışı) -->
+  <section id="manset" class="t4-hero-mag">
+    <div class="t4-wrap t4-mag-grid">
+      <article class="t4-lead-story">
+        <div class="t4-lead-story__media">
+          <img src={malazgirtProjectIdentity.heroImage} alt="Kız Köprüsü ve Süphan Dağı" />
+          <span class="t4-lead-story__badge">MANŞET · 2020–2026 SAHA ÖZETİ</span>
+        </div>
+        <div class="t4-lead-story__body">
+          <div class="t4-meta">{leadStory.date} · {leadStory.location}</div>
+          <h2>{leadStory.title}</h2>
+          <p>{leadStory.excerpt}</p>
+          <div class="t4-lead-metrics">
+            {malazgirtProjectIdentity.stats.map((s) => <span><strong>{s.value}</strong> {s.label}</span>)}
+          </div>
+        </div>
+      </article>
+
+      <aside class="t4-side-stories">
+        <div class="t4-side-stories__title">ÖNE ÇIKAN GELİŞMELER</div>
+        {
+          sideStories.map((st) => (
+            <article class="t4-mini-story">
+              <img src={st.image} alt={st.title} loading="lazy" />
+              <div>
+                <span class="t4-mini-story__cat">{st.category} · {st.date}</span>
+                <h3>{st.title}</h3>
+              </div>
+            </article>
+          ))
+        }
+        <div class="t4-editor-callout">
+          <strong>Haber Eklemek 10 Saniye</strong>
+          <p>İletişim ve kazı ekibi WordPress veya kod bilgisi gerektirmeden tek ekrandan duyuru paylaşabilir.</p>
+          <button type="button" data-open-cms-demo>Hemen Dene →</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Kategori Filtreli Haber Akışı + Konferans Takvimi -->
+  <section id="akis" class="t4-sec">
+    <div class="t4-wrap t4-feed-layout">
+      <div>
+        <div class="t4-feed-head">
+          <div>
+            <span class="t4-eyebrow">YAŞAYAN KAZI ARŞİVİ</span>
+            <h2>Tüm Haberler, Kazı Günlüğü ve Duyurular</h2>
+          </div>
+          <div class="t4-filters" role="tablist" aria-label="Haber kategorisi filtresi">
+            <button type="button" class="t4-filter is-active" data-t4-filter="all">Tümü</button>
+            <button type="button" class="t4-filter" data-t4-filter="Kazı Günlüğü">Kazı Günlüğü</button>
+            <button type="button" class="t4-filter" data-t4-filter="Konferans & Duyuru">Konferans</button>
+            <button type="button" class="t4-filter" data-t4-filter="Buluntu">Buluntu</button>
+            <button type="button" class="t4-filter" data-t4-filter="Yayın & Basın">Yayın &amp; Basın</button>
+          </div>
+        </div>
+
+        <div class="t4-feed-grid" data-news-feed data-news-card-class="t4-news-card news-card">
+          {
+            projectNewsItems.map((n) => (
+              <article class="t4-news-card news-card" data-news-category={n.category}>
+                <div class="news-card__media">
+                  <img src={n.image} alt={n.title} loading="lazy" />
+                  <span class="news-card__cat">{n.category}</span>
+                </div>
+                <div class="news-card__body">
+                  <div class="news-card__meta">
+                    {n.date} · {n.location}
+                  </div>
+                  <h3>{n.title}</h3>
+                  <p>{n.excerpt}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside id="takvim" class="t4-sidebar">
+        <div class="t4-widget">
+          <span class="t4-eyebrow">ETKİNLİK &amp; SAHA PROGRAMI</span>
+          <h3>Konferans &amp; Kazı Takvimi</h3>
+          <div class="t4-events">
+            {
+              upcomingEvents.map((ev) => (
+                <div class="t4-event">
+                  <span class="t4-event__date">{ev.date}</span>
+                  <strong>{ev.title}</strong>
+                  <small>{ev.place}</small>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="t4-widget t4-widget--navy">
+          <span class="t4-eyebrow t4-eyebrow--light">BASIN &amp; İLETİŞİM</span>
+          <h3>Basın Bülteni ve Kurumsal Dosya</h3>
+          <p>
+            Konferanslar, medya röportajları ve resmi sunumlar için onaylı yüksek çözünürlüklü görseller, proje künyesi
+            ve yayın listesi tek bağlantıdan paylaşılabilir.
+          </p>
+          <div class="t4-orgs-mini">
+            {projectInstitutions.slice(0, 4).map((o) => <span>{o}</span>)}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Buluntu Galerisi -->
+  <section id="galeri" class="t4-sec t4-sec--sand">
+    <div class="t4-wrap">
+      <div class="t4-sec-head">
+        <span class="t4-eyebrow">SAHA BULUNTULARI &amp; NÜMİSMATİK</span>
+        <h2>Fotoğraf ve Buluntu Galerisi</h2>
+      </div>
+      <div class="t4-gallery">
+        {
+          projectArtifacts.map((art) => (
+            <figure class="t4-gal-item">
+              <div class:list={['t4-gal-item__img', { 'is-contain': art.contain }]}>
+                <img src={art.image} alt={art.title} loading="lazy" />
+              </div>
+              <figcaption>
+                <span>{art.period} · {art.sector}</span>
+                <strong>{art.title}</strong>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Yayınlar & Ekip -->
+  <section id="yayinlar" class="t4-sec">
+    <div class="t4-wrap t4-bottom-grid">
+      <div>
+        <span class="t4-eyebrow">BİLİMSEL ARŞİV</span>
+        <h2 class="t4-h2">Akademik Yayınlar</h2>
+        <div class="t4-pub-list">
+          {
+            projectPublications.slice(0, 6).map((p) => (
+              <div class="t4-pub-item">
+                <span>{p.year}</span>
+                <div>
+                  <strong>{p.title}</strong>
+                  <small>{p.authors} — {p.venue}</small>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div id="kurumsal">
+        <span class="t4-eyebrow">PROJE YÖNETİMİ &amp; HEYET</span>
+        <h2 class="t4-h2">Araştırma Ekibi</h2>
+        <div class="t4-team-grid">
+          {
+            projectTeamMembers.slice(0, 6).map((m) => (
+              <div class:list={['t4-team-card', { 'is-lead': m.lead }]}>
+                <strong>{m.name}</strong>
+                <span>{m.role}</span>
+                <small>{m.org}</small>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="t4-footer">
+    <div class="t4-wrap t4-footer__in">
+      <span>{malazgirtProjectIdentity.brandTitle} · Tüm görseller Malazgirt Savaş Alanı Arkeolojisi Projesi Arşivi’nden</span>
+      <span>Tema 04 Haber &amp; Dergi Portalı Taslağı · malazgirtprojesi.com</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-t4-filter]'));
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.t4Filter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.t4Filter === cat));
+        document.querySelectorAll<HTMLElement>('[data-news-feed] .news-card').forEach((card) => {
+          const c = card.dataset.newsCategory || '';
+          card.style.display = cat === 'all' || c === cat ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</MalazgirtDemoLayout>
+
+<style>
+  :global(body.t4-body) {
+    background: #ffffff;
+    color: #1a222d;
+  }
+
+  .t4-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.4rem;
+  }
+
+  .t4-masthead {
+    border-bottom: 2px solid #1b365d;
+    background: #ffffff;
+  }
+
+  .t4-masthead__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #ece7dd;
+    font-size: 0.75rem;
+    color: #5b6573;
+  }
+
+  .t4-post-cta {
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: 0;
+    background: #b8522e;
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .t4-masthead__main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-top: 1.15rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .t4-edition {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #b8522e;
+  }
+
+  .t4-masthead__main h1 {
+    margin: 0.15rem 0 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    color: #1b365d;
+    line-height: 1;
+  }
+
+  .t4-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #1b365d;
+  }
+
+  .t4-nav a:hover {
+    color: #b8522e;
+  }
+
+  .t4-hero-mag {
+    padding: 2.2rem 0 2.8rem;
+    background: #f4f1ea;
+    border-bottom: 1px solid #e4ded1;
+  }
+
+  .t4-mag-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr;
+    gap: 1.6rem;
+    align-items: start;
+  }
+
+  .t4-lead-story {
+    background: #ffffff;
+    border: 1px solid #e4ded1;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .t4-lead-story__media {
+    position: relative;
+  }
+
+  .t4-lead-story__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .t4-lead-story__badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    padding: 0.3rem 0.72rem;
+    border-radius: 6px;
+    background: #b8522e;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .t4-lead-story__body {
+    padding: 1.4rem 1.55rem 1.55rem;
+  }
+
+  .t4-meta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #b8522e;
+    margin-bottom: 0.45rem;
+  }
+
+  .t4-lead-story__body h2 {
+    margin: 0 0 0.6rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    color: #1b365d;
+  }
+
+  .t4-lead-story__body p {
+    margin: 0 0 1.15rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #465260;
+  }
+
+  .t4-lead-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #ece7dd;
+    font-size: 0.78rem;
+    color: #465260;
+  }
+
+  .t4-lead-metrics span {
+    padding: 0.32rem 0.65rem;
+    border-radius: 6px;
+    background: #f4f1ea;
+  }
+
+  .t4-lead-metrics strong {
+    color: #1b365d;
+  }
+
+  .t4-side-stories {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .t4-side-stories__title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    color: #1b365d;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid #1b365d;
+  }
+
+  .t4-mini-story {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.72rem;
+    background: #ffffff;
+    border: 1px solid #e4ded1;
+    border-radius: 10px;
+  }
+
+  .t4-mini-story img {
+    width: 96px;
+    height: 74px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .t4-mini-story__cat {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #b8522e;
+    margin-bottom: 0.2rem;
+  }
+
+  .t4-mini-story h3 {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.35;
+    color: #1a222d;
+  }
+
+  .t4-editor-callout {
+    padding: 1.15rem 1.25rem;
+    border-radius: 10px;
+    background: #1b365d;
+    color: #f4f6fa;
+  }
+
+  .t4-editor-callout strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .t4-editor-callout p {
+    margin: 0 0 0.8rem;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #cfd9e8;
+  }
+
+  .t4-editor-callout button {
+    padding: 0.52rem 1rem;
+    border-radius: 999px;
+    border: 0;
+    background: #f0b95b;
+    color: #101820;
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .t4-sec {
+    padding: 3.4rem 0;
+  }
+
+  .t4-sec--sand {
+    background: #f4f1ea;
+    border-top: 1px solid #e4ded1;
+    border-bottom: 1px solid #e4ded1;
+  }
+
+  .t4-feed-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.65fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .t4-feed-head {
+    margin-bottom: 1.4rem;
+  }
+
+  .t4-eyebrow {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    color: #b8522e;
+    margin-bottom: 0.3rem;
+  }
+
+  .t4-eyebrow--light {
+    color: #f0b95b;
+  }
+
+  .t4-feed-head h2,
+  .t4-sec-head h2,
+  .t4-h2 {
+    margin: 0 0 0.9rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+    color: #1b365d;
+  }
+
+  .t4-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .t4-filter {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #d7d0c2;
+    background: #faf8f4;
+    color: #364556;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .t4-filter.is-active {
+    background: #1b365d;
+    border-color: #1b365d;
+    color: #ffffff;
+  }
+
+  .t4-feed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .t4-news-card {
+    border: 1px solid #e4ded1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .t4-news-card :global(.news-card__media) {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .t4-news-card :global(.news-card__media img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .t4-news-card :global(.news-card__cat) {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 5px;
+    background: #1b365d;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .t4-news-card :global(.news-card__body) {
+    padding: 1.05rem 1.15rem 1.2rem;
+  }
+
+  .t4-news-card :global(.news-card__meta) {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #b8522e;
+    margin-bottom: 0.32rem;
+  }
+
+  .t4-news-card :global(h3) {
+    margin: 0 0 0.42rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    color: #1b365d;
+  }
+
+  .t4-news-card :global(p) {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.56;
+    color: #465260;
+  }
+
+  .t4-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .t4-widget {
+    padding: 1.3rem;
+    border-radius: 12px;
+    background: #faf8f4;
+    border: 1px solid #e4ded1;
+  }
+
+  .t4-widget--navy {
+    background: #1b365d;
+    border-color: #1b365d;
+    color: #eef3fa;
+  }
+
+  .t4-widget h3 {
+    margin: 0 0 0.8rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.25rem;
+  }
+
+  .t4-widget--navy p {
+    margin: 0 0 0.9rem;
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: #cfd9e8;
+  }
+
+  .t4-events {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .t4-event {
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e4ded1;
+  }
+
+  .t4-event:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .t4-event__date {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #b8522e;
+    margin-bottom: 0.2rem;
+  }
+
+  .t4-event strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #1b365d;
+  }
+
+  .t4-event small {
+    font-size: 0.76rem;
+    color: #5b6573;
+  }
+
+  .t4-orgs-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .t4-orgs-mini span {
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.72rem;
+  }
+
+  .t4-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .t4-gal-item {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e4ded1;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .t4-gal-item__img {
+    aspect-ratio: 4 / 3;
+    background: #0e131b;
+  }
+
+  .t4-gal-item__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .t4-gal-item__img.is-contain img {
+    object-fit: contain;
+    padding: 0.35rem;
+  }
+
+  .t4-gal-item figcaption {
+    padding: 0.9rem 1rem;
+  }
+
+  .t4-gal-item figcaption span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #b8522e;
+    margin-bottom: 0.2rem;
+  }
+
+  .t4-gal-item figcaption strong {
+    font-size: 0.92rem;
+    color: #1b365d;
+  }
+
+  .t4-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.2rem;
+  }
+
+  .t4-pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .t4-pub-item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #ece7dd;
+  }
+
+  .t4-pub-item span {
+    font-weight: 800;
+    color: #b8522e;
+  }
+
+  .t4-pub-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #1b365d;
+  }
+
+  .t4-pub-item small {
+    font-size: 0.77rem;
+    color: #5b6573;
+  }
+
+  .t4-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .t4-team-card {
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: #faf8f4;
+    border: 1px solid #e4ded1;
+  }
+
+  .t4-team-card.is-lead {
+    border-color: #1b365d;
+    background: #eef3fa;
+  }
+
+  .t4-team-card strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #1b365d;
+  }
+
+  .t4-team-card span {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #b8522e;
+    margin-top: 0.2rem;
+  }
+
+  .t4-team-card small {
+    font-size: 0.73rem;
+    color: #5b6573;
+  }
+
+  .t4-footer {
+    background: #1b365d;
+    color: #cfd9e8;
+    padding: 1.6rem 0;
+    font-size: 0.78rem;
+  }
+
+  .t4-footer__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .t4-mag-grid,
+    .t4-feed-layout,
+    .t4-gallery,
+    .t4-bottom-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .t4-feed-grid,
+    .t4-team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
